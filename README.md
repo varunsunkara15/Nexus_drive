@@ -138,6 +138,35 @@ Motor: CubeMars **RO100 KV55 Standard**, the version with Hall and temperature s
 - [ ] **N29: +3.3 V budget.** TPS629203 is a 300 mA part. The MCU, MA702 and LEDs use ≈ 100–150 mA, leaving ≈ 150 mA for both external encoders. Their PTCs hold 100 mA each, so check the real encoder current or use a higher-current buck for +3.3 V. **Update 30 Nov:** U9 runs from +5V, so U8 (+5V, also a 300 mA TPS629203) carries the whole logic load: ≈ 130–330 mA estimated with CAN TX, BM78 and D9. Proposal: TPS629206 (600 mA, same package and pinout) for U8 and probably U9; check L1/L3 current rating.
 
 
+## Schematic review (30 Nov 2026)
+
+This review covers branch `comms/bluetooth-bm78` at commit `34ca7fb`. That commit includes `schematic-power-input` (`b5c2cdf`). It was checked against the KiCad netlist, ERC, DRC, the TI and Microchip datasheets cited in the commits, and `sim/results.md`. Item numbers continue from N30 above.
+
+**Checks:**
+- **Parts:** 208.
+- **ERC:** 0 errors and 12 warnings: library-symbol mismatches, plus MAX17760 pin-type warnings that are harmless.
+- **PCB:** not updated yet. There are 118 schematic-parity issues until the PCB is updated from the schematic.
+
+**Verdict:** N20–N23, the blocker in the last three reviews, is closed. The power tree, DC-link bank and input protection are drawn, and the communications changes are well sourced.
+
+### ✅ Verified
+- **U9 (+3.3 V):** FB/VSET is left open. The TPS629203 datasheet (SLVSGE2, VSET table) says "249 kΩ or larger/open → 3.3 V", so the rail is 3.3 V. R48 (52.3k) on MODE/S-CONF selects internal VSET, 2.5 MHz, forced PWM.
+- **U8 (+5 V):** R46 (80.6k) on FB/VSET gives 5.0 V. R44 (42.2k) selects internal VSET and auto PFM/PWM.
+- **U7 (+12 V):** R49/R50 give about 12.0 V, and R51/R52 set the start voltage at about 30 V. The drivers therefore stay unpowered through most of the PDB precharge.
+- **Hot-plug** (`sim/results.md`): with the bank, bulk capacitors and TVS, the peak is about 60 V. Without them it's 99 V.
+- **N24 can be closed.** TI's pin table for the 40-pin package says the DVDD capacitor goes "between the DVDD and GND pins", and pin 39 is "Device power ground". C20 is on `GNDPWR` (U5 pin 39), which is correct. The "known issue" about a `GNDPOWER` label in the `b5c2cdf` commit message doesn't match the files: C20 is connected on both branches.
+- **Communications:** J3 CAN pass-through, FL1 51 µH, the −40 to +85 °C crystal with 10 pF caps, the 10-pin SWD header, and D9 on +5 V (PB6/PB7/PB9 are 5 V-tolerant, per Akash's DS12288 reference).
+
+### 🟠 Should fix or decide
+- [ ] **N31: rail current (follows N29).** Agreed: change U8, and probably U9, to **TPS629206** (0.6 A, same family and pinout per TI's device comparison table; TPS629203 is 0.3 A). Then recheck **U7 (MAX17760)**. It feeds the DRV8353 VM (about 35–60 mA) plus the whole +5 V rail. Confirm U7's rated output current against the new 5 V load. If the 12 V rail becomes the limit, choose a larger part.
+- [ ] **N32: bus voltage ceiling.** The FETs are 80 V, and U7's maximum input voltage is in the same range. D10 only absorbs short spikes, so regen (N27) must be capped by a firmware overvoltage trip at about 56–58 V, with a brake resistor if the motor can pump the bus above that.
+- [ ] **N33: BM78 antenna and population.** Place U10 at a board edge with the antenna keep-out free of copper on every layer, as the Microchip layout guide requires. Check RF range inside the actuator housing. Also decide whether every one of the 12 drivers needs Bluetooth, or whether U10 is fitted only on debug boards. It adds cost and per-board pairing.
+- [ ] **N4 (rest): PCB.** About 90 new parts (36 DC-link capacitors, XT60, three regulators, BM78) need placing. Re-lay the power stage first, then route.
+
+### 🟡 Housekeeping
+- [ ] **N34:** D11's value says "US1B", but its MPN is STPS1H100A. Make them match.
+- [ ] **N35: README numbering.** `main` has a 27 Nov review whose N25–N28 mean different things from this branch. When this branch is merged into `main`, keep this branch's README review sections and drop the 27 Nov section from `main`. Its open items (CAN pass-through, FL1 value, capacitor ratings, RGB headroom) are resolved or carried here. The only one left is to add voltage ratings to C23 (≥ 16 V) and C20 (≥ 6.3 V).
+
 ## Getting started
 
 ### Requirements
