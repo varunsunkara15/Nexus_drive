@@ -59,7 +59,7 @@ These are the intended targets. Values still marked **TBD** will be filled in as
 | Current sensing | 3 low-side shunts (value TBD) |
 | Overvoltage protection | Input TVS, bulk capacitor, 100 V ceramic DC-link bank, anti-spark connector |
 | Encoder interface | 3 × SPI: on-board MA702GQ magnetic encoder, 2 external connectors |
-| Communication | CAN-FD (TCAN1042GV), two daisy-chain connectors |
+| Communication | CAN-FD (TCAN1042GV), daisy chain through J3 (6-pin JST-PH: bus in + bus out), Bluetooth (BM78) |
 | Board dimensions | TBD |
 
 ### Note: bulk capacitance on the battery bus
@@ -108,16 +108,17 @@ This review covers the schematic at commit `200ccbd`. It was checked against the
 
 ### 🟠 Should fix
 - [ ] **N24: C20 (DVDD, 1 µF) returns to `GNDPWR`.** The DRV8353 datasheet places the DVDD capacitor to **AGND** (`GND` here). Move it to `GND` next to pin 25.
-- [ ] **N11 (rest):** the DRV8353 VREF (pin 24) still runs from `+3V`, while the ADC reference is `+3VA`. Calibrate the current-sense offsets at startup with the gates off, or move VREF to `+3VA`.
-- [ ] **N12 (rest):** the PTCs take hundreds of milliseconds to trip. A hard short on an encoder cable can still pull `+3V` down long enough to reset the MCU. That's acceptable for now. A separate small LDO for the encoder ports would remove it.
-- [ ] **D7:** the value is only "ESD 5V bidir". Pick a real part number so the BOM can be made.
-- [ ] **N9, N10 and N13 are carried over and still open:** current-sense gain per motor (gain 40 = ±70 A, gain 20 = ±140 A with the 0.5 mΩ shunts); gate-drive budget against PWM frequency; thermal design for the over-spec rating.
+- [x] **N11 (rest):** decided 30 Nov: VREF stays on `+3V` for the prototype; firmware calibrates the current-sense offsets at startup (gates off). Moving VREF to `+3VA` remains an option for the next revision.
+- [x] **N12 (rest):** accepted for the prototype (30 Nov): a hard short on an encoder cable may reset the MCU before F1/F2 trip. A separate encoder supply can be added in a later revision.
+- [x] **D7:** Nexperia PESD5V0S1BA,115 (SOD-323). See `hardware/comms-mcu-review.md`.
+- [x] **N9:** the DRV8353S gain is set over SPI, so it is a firmware setting: start at gain 20 (±140 A) for bring-up, gain 40 (±70 A) once the motor currents are known.
+- [ ] **N10 and N13 are carried over and still open:** gate-drive budget against PWM frequency; thermal design for the over-spec rating.
 
 ### 🟡 Housekeeping
-- [ ] **N8:** the HC-05 needs a cable or socket, since J1 is a male header. Use it as a bench link only.
-- [ ] **N15:** the U6 footprint still differs from the library copy (1 DRC warning). Update it, or note why it's custom.
-- [ ] **N17 (rest):** match the SWD header to your programmer. Check that the 12 pF crystal caps suit the new 3225 crystal's load capacitance.
-- [ ] **N18:** consider split CAN termination (2 × 60 Ω + about 4.7 nF to GND).
+- [x] **N8:** superseded. J1 and the HC-05 are replaced by an on-board BM78 (U10).
+- [x] **N15:** U6 matches the KiCad library pad-for-pad. It sits on the bottom side (facing the magnet), so the board stores it mirrored.
+- [x] **N17:** J2 is now the standard ARM Cortex 10-pin SWD header (keyed, 1.27 mm). Y1 = ABM8-16.000MHZ-9-D1G-T (−40 to +85 °C) with 2 × 10 pF.
+- [x] **N18:** keep the 120 Ω + JP2 for this revision; revisit split termination if the harness fails EMC testing.
 - [ ] **N19:** commit the literature review (moteus, ODrive, ODESC, ODRI) to `docs/`.
 - [ ] The status line at the top of this README still says "PCB layout not started".
 
@@ -134,7 +135,7 @@ Motor: CubeMars **RO100 KV55 Standard**, the version with Hall and temperature s
 - [ ] **N27: regen.** The rotor alone stores ≈ 31 J at 2550 rpm. The bus (≈ 270 µF) can absorb only ≈ 0.14 J between 50.4 V and 60 V. If the battery or PDB disconnects while the joint is braking, the bus will pump past 80 V within milliseconds. Limit regen current in firmware using VBUS, apply the "short the motor" strategy on overvoltage, and decide on a brake chopper.
 - [ ] **N28: pick MPNs** for C83/C84 (≥ 80 V, ESR ≈ 0.2–0.4 Ω, 10 × 10 mm).
 - [ ] **N30: confirm the motor's temperature sensor.** The RO100 KV55 Standard has a built-in temperature sensor on its Hall/temperature lead (30 AWG), but CubeMars doesn't publish its type. Measure it (≈ 10 kΩ at 25 °C and falling when warm = 10 k NTC, which matches R35) or ask CubeMars, get its B-value for the firmware, and identify its two wires so they go to J5 pins 13/14.
-- [ ] **N29: +3.3 V budget.** TPS629203 is a 300 mA part. The MCU, MA702 and LEDs use ≈ 100–150 mA, leaving ≈ 150 mA for both external encoders. Their PTCs hold 100 mA each, so check the real encoder current or use a higher-current buck for +3.3 V.
+- [ ] **N29: +3.3 V budget.** TPS629203 is a 300 mA part. The MCU, MA702 and LEDs use ≈ 100–150 mA, leaving ≈ 150 mA for both external encoders. Their PTCs hold 100 mA each, so check the real encoder current or use a higher-current buck for +3.3 V. **Update 30 Nov:** U9 runs from +5V, so U8 (+5V, also a 300 mA TPS629203) carries the whole logic load: ≈ 130–330 mA estimated with CAN TX, BM78 and D9. Proposal: TPS629206 (600 mA, same package and pinout) for U8 and probably U9; check L1/L3 current rating.
 
 
 ## Getting started

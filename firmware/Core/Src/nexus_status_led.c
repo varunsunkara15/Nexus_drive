@@ -22,6 +22,8 @@ void NexusStatusLed_Update(NexusDriveState state, uint32_t now_ms)
         break;
     }
 
-    /* PB6, PB7 and PB9 sink current. Update all three in one GPIO write. */
+    /* PB6, PB7 and PB9 are open-drain; D9's common anode is on +5V.
+     * Low sinks current (LED on); high releases the pin (LED off).
+     * Never set these pins push-pull. Update all three in one GPIO write. */
     GPIOB->BSRR = (channels & ~lit) | (lit << 16);
 }
