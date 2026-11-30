@@ -1,0 +1,17 @@
+* ntc
+Vt t 0 25
+Vref ref 0 3.3
+R31 ref n 10k
+Bth n 0 I=V(n)/(10k*exp(3380*(1/(V(t)+273.15)-1/298.15)))
+C34 n 0 100n
+R35 ref m 10k
+R39 m x 1k
+Bmot x 0 I=V(x)/(10k*exp(3380*(1/(V(t)+273.15)-1/298.15)))
+C35 m 0 100n
+.control
+set wr_singlescale
+set wr_vecnames
+dc Vt -40 150 1
+wrdata C:/Users/varun/Downloads/Nexus_drive/sim/out/ntc.txt v(n) v(m)
+.endc
+.end

@@ -172,6 +172,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -183,6 +184,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -194,6 +196,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -469,6 +472,7 @@
       "pin_to_pin": "warning",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
@@ -573,7 +577,7 @@
     "meta": {
       "version": 5
     },
-    "net_colors": null,
+    "net_colors": {},
     "netclass_assignments": {
       "/GHA": [
         "Gate"
@@ -897,7 +901,7 @@
         "uuid": "2d97709d-a8ce-4889-9b37-2fa808653238"
       }
     ],
-    "used_designators": "J1-7,#PWR1,D1,C1-17,C30-37,FB1,FL1,JP1-2,NT1,R1-11,R20-38,TH1-2,U2-4,U6",
+    "used_designators": "#PWR1,C1-17,C30-37,D1,FB1,FL1,J1-7,JP1-2,NT1,R1-11,R20-38,TH1-2,U2-4,U6",
     "variants": []
   },
   "sheets": [
@@ -940,6 +944,14 @@
     [
       "9aef1f14-2bb8-4ccd-9b80-556ee8898352",
       "Sensing"
+    ],
+    [
+      "bcaadfb1-83a1-4f97-9253-7fabea7c9b69",
+      "DC Link Bank"
+    ],
+    [
+      "30984f49-cc24-42f2-9919-661f49854739",
+      "Power Input"
     ]
   ],
   "text_variables": {},

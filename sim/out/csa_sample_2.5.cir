@@ -1,0 +1,16 @@
+* csa_sample_2.5
+Vso so 0 2.65
+R19 so f 22
+C29 f 0 1n
+Vctl ctl 0 PULSE(0 1 100n 0.1n 0.1n 5.882352941176471e-08 1)
+S1 f s ctl 0 SADC
+.model SADC SW(VT=0.5 VH=0.1 RON=1k ROFF=1e12)
+Csh s 0 5p ic=0
+.ic v(s)=0 v(f)=2.65
+.control
+set wr_singlescale
+set wr_vecnames
+tran 0.05n 1.5882e-07 0 0.1n uic
+wrdata C:/Users/varun/Downloads/Nexus_drive/sim/out/csa_sample_2.5.txt v(s) v(f)
+.endc
+.end

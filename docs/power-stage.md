@@ -85,12 +85,12 @@ The phase power section has been copied into the schematic (sheets in [`hardware
 | `Gate Driver` (`gate_driver.kicad_sch`) | DRV8353SRTAR (U5) with its support parts: 47 nF 100 V charge-pump flying cap (CPH–CPL), 1 µF 25 V VCP cap to V+, 1 µF VGLS, 1 µF DVDD, 1 µF VREF, 0.1 µF 100 V VM decoupling, 2 kΩ pull-ups on SDO and nFAULT |
 | `Current Sense` (`current_sense.kicad_sch`) | 22 Ω + 1 nF RC filter on each DRV8353S current-amplifier output (CURx → FCURx to the MCU ADC) |
 
-The netlist of these sheets was checked pin-for-pin against moteus x1. The only differences are the removed DC-link bank and the 6-PWM change below.
+The netlist of these sheets was checked pin-for-pin against moteus x1. The only difference is the 6-PWM change below.
 
-**Not included:** the ceramic DC-link bank (moteus: 36 × 4.7 µF 100 V) and any bulk electrolytic. These are owned by another team member; see the note in the [README](../README.md#note-bulk-capacitance-on-the-battery-bus). Only the 0.1 µF local capacitor in each half-bridge and the gate driver's own support capacitors are on these sheets.
+**DC-link ceramic bank:** `DC Link Bank` sheet (`hardware/bulk_capacitance.kicad_sch`), copied from moteus x1: C39–C74, 36 × 4.7 µF 100 V 1206 (Murata GRJ31CC72A475KE01K), V+ to GNDPWR. On moteus they sit on the bottom side, directly under the six FETs. **Still not included:** the bulk electrolytic at the power input (see the [README](../README.md#note-bulk-capacitance-on-the-battery-bus)).
 
 How the gate driver is wired:
-- **VDRAIN** senses V+ (used for the high-side VDS overcurrent monitor and charge pump). **VM** (driver supply) comes from the **`+12V`** rail, not from the battery (as on moteus x1). This keeps driver dissipation low but means the logic-power sheet must provide +12 V.
+- **VDRAIN** senses V+ (used for the high-side VDS overcurrent monitor and charge pump). **VM** (driver supply) comes from the **`+12V`** rail, not from the battery (as on moteus x1). This keeps driver dissipation low. +12 V comes from the MAX17760 buck on the `Power Input` sheet.
 - **6-PWM mode (changed from moteus):** moteus runs 3x PWM with INLA/B/C tied together as `MOTOR_HIZ`. Our MCU pin plan uses TIM1 complementary outputs, so INLA/B/C are split out. **Firmware must set the DRV8353S `PWM_MODE` register to 6x** and configure dead time in TIM1.
 - `VREF` is the `+3V` rail, so the bidirectional amplifier outputs are centred on VREF/2.
 
@@ -115,7 +115,7 @@ Pins assigned but **not yet connected to a circuit** (ERC reports them as single
 
 **Still needed on the MCU sheet (MCU owner):** decoupling capacitors, VDDA filtering, HSE crystal/oscillator, NRST capacitor and SWD header, BOOT0 pull-down. Power pins are connected to the global `+3V` and `GND` nets.
 
-Nets on the root sheet: `GHx`, `SHx` (= phase output), `GLx`, `SPx`, `SNx` for x = A/B/C link the driver and the bridges. The global supplies `+12V`, `+3V`, `GND` have no source until the logic-power sheet is added. Bus nets are the global labels `V+` and `GNDPWR`.
+Nets on the root sheet: `GHx`, `SHx` (= phase output), `GLx`, `SPx`, `SNx` for x = A/B/C link the driver and the bridges. The global supplies `+12V`, `+5V`, `+3V` come from the `Power Input` sheet. Bus nets are the global labels `V+` and `GNDPWR`.
 
 Deliberately not changed yet: the 0.5 mΩ shunt (still TBD, see Sensing), and no gate resistors or gate pull-downs (moteus has none; see Layout rules).
 

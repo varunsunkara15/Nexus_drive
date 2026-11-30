@@ -1,0 +1,13 @@
+* vph_pwm
+Vsh sh 0 PULSE(0 50.4 0 70n 70n 16.6u 33.33u)
+R28 sh m 49.9k
+R29 m vph 49.9k
+R30 vph 0 4.7k
+C33 vph 0 10n
+.control
+set wr_singlescale
+set wr_vecnames
+tran 20n 600u 0 50n
+wrdata C:/Users/varun/Downloads/Nexus_drive/sim/out/vph_pwm.txt v(vph)
+.endc
+.end

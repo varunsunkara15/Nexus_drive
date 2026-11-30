@@ -300,6 +300,16 @@
 	)
 	(wire
 		(pts
+			(xy 293.37 208.28) (xy 299.72 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "08cb461f-70b2-4aee-8033-2d2ddb69ef50")
+	)
+	(wire
+		(pts
 			(xy 322.58 83.82) (xy 330.2 83.82)
 		)
 		(stroke
@@ -478,7 +488,6 @@
 		)
 		(uuid "283fa458-5ff3-4e51-bb66-a809b0082908")
 	)
-	(wire (pts (xy 293.37 208.28) (xy 299.72 208.28)) (stroke (width 0) (type default)) (uuid "08cb461f-70b2-4aee-8033-2d2ddb69ef50"))
 	(wire
 		(pts
 			(xy 293.37 177.8) (xy 300.99 177.8)
@@ -1929,7 +1938,6 @@
 		)
 		(uuid "4d589db9-985c-46f9-a19a-42590bbc138e")
 	)
-	(label "TEMP_MOTOR"  (at 299.72 208.28 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "784d2779-129c-4995-9ed6-488610f30e70"))
 	(label "GLC"
 		(at 259.08 60.96 180)
 		(effects
@@ -2109,6 +2117,16 @@
 			(justify right bottom)
 		)
 		(uuid "7233280d-994d-4ede-86eb-45ffe2a453c0")
+	)
+	(label "TEMP_MOTOR"
+		(at 299.72 208.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "784d2779-129c-4995-9ed6-488610f30e70")
 	)
 	(label "CAN_RX"
 		(at 327.66 190.5 180)
@@ -3193,6 +3211,52 @@
 		)
 	)
 	(sheet
+		(at 101.6 190.5)
+		(size 27.94 15.24)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "30984f49-cc24-42f2-9919-661f49854739")
+		(property "Sheetname" "Power Input"
+			(at 101.6 189.7884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power_input.kicad_sch"
+			(at 101.6 206.3246 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "nexus_drive"
+				(path "/2d97709d-a8ce-4889-9b37-2fa808653238"
+					(page "12")
+				)
+			)
+		)
+	)
+	(sheet
 		(at 330.2 50.8)
 		(size 30.48 124.46)
 		(exclude_from_sim no)
@@ -3676,7 +3740,6 @@
 				(justify left)
 			)
 		)
-		
 		(instances
 			(project "nexus_drive"
 				(path "/2d97709d-a8ce-4889-9b37-2fa808653238"
@@ -4181,15 +4244,7 @@
 				(justify right)
 			)
 		)
-		(instances
-			(project "nexus_drive"
-				(path "/2d97709d-a8ce-4889-9b37-2fa808653238"
-					(page "9")
-				)
-			)
-		)
-	
-	(pin "TEMP_MOTOR" bidirectional
+		(pin "TEMP_MOTOR" bidirectional
 			(at 293.37 208.28 0)
 			(uuid "0db751fb-1b2e-429f-8597-2d1d107ad7ab")
 			(effects
@@ -4199,7 +4254,14 @@
 				(justify right)
 			)
 		)
-)
+		(instances
+			(project "nexus_drive"
+				(path "/2d97709d-a8ce-4889-9b37-2fa808653238"
+					(page "9")
+				)
+			)
+		)
+	)
 	(sheet
 		(at 63.5 152.4)
 		(size 25.4 12.7)
@@ -4648,6 +4710,52 @@
 			(project "nexus_drive"
 				(path "/2d97709d-a8ce-4889-9b37-2fa808653238"
 					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 63.5 190.5)
+		(size 27.94 15.24)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "bcaadfb1-83a1-4f97-9253-7fabea7c9b69")
+		(property "Sheetname" "DC Link Bank"
+			(at 63.5 189.7884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "bulk_capacitance.kicad_sch"
+			(at 63.5 206.3246 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "nexus_drive"
+				(path "/2d97709d-a8ce-4889-9b37-2fa808653238"
+					(page "11")
 				)
 			)
 		)

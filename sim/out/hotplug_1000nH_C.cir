@@ -1,0 +1,25 @@
+* hotplug_1000nH_C
+Vbat bat 0 PWL(0 0 2n 50.4)
+Rbat bat n1 25m
+Lcab n1 n2 1e-06
+Vi n2 vp 0
+C24 vp c1 0.1u
+R24esr c1 0 15m
+C25 vp c2 0.1u
+R25esr c2 0 15m
+C26 vp c3 0.1u
+R26esr c3 0 15m
+Coss vp 0 4.5n
+Cbank vp nb 70u
+Rbank nb 0 0.5m
+Lel vp ne1 10n
+Rel ne1 ne2 80m
+Cel ne2 0 470u
+.model SMBJ51A D(BV=59.7 IBV=1m RS=3.0 CJO=400p)
+.control
+set wr_singlescale
+set wr_vecnames
+tran 2n 400u 0 5n
+wrdata C:/Users/varun/Downloads/Nexus_drive/sim/out/hotplug_1000nH_C.txt v(vp) i(vi)
+.endc
+.end

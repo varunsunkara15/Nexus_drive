@@ -1,0 +1,20 @@
+* divider_ac
+Vin in 0 dc 0 ac 1
+R24 in m 49.9k
+R25 m vbus 49.9k
+R26 vbus 0 4.7k
+C31 vbus 0 100n
+R28 in m2 49.9k
+R29 m2 vph 49.9k
+R30 vph 0 4.7k
+C33 vph 0 10n
+.control
+set wr_singlescale
+set wr_vecnames
+ac dec 40 1 1meg
+let gbus = mag(v(vbus))
+let gph = mag(v(vph))
+let phph = 180/pi*cph(v(vph))
+wrdata C:/Users/varun/Downloads/Nexus_drive/sim/out/divider_ac.txt gbus gph phph
+.endc
+.end

@@ -1,0 +1,11 @@
+* csa_step
+Vso so 0 PWL(0 1.65 100n 1.65 101n 2.65)
+R19 so f 22
+C29 f 0 1n
+.control
+set wr_singlescale
+set wr_vecnames
+tran 0.1n 1u
+wrdata C:/Users/varun/Downloads/Nexus_drive/sim/out/csa_step.txt v(f)
+.endc
+.end

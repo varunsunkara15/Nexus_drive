@@ -4,7 +4,7 @@
 
 The goal is a compact board that can sit near each joint actuator and drive its motor accurately and efficiently. It should also report back to the robot's main controller.
 
-> **Status:** 🚧 Early development. Schematic in progress (power stage, gate driver, MCU, CAN-FD, encoders and sensing drawn; ERC has 0 errors; logic supplies, DC-link and input protection still to add); PCB layout not started.
+> **Status:** 🚧 Early development. Schematic complete in topology (power stage, DC-link bank, power input + TVS + logic supplies, gate driver, MCU, CAN-FD, encoders, sensing; ERC has 0 errors). Open items are listed in the reviews below. PCB is placed and partly routed, but does not yet contain the DC-link bank or the power-input parts.
 
 ---
 
@@ -76,7 +76,7 @@ Guidance: rated **80 V or higher** (63 V is the bare minimum), capacitance sever
 
 This review covers the schematic at commit `200ccbd`. It was checked against the KiCad netlist, ERC, DRC (schematic parity) and the pin plan in `firmware/STM32G474 Pinout.ioc`. Item numbers continue from the 3 Nov review, so they can be tracked.
 
-**Design intent: the board is deliberately over-specified.** The first target motors are the CubeMars **RO80 KV105** (≈15 A rated, ~50 A peak) and **RO100 KV55** (≈20 A rated, ~62 A peak) at 48 V. The power stage keeps moteus x1's 120 A-class parts so that larger motors can be used later.
+**Design intent: the board is deliberately over-specified.** The first target motors are the CubeMars **RO80 KV105** (≈15 A rated, ~50 A peak) and **RO100 KV55 Standard** (with Hall and temperature sensors; ≈20 A rated, ~62 A peak) at 48 V. The power stage keeps moteus x1's 120 A-class parts so that larger motors can be used later.
 
 **Checks:**
 - **ERC:** 0 errors, plus 9 library-symbol warnings.
@@ -99,20 +99,12 @@ This review covers the schematic at commit `200ccbd`. It was checked against the
 | — | External connectors are merged as the mechanics require: J3 (CAN in/out + motor thermistor) and J5 (both encoder ports). The pinouts in `CHANGES_connectors.txt` match the netlist. |
 
 ### 🔴 Must add before the PCB can work
-- [ ] **N20: the board has no power input.** Nothing on the PCB connects to the battery bus: there's no XT60 or power pads for `V+`, and none for `GNDPWR`. Today `V+` only reaches the FET drains, C21/C24-C26, R24 and the DRV8353 VDRAIN pin. Add the input connector, or solder pads sized for the cable, matching the PDB's XT60 outputs.
-- [ ] **N21: no supply makes the logic rails.** `+12V` (DRV8353 VM), `+5V` (TCAN1042, HC-05) and `+3V`/`+3VA` (MCU, encoders, DRV8353 VREF) all have consumers but **no source**, so the board can't power up. Suggested power tree, with a rough budget:
-
-  | Rail | Feeds | Approx. load | Suggested source |
-  |---|---|---|---|
-  | +12 V | DRV8353 VM (gate drive about 35 mA at 30 kHz, plus quiescent) | ~60–100 mA | Synchronous buck from `V+`, rated for **≥ 80 V input** (regen spikes) |
-  | +5 V | TCAN1042 (~70 mA when dominant), HC-05 (~40 mA) | ~120 mA | Buck or LDO from +12 V |
-  | +3.3 V | STM32G474 at 160 MHz, MA702, two external encoders, TCAN VIO | ~150–200 mA | LDO from +5 V |
-
-  Keep the whole board's idle draw under about **2 W**. During PDB precharge, all 12 drivers together must draw less than about 0.6 A.
-- [ ] **N22: DC-link capacitance is still only 3 × 0.1 µF.** This is the "bulk capacitance" note above, still open. Add the ceramic bank close to each half-bridge, plus bulk at the input (aluminium electrolytic or hybrid polymer, rated 80 V or more). Size the ceramics for ripple current: roughly half the phase RMS current of the largest motor you plan to use.
-- [ ] **N23: input overvoltage protection is missing,** and the FETs are only **80 V** parts (FDMT80080DC) on a 50.4 V bus. Add a TVS from `V+` to `GNDPWR` with standoff at or above 50.4 V and a clamping voltage below 80 V at the expected surge current. That margin is tight, so a TVS alone handles only plug-in spikes. **Regen must be limited in firmware** using the VBUS reading, with a brake resistor if needed.
+- [x] **N20: power input.** `Power Input` sheet: J4 XT60PW-M (matches the PDB's XT60 outputs; pad 1 = −, pad 2 = +).
+- [x] **N21: logic supplies.** Copied from moteus x1: MAX17760 (U7) V+ → +12 V, TPS629203 (U8) +12 V → +5 V, TPS629203 (U9) +5 V → +3.3 V, with test points TP1–TP3 and a 5 V bench input (J6, D11).
+- [x] **N22: DC-link capacitance.** `DC Link Bank` sheet: C39–C74, 36 × 4.7 µF 100 V (as moteus x1). Plus C83/C84, 2 × 100 µF 80 V bulk at the input (not on moteus). Simulation: hot-plug peak ≈ 60 V instead of 99 V (see `sim/results.md`).
+- [x] **N23: input TVS.** D10 SMBJ51D from V+ to GNDPWR (as moteus x1). Regen must still be limited in firmware (see N27).
 - [ ] **N4: stop routing until N20–N23 are drawn.** The PCB is already routed (147 connections left), but the input connector, bulk capacitors and three regulators need space near the power stage and the ground tie. Adding them now will move parts that are already routed.
-- [ ] **N3: FL1 (TDK ACT1210D) pinout still not verified.** The symbol and footprint use windings 1–4 and 2–3 (pads 1/2 on one side, 4/3 on the other). If TDK numbers them differently, CANH and CANL are shorted through the choke. Check the pin drawing in the datasheet on TDK's ACT1210D product page before ordering.
+- [x] **N3: FL1 (TDK ACT1210D) pinout verified.** The TDK datasheet gives windings 1–4 and 2–3, which matches the symbol and footprint (pads 1/2 on one side, 4/3 on the other).
 
 ### 🟠 Should fix
 - [ ] **N24: C20 (DVDD, 1 µF) returns to `GNDPWR`.** The DRV8353 datasheet places the DVDD capacitor to **AGND** (`GND` here). Move it to `GND` next to pin 25.
@@ -129,7 +121,21 @@ This review covers the schematic at commit `200ccbd`. It was checked against the
 - [ ] **N19:** commit the literature review (moteus, ODrive, ODESC, ODRI) to `docs/`.
 - [ ] The status line at the top of this README still says "PCB layout not started".
 
-**Most important:** N20–N23. Without an input connector, logic supplies, DC-link capacitors and input protection, the board can't be powered. Draw them before routing any further.
+**Most important now:** N26–N27 below, then update the PCB from the schematic (N4).
+
+## Power input and RO100 KV55 Standard check (25 Nov 2026)
+
+Motor: CubeMars **RO100 KV55 Standard**, the version with Hall and temperature sensors (48 V, 4 N·m / 20 A rated, 12 N·m / 62 A peak, 143 mΩ and 137 µH phase-to-phase, 21 pole pairs, no-load ≈ 2550 rpm, rotor inertia ≈ 8700 g·cm², 710 g). This board has no Hall inputs; the MA702 encoder gives the rotor angle, so the motor's Hall wires stay unconnected.
+
+**Works with the motor:** electrical frequency ≤ 893 Hz (34 PWM periods per cycle at 30 kHz); ripple ≈ 3.9 A p-p at 30 kHz; gain 40 gives ±70 A (40 mA/LSB) over the 62 A peak; DC input ≈ 19 A at rated and ≈ 37 A for 12 N·m at 1000 rpm, within XT60 ratings; FET conduction ≈ 2.4 W at rated current; VBUS range 73 V.
+
+- [x] **N25: logic supplies start at very low input voltage.** Fixed: R51 (3.32 MΩ) / R52 (140 kΩ) divider on MAX17760 EN/UVLO, so the supplies turn on at ≈ 30 V (V_th 1.215 V) and stay off during PDB precharge. EN sees ≈ 3.2 V at 80 V (abs max 26 V).
+- [ ] **N26: ground tie location.** moteus ties GND to GNDPWR at the power input; here NT8 sits under the DRV8353. The 12 V buck's output caps (C80, C81) return to GND, so its switching current flows through NT8. Place the power-input block right next to NT8, or move the tie.
+- [ ] **N27: regen.** The rotor alone stores ≈ 31 J at 2550 rpm. The bus (≈ 270 µF) can absorb only ≈ 0.14 J between 50.4 V and 60 V. If the battery or PDB disconnects while the joint is braking, the bus will pump past 80 V within milliseconds. Limit regen current in firmware using VBUS, apply the "short the motor" strategy on overvoltage, and decide on a brake chopper.
+- [ ] **N28: pick MPNs** for C83/C84 (≥ 80 V, ESR ≈ 0.2–0.4 Ω, 10 × 10 mm).
+- [ ] **N30: confirm the motor's temperature sensor.** The RO100 KV55 Standard has a built-in temperature sensor on its Hall/temperature lead (30 AWG), but CubeMars doesn't publish its type. Measure it (≈ 10 kΩ at 25 °C and falling when warm = 10 k NTC, which matches R35) or ask CubeMars, get its B-value for the firmware, and identify its two wires so they go to J5 pins 13/14.
+- [ ] **N29: +3.3 V budget.** TPS629203 is a 300 mA part. The MCU, MA702 and LEDs use ≈ 100–150 mA, leaving ≈ 150 mA for both external encoders. Their PTCs hold 100 mA each, so check the real encoder current or use a higher-current buck for +3.3 V.
+
 
 ## Getting started
 
@@ -151,7 +157,7 @@ Then open `hardware/nexus_drive.kicad_pro` in KiCad.
 - [x] Create the KiCad project and repository
 - [ ] Define the specifications (battery voltage ✅, motor current, motor type)
 - [ ] Choose the main parts (gate driver ✅, MOSFETs ✅, MCU ✅, shunts, encoder)
-- [ ] Draw the schematic (phase power section ✅, gate driver ✅, MCU pin connections ✅, CAN-FD ✅, encoders ✅, sensing ✅, logic supplies, DC-link, input protection)
+- [x] Draw the schematic (phase power section ✅, gate driver ✅, MCU pin connections ✅, CAN-FD ✅, encoders ✅, sensing ✅, logic supplies ✅, DC-link ✅, input protection ✅)
 - [ ] Lay out the PCB
 - [ ] Run design review, DRC and ERC
 - [ ] Order and assemble the first prototype
