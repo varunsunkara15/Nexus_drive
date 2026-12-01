@@ -230,9 +230,23 @@ The first layout was a Ø65 mm board that does not fit the actuator: its mountin
 
 ### Outline and mounting
 - **Shape:** Ø90 mm circle, centred on the motor axis, with a **flat edge at +38.5 mm** on the gearbox side. The flat keeps 1.5 mm clearance to the series-elastic spring envelope (currently a placeholder in CAD).
-- **Mounting:** 4 × M3 heat-set inserts in the rear-housing bosses at (±21.8, ±30.0) mm from the motor axis, M3 × 8 screws, Ø9 mm copper keep-out around each hole on the outer layers. One boss is 2 mm short in the CAD; the mech team is checking it.
+- **Mounting:** 4 × M3 heat-set inserts in the rear-housing bosses at (±21.8, ±30.0) mm from the motor axis, M3 × 8 screws, Ø9 mm copper keep-out around each hole on the outer layers. All four bosses are the same height (the short boss in the CAD is a modelling error).
 - **Stack-up:** 4 layers, 1.6 mm.
 - **Housing features** (angles around the motor axis in the CAD frame): the motor phase leads come up at about −75° to −115°, the motor's sensor header sits near −45°, and the housing has a Ø15 mm cable notch on the gearbox side (0°). The draft outline with these marked is in `hardware/drafts/board_outline_v2.kicad_pcb`.
+
+### Board setup (done 1 Dec)
+- **Outline and holes:** Ø90 outline with the flat, H1–H4 with keep-outs, and guide drawings (housing, spring envelope, cable notch, phase-lead and sensor-header areas) are in `nexus_drive.kicad_pcb`. The old Ø65 outline, its three holes and its space-reservation drawings are removed.
+- **Stack-up:** 4 layers, 1.6 mm, **2 oz outer / 1 oz inner** copper, ENIG finish (dielectric thicknesses are approximate; match the fab's stack-up when ordering). 2 oz halves the width a power path needs: about 6 mm instead of 12 mm for 20 A continuous on an outer layer (IPC-2221, 20 °C rise).
+- **Rules:** minimum track and gap 0.2 mm everywhere (JLCPCB's 2 oz limit). No pad-to-pad violations: the 0.5 mm-pitch parts (MCU, DRV8353, MA702) still fit.
+
+### Kept from the first layout
+The first layout was centred on the same motor axis, so its core still fits inside the new outline without touching the new holes:
+- **Two-sided assembly:** power stage, gate driver, shunts and phase pads on the front; MCU, CAN transceiver, MA702, crystal and sensing dividers on the back.
+- **Power stage block:** three half-bridge columns (Q1/Q2, Q3/Q4, Q5/Q6) side by side, 14.5 mm apart, with the high-side FET above the low-side, the 2512 shunt below each, and the phase pads X1–X3 at the bottom. That edge faces the motor phase leads in the new actuator.
+- **DRV8353 (U5)** just above the bridges on the front, with the MCU (U1) directly behind it on the back, so gate, current-sense and SPI paths stay short. The GND–GNDPWR tie NT8 sits under U5.
+- **U6** on the back on the motor axis, and the phase/bus dividers along the bottom of the back side.
+- **Net classes:** Gate (0.384 mm tracks, 0.23 mm gap), HV (0.23 mm gap) and Current Sense, with all three phases assigned. Vias 0.6/0.3 mm. JLCPCB hole-spacing rule in `nexus_drive.kicad_dru`.
+- **Not kept:** the old routing. It was drawn with 0.15 mm gaps and fails the 0.2 mm rule in 316 places, and the power nets were never routed, so the board is re-routed. Connector positions (J1, J2, J3, J5) also change.
 
 ### Placement rules
 - **U6 (MA702 encoder):** bottom side, exactly on the motor axis; the shaft magnet is about 5 mm below the board.
@@ -249,7 +263,7 @@ The first layout was a Ø65 mm board that does not fit the actuator: its mountin
 5. DRC, schematic parity and a review before ordering.
 
 ### Open questions for the mech team
-- The short boss, the final spring envelope, the cover material over the antenna, and the external encoder positions and cable lengths.
+- The final spring envelope, the cover material over the antenna, and the external encoder positions and cable lengths.
 
 ## Getting started
 
