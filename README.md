@@ -4,7 +4,7 @@
 
 The goal is a compact board that can sit near each joint actuator and drive its motor accurately and efficiently. It should also report back to the robot's main controller.
 
-> **Status:** 🚧 Early development. Schematic complete in topology (power stage, DC-link bank, power input + TVS + logic supplies, gate driver, MCU, CAN-FD, encoders, sensing; ERC has 0 errors). Open items are listed in the reviews below. PCB is placed and partly routed, but does not yet contain the DC-link bank or the power-input parts.
+> **Status:** 🚧 Early development. The schematic is complete (power stage, DC-link bank, power input + TVS + logic supplies, gate driver, MCU, CAN-FD, Bluetooth, encoders, sensing; ERC has 0 errors). Open items are listed in the reviews below. The PCB is being redesigned for the actuator: see [PCB plan](#pcb-plan-new-board).
 
 ---
 
@@ -15,19 +15,24 @@ Nexus_drive/
 ├── hardware/                     KiCad 10 project (open nexus_drive.kicad_pro)
 │   ├── nexus_drive.kicad_pro     Project file
 │   ├── nexus_drive.kicad_sch     Root schematic sheet
+│   ├── power_input.kicad_sch     XT60 input, TVS, bulk capacitors, +12 V / +5 V / +3.3 V supplies
+│   ├── bulk_capacitance.kicad_sch  DC-link ceramic bank (36 × 4.7 µF 100 V)
 │   ├── gate_driver.kicad_sch     DRV8353S gate driver and support parts
 │   ├── h_bridge.kicad_sch        One half-bridge (MOSFETs, shunt, phase output), used 3× for phases A/B/C
 │   ├── current_sense.kicad_sch   RC filters on the current-sense amplifier outputs
-│   ├── stm32g474.kicad_sch       STM32G474METx MCU, wired to the pin plan
-│   ├── can_fd.kicad_sch          TCAN1042GV CAN-FD transceiver and bus connectors
-│   ├── encoders.kicad_sch        On-board MA702GQ encoder and external SPI encoder connectors
+│   ├── stm32g474.kicad_sch       STM32G474METx MCU, SWD, status LEDs, BM78 Bluetooth
+│   ├── can_fd.kicad_sch          TCAN1042GV CAN-FD transceiver and pass-through connector J3
+│   ├── encoders.kicad_sch        On-board MA702GQ encoder and the external sensor connector J5
 │   ├── sensing.kicad_sch         Bus and phase voltage dividers, FET and motor temperature inputs
+│   ├── comms-mcu-review.md       Comms/MCU reference: pinouts, part choices, CAN bus load, firmware notes
 │   ├── nexus_drive.kicad_sym     Project symbols (TCAN1042GV, MA702GQ, EMI filter)
-│   ├── nexus_drive.kicad_pcb     PCB layout (not started)
+│   ├── nexus_drive.kicad_pcb     PCB layout (being redesigned, see PCB plan)
 │   ├── fp-lib-table, sym-lib-table   Project library tables
 │   └── lib/                      Project-local symbol and footprint libraries (moteus)
 ├── firmware/
-│   └── Comms Component Selection.ioc   STM32CubeMX pin assignment for the MCU
+│   ├── STM32G474 Pinout.ioc      STM32CubeMX pin and clock configuration for the MCU
+│   └── Core/                     Status LED driver (nexus_status_led.c/.h)
+├── sim/                          ngspice hot-plug simulations and results
 ├── docs/
 │   └── power-stage.md            Power stage design notes
 ├── LICENSES/, NOTICE.md          Attribution for files derived from mjbots moteus (Apache-2.0)
@@ -60,7 +65,7 @@ These are the intended targets. Values still marked **TBD** will be filled in as
 | Overvoltage protection | Input TVS, bulk capacitor, 100 V ceramic DC-link bank, anti-spark connector |
 | Encoder interface | 3 × SPI: on-board MA702GQ magnetic encoder, 2 external connectors |
 | Communication | CAN-FD (TCAN1042GV), daisy chain through J3 (6-pin JST-PH: bus in + bus out), Bluetooth (BM78) |
-| Board dimensions | TBD |
+| Board dimensions | Ø90 mm round with a flat edge on the gearbox side, 4 × M3 mounting holes (see [PCB plan](#pcb-plan-new-board)) |
 
 ### Note: bulk capacitance on the battery bus
 
@@ -103,7 +108,7 @@ This review covers the schematic at commit `200ccbd`. It was checked against the
 - [x] **N21: logic supplies.** Copied from moteus x1: MAX17760 (U7) V+ → +12 V, TPS629203 (U8) +12 V → +5 V, TPS629203 (U9) +5 V → +3.3 V, with test points TP1–TP3 and a 5 V bench input (J6, D11).
 - [x] **N22: DC-link capacitance.** `DC Link Bank` sheet: C39–C74, 36 × 4.7 µF 100 V (as moteus x1). Plus C83/C84, 2 × 100 µF 80 V bulk at the input (not on moteus). Simulation: hot-plug peak ≈ 60 V instead of 99 V (see `sim/results.md`).
 - [x] **N23: input TVS.** D10 SMBJ51D from V+ to GNDPWR (as moteus x1). Regen must still be limited in firmware (see N27).
-- [ ] **N4: stop routing until N20–N23 are drawn.** The PCB is already routed (147 connections left), but the input connector, bulk capacitors and three regulators need space near the power stage and the ground tie. Adding them now will move parts that are already routed.
+- [x] **N4: stop routing until N20–N23 are drawn.** N20–N23 are drawn. The old placement and routing were for the Ø65 outline, which does not fit the actuator, so the board is re-laid on the new outline (see [PCB plan](#pcb-plan-new-board)).
 - [x] **N3: FL1 (TDK ACT1210D) pinout verified.** The TDK datasheet gives windings 1–4 and 2–3, which matches the symbol and footprint (pads 1/2 on one side, 4/3 on the other).
 
 ### 🟠 Should fix
@@ -120,7 +125,7 @@ This review covers the schematic at commit `200ccbd`. It was checked against the
 - [x] **N17:** J2 is now the standard ARM Cortex 10-pin SWD header (keyed, 1.27 mm). Y1 = ABM8-16.000MHZ-9-D1G-T (−40 to +85 °C) with 2 × 10 pF.
 - [x] **N18:** keep the 120 Ω + JP2 for this revision; revisit split termination if the harness fails EMC testing.
 - [ ] **N19:** commit the literature review (moteus, ODrive, ODESC, ODRI) to `docs/`.
-- [ ] The status line at the top of this README still says "PCB layout not started".
+- [x] The status line at the top of this README is up to date.
 
 **Most important now:** N26–N27 below, then update the PCB from the schematic (N4).
 
@@ -161,11 +166,38 @@ This review covers branch `comms/bluetooth-bm78` at commit `34ca7fb`. That commi
 - [ ] **N31: rail current (follows N29).** Agreed: change U8, and probably U9, to **TPS629206** (0.6 A, same family and pinout per TI's device comparison table; TPS629203 is 0.3 A). Then recheck **U7 (MAX17760)**. It feeds the DRV8353 VM (about 35–60 mA) plus the whole +5 V rail. Confirm U7's rated output current against the new 5 V load. If the 12 V rail becomes the limit, choose a larger part.
 - [ ] **N32: bus voltage ceiling.** The FETs are 80 V, and U7's maximum input voltage is in the same range. D10 only absorbs short spikes, so regen (N27) must be capped by a firmware overvoltage trip at about 56–58 V, with a brake resistor if the motor can pump the bus above that.
 - [ ] **N33: BM78 antenna and population.** Place U10 at a board edge with the antenna keep-out free of copper on every layer, as the Microchip layout guide requires. Check RF range inside the actuator housing. Also decide whether every one of the 12 drivers needs Bluetooth, or whether U10 is fitted only on debug boards. It adds cost and per-board pairing. **Decided 1 Dec: U10 is fitted on every board.** The antenna placement remains for the PCB stage.
-- [ ] **N4 (rest): PCB.** About 90 new parts (36 DC-link capacitors, XT60, three regulators, BM78) need placing. Re-lay the power stage first, then route.
+- [ ] **N4 (rest): PCB.** About 90 new parts (36 DC-link capacitors, XT60, three regulators, BM78) need placing. Re-lay the power stage first, then route. Steps in the [PCB plan](#pcb-plan-new-board).
 
 ### 🟡 Housekeeping
 - [ ] **N34:** D11's value says "US1B", but its MPN is STPS1H100A. Make them match.
 - [ ] **N35: README numbering.** `main` has a 27 Nov review whose N25–N28 mean different things from this branch. When this branch is merged into `main`, keep this branch's README review sections and drop the 27 Nov section from `main`. Its open items (CAN pass-through, FL1 value, capacitor ratings, RGB headroom) are resolved or carried here. The only one left is to add voltage ratings to C23 (≥ 16 V) and C20 (≥ 6.3 V).
+
+## PCB plan (new board)
+
+The first layout was a Ø65 mm board that does not fit the actuator: its mounting holes miss the housing bosses, and it has no room for the power input, DC-link bank, regulators or Bluetooth. The board is being re-laid from scratch on an outline measured from the hip-pitch actuator CAD (`hip_pitch.stp`).
+
+### Outline and mounting
+- **Shape:** Ø90 mm circle, centred on the motor axis, with a **flat edge at +38.5 mm** on the gearbox side. The flat keeps 1.5 mm clearance to the series-elastic spring envelope (currently a placeholder in CAD).
+- **Mounting:** 4 × M3 heat-set inserts in the rear-housing bosses at (±21.8, ±30.0) mm from the motor axis, M3 × 8 screws, Ø9 mm copper keep-out around each hole on the outer layers. One boss is 2 mm short in the CAD; the mech team is checking it.
+- **Stack-up:** 4 layers, 1.6 mm.
+- **Housing features** (angles around the motor axis in the CAD frame): the motor phase leads come up at about −75° to −115°, the motor's sensor header sits near −45°, and the housing has a Ø15 mm cable notch on the gearbox side (0°). The draft outline with these marked is in `hardware/drafts/board_outline_v2.kicad_pcb`.
+
+### Placement rules
+- **U6 (MA702 encoder):** bottom side, exactly on the motor axis; the shaft magnet is about 5 mm below the board.
+- **Connectors:** J3 (CAN) and J5 (sensors) at the edge facing the cable exit; J4 (XT60) where the battery lead can reach; J2 (SWD, vertical plug) where a probe cable fits with the cover off.
+- **U10 (BM78):** antenna at the board edge, no copper on any layer under it, metal kept at least 15 mm away. Check the range with the actuator housing and cover fitted.
+- **Power stage:** half-bridges, shunts and phase pads close to the motor phase leads; DC-link capacitors spread along the bridges; XT60, TVS and bulk capacitors between the input and the bridges.
+- **Grounds:** place the power-input block next to the GND–GNDPWR tie (NT8), or move the tie (N26). Keep the GNDA star point quiet, away from switching currents.
+
+### Steps
+1. Replace the board outline and holes with the new outline and set the 4-layer 1.6 mm stack-up.
+2. Update the PCB from the schematic: about 90 new parts, new footprints for J2, J3, FL1 and Y1, and J1 removed.
+3. Place the fixed parts first (U6, mounting holes, connectors, BM78), then the power stage and DC-link bank, regulators, gate driver and MCU, then the rest.
+4. Route power and ground planes first, then the gate drive and current sense, then the signals.
+5. DRC, schematic parity and a review before ordering.
+
+### Open questions for the mech team
+- The short boss, the final spring envelope, the cover material over the antenna, and the external encoder positions and cable lengths.
 
 ## Getting started
 

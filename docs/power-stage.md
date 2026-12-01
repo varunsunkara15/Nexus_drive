@@ -96,7 +96,7 @@ How the gate driver is wired:
 
 ## MCU connections
 
-The MCU sheet (`hardware/stm32g474.kicad_sch`) holds an **STM32G474METx (LQFP-80)** with the pin assignment from `firmware/Comms Component Selection.ioc`.
+The MCU sheet (`hardware/stm32g474.kicad_sch`) holds an **STM32G474METx (LQFP-80)** with the pin assignment from `firmware/STM32G474 Pinout.ioc`.
 
 | Net | MCU pin | Function | DRV8353S / circuit |
 |---|---|---|---|

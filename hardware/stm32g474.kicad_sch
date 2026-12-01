@@ -5516,7 +5516,7 @@
 				(embedded_fonts no)
 			)
 	)
-	(text "D2: +3VA = +3V via ferrite bead, feeds VDDA (pin 29) and VREF+ (pin 28)."
+	(text "+3VA = +3V via ferrite bead, feeds VDDA (pin 29) and VREF+ (pin 28)."
 		(exclude_from_sim no)
 		(at 180.34 58.42 0)
 		(effects
@@ -5549,7 +5549,7 @@
 		)
 		(uuid "b542ecc9-471c-4049-bde5-8e1f2e3ab11b")
 	)
-	(text "D1: VBAT / VDD decoupling. 100nF x6 (VBAT pin 1, VDD pins 16/41/51/62/80) + 4.7uF x2 bulk."
+	(text "VBAT / VDD decoupling. 100nF x6 (VBAT pin 1, VDD pins 16/41/51/62/80) + 4.7uF x2 bulk."
 		(exclude_from_sim no)
 		(at 167.64 44.45 0)
 		(effects
@@ -5582,7 +5582,7 @@
 		)
 		(uuid "c79c72d7-c166-4c48-88ec-a57c5ef60131")
 	)
-	(text "Set UCPD1_DBDIS=1 at boot, else PA9/PA10 high enables 5.1k pull-downs on PB6/PB4 (DS12288 Table 12 note 6)."
+	(text "Keep UCPD dead-battery disabled - CubeMX SYS setting - else PB6/PB4 get 5.1k pull-downs."
 		(exclude_from_sim no)
 		(at 262.89 224.79 0)
 		(effects
@@ -5604,7 +5604,7 @@
 		)
 		(uuid "cb8309cc-600b-4ff1-a040-8a01bf0d2a2d")
 	)
-	(text "STM32G474METx (LQFP-80). Pin assignment from 'Comms Component Selection.ioc'."
+	(text "STM32G474METx (LQFP-80). Pin assignment: firmware/STM32G474 Pinout.ioc."
 		(exclude_from_sim no)
 		(at 25.4 25.4 0)
 		(effects
@@ -5626,7 +5626,7 @@
 		)
 		(uuid "cd6cbbdf-864b-42ef-a076-1a658746ac58")
 	)
-	(text "D3-D5: NRST cap, SWD header, BOOT0 pulldown + solder jumper to +3V."
+	(text "NRST cap, SWD header, BOOT0 pull-down + solder jumper to +3V."
 		(exclude_from_sim no)
 		(at 76.2 91.44 0)
 		(effects
@@ -10270,7 +10270,7 @@
 	(label "BT_MODE" (at 228.6 127 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "490702ed-5624-4d7f-a67a-fc90bddbd2fc"))
 	(wire (pts (xy 223.52 142.24) (xy 228.6 142.24)) (stroke (width 0) (type default)) (uuid "8e683c27-67cb-466e-8995-c732f7f1cf86"))
 	(label "BT_RST_N" (at 228.6 142.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "289f685a-d7cf-44fb-8b75-5c415a7f2994"))
-	(text "U10 BM78SPPS5MC2: on-board Bluetooth (Classic SPP + BLE), replaces the HC-05 cable (old J1).\nTransparent UART on USART3: PB10 TX > HCI_RXD, PE15 RX < HCI_TXD. Default 115200 baud.\nStatus (DS60001380 Table 2-4): P1_5 > PB11 BT_STATUS1 (low = link), P0_4 > PD9 BT_STATUS2.\nPA15 BT_MODE > P2_0: high = APP mode, low + reset = Test mode. PB4 BT_RST_N. PD2 BT_RX_IND > P3_3.\nMode pins (Flash variant, Table 2-1): APP = P2_0 H, P2_4 H, EAN L. JP3 keeps EAN low.\nTo reflash: cut JP3 and pull P2_4 low. TP4-TP10: 3.3 V USB-UART + Microchip UI tool (hold U1 in reset).\nBAT_IN and SW_BTN need 3.3-4.2 V: fed from BT_3V6 = U11 TLV70036 (3.6 V +/-2 %) off +5V.\nLayout: antenna at the board edge, no copper on any layer under it, metal >= 15 mm away (Section 8)." (exclude_from_sim no) (at 322.58 175.26 0) (effects (font (size 1.0 1.0)) (justify left top)) (uuid "04c0753c-9d73-4ebc-8538-0c0b2cea3347"))
+	(text "U10 BM78SPPS5MC2: on-board Bluetooth (Classic SPP + BLE).\nTransparent UART on USART3: PB10 TX > HCI_RXD, PE15 RX < HCI_TXD. Default 115200 baud.\nStatus (DS60001380 Table 2-4): P1_5 > PB11 BT_STATUS1 (low = link), P0_4 > PD9 BT_STATUS2.\nPA15 BT_MODE > P2_0: high = APP mode, low + reset = Test mode. PB4 BT_RST_N. PD2 BT_RX_IND > P3_3.\nMode pins (Flash variant, Table 2-1): APP = P2_0 H, P2_4 H, EAN L. JP3 keeps EAN low.\nTo reflash: cut JP3 and pull P2_4 low. TP4-TP10: 3.3 V USB-UART + Microchip UI tool (hold U1 in reset).\nBAT_IN and SW_BTN need 3.3-4.2 V: fed from BT_3V6 = U11 TLV70036 (3.6 V +/-2 %) off +5V.\nLayout: antenna at the board edge, no copper on any layer under it, metal >= 15 mm away (Section 8)." (exclude_from_sim no) (at 322.58 175.26 0) (effects (font (size 1.0 1.0)) (justify left top)) (uuid "04c0753c-9d73-4ebc-8538-0c0b2cea3347"))
 	(symbol (lib_id "Regulator_Linear:TLV70036_SOT23-5") (at 322.58 72.39 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "6ce50a90-94c9-4f55-bbcb-caf628c78675") (property "Reference" "U11" (at 322.58 63.5 0) (effects (font (size 1.27 1.27)))) (property "Value" "TLV70036DDCR" (at 322.58 65.41 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_TO_SOT_SMD:TSOT-23-5" (at 322.58 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv700.pdf" (at 322.58 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "LDO 3.6 V 200 mA: dedicated BM78 supply (BAT_IN/SW_BTN need 3.3-4.2 V)" (at 322.58 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "TLV70036DDCR" (at 322.58 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "0c9ae720-33a7-4161-a7b5-0b230aa5431b")) (pin "2" (uuid "e6f54113-8ca1-494f-85bf-b74593ee0306")) (pin "3" (uuid "cc93efd8-0310-477d-97f5-c0376115b4ea")) (pin "4" (uuid "c4d4ccf8-cfbb-46fe-b1e1-fc824ae16815")) (pin "5" (uuid "73593c42-5525-47cf-bd02-2f577401d811")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/5f0c7e2a-3b1d-4c8e-9a6f-2d4b8e1c7a90" (reference "U11") (unit 1)))))
 	(global_label "+5V" (shape passive) (at 307.34 69.85 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "7060288b-a08c-4305-b92c-a62a17f999cf") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 307.34 69.85 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify right))))
 	(wire (pts (xy 307.34 69.85) (xy 309.88 69.85)) (stroke (width 0) (type default)) (uuid "d9d505f4-2079-4121-a936-593d5c1ca5f3"))

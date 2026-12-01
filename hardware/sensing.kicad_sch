@@ -745,7 +745,7 @@
 		)
 		(uuid "0ee0bdc3-e9cc-467e-b5a9-f750ca765040")
 	)
-	(text "Motor NTC via J3 pins 7-8 (CAN sheet)"
+	(text "Motor NTC via J5 pins 13-14 (10k, B3950)"
 		(exclude_from_sim no)
 		(at 152.146 164.338 0)
 		(effects
@@ -756,7 +756,7 @@
 		)
 		(uuid "142e7601-cf66-47a6-848e-59782ff82a66")
 	)
-	(text "D14 / D15: NTC temperature sensing (10k pull-up to +3VA, 10k NTC to GNDA)"
+	(text "Temperature sensing: 10k pull-up to +3VA, 10k NTC (B3950) to GNDA"
 		(exclude_from_sim no)
 		(at 25.4 109.22 0)
 		(effects
@@ -811,7 +811,7 @@
 		)
 		(uuid "2b238c9c-a51b-458a-978e-c7864ad6e3ca")
 	)
-	(text "D12: DC bus voltage sensing (V+ -> VBUS)"
+	(text "DC bus voltage sensing (V+ -> VBUS)"
 		(exclude_from_sim no)
 		(at 25.4 27.94 0)
 		(effects
@@ -822,7 +822,7 @@
 		)
 		(uuid "3ff0d4da-728d-4e22-9e24-6d59316246b7")
 	)
-	(text "D13: Phase voltage sensing (PH_A/B/C -> VPH_A/B/C)"
+	(text "Phase voltage sensing (PH_A/B/C -> VPH_A/B/C)"
 		(exclude_from_sim no)
 		(at 82.55 27.94 0)
 		(effects

@@ -1625,7 +1625,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "D8: common-mode choke + NUP2105L CAN protector on CANH/CANL. 0-ohm bypass resistors across the choke to be added at layout."
+	(text "CAN protection: FL1 common-mode choke + D1 NUP2105L on CANH/CANL. Optional 0-ohm bypass across FL1 at layout."
 		(exclude_from_sim no)
 		(at 63.5 64.77 0)
 		(effects
@@ -1636,7 +1636,7 @@
 		)
 		(uuid "3fa74f3d-748b-4f1a-b742-25dc4b5f46f8")
 	)
-	(text "U2 TCAN1042GV: VCC = +5V, VIO = +3V. R2 pulls STB low. FL1 51 uH for CAN-FD data rates, windings CANH 1-4, CANL 2-3."
+	(text "U2 TCAN1042GV: VCC = +5V, VIO = +3V. R2 pulls STB low. FL1 51 uH, windings CANH 1-4, CANL 2-3."
 		(exclude_from_sim no)
 		(at 63.5 60.96 0)
 		(effects
