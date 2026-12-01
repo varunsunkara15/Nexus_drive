@@ -239,14 +239,21 @@ The first layout was a Ø65 mm board that does not fit the actuator: its mountin
 - **Stack-up:** 4 layers, 1.6 mm, **2 oz outer / 1 oz inner** copper, ENIG finish (dielectric thicknesses are approximate; match the fab's stack-up when ordering). 2 oz halves the width a power path needs: about 6 mm instead of 12 mm for 20 A continuous on an outer layer (IPC-2221, 20 °C rise).
 - **Rules:** minimum track and gap 0.2 mm everywhere (JLCPCB's 2 oz limit). No pad-to-pad violations: the 0.5 mm-pitch parts (MCU, DRV8353, MA702) still fit.
 
-### Kept from the first layout
-The first layout was centred on the same motor axis, so its core still fits inside the new outline without touching the new holes:
+### Lessons from the first layout
+The first layout was scrapped: every part is now off the board, in a staging area left of the outline, grouped by schematic sheet. What went wrong, so it does not happen again:
+- **The outline was guessed** (Ø65, three holes) before the actuator CAD was measured, and the holes missed the housing bosses. Now the outline and holes come from `hip_pitch.stp`.
+- **Parts were placed and routed before the schematic was finished.** The power input, DC-link bank and regulators did not exist yet, so their space was guessed with reservation boxes. Now: no placement in an area until its schematic is final.
+- **Connectors were placed without knowing the cable exits**, plug clearance or part heights. Now: no edge connector until the mech team gives the cable directions and height limits.
+- **Signals were routed before power and ground**, and the power nets were never routed. Now: power and ground first.
+- **Copper and rules were not fixed before routing.** The tracks used 0.15 mm gaps, which 2 oz copper does not allow. Now: stack-up and rules are fixed first (done).
+- **Process:** "Update PCB from Schematic" drops new parts at the cursor, and "Delete footprints with no symbol" removes mechanical parts unless they are marked board-only. H1–H4 are now board-only.
+
+Good decisions worth reusing, but only after checking them against the new outline and the mech answers:
 - **Two-sided assembly:** power stage, gate driver, shunts and phase pads on the front; MCU, CAN transceiver, MA702, crystal and sensing dividers on the back.
-- **Power stage block:** three half-bridge columns (Q1/Q2, Q3/Q4, Q5/Q6) side by side, 14.5 mm apart, with the high-side FET above the low-side, the 2512 shunt below each, and the phase pads X1–X3 at the bottom. That edge faces the motor phase leads in the new actuator.
-- **DRV8353 (U5)** just above the bridges on the front, with the MCU (U1) directly behind it on the back, so gate, current-sense and SPI paths stay short. The GND–GNDPWR tie NT8 sits under U5.
-- **U6** on the back on the motor axis, and the phase/bus dividers along the bottom of the back side.
+- **Power stage:** three half-bridge columns side by side, high-side FET above low-side, shunt below each and the phase pads at the end facing the motor phase leads.
+- **DRV8353 (U5) above the bridges, with the MCU (U1) directly behind it on the back**, so gate, current-sense and SPI paths stay short. The GND–GNDPWR tie NT8 under U5.
+- **U6** on the back on the motor axis.
 - **Net classes:** Gate (0.384 mm tracks, 0.23 mm gap), HV (0.23 mm gap) and Current Sense, with all three phases assigned. Vias 0.6/0.3 mm. JLCPCB hole-spacing rule in `nexus_drive.kicad_dru`.
-- **Not kept:** the old routing. It was drawn with 0.15 mm gaps and fails the 0.2 mm rule in 316 places, and the power nets were never routed, so the board is re-routed. Connector positions (J1, J2, J3, J5) also change.
 
 ### Placement rules
 - **U6 (MA702 encoder):** bottom side, exactly on the motor axis; the shaft magnet is about 5 mm below the board.
@@ -256,8 +263,8 @@ The first layout was centred on the same motor axis, so its core still fits insi
 - **Grounds:** place the power-input block next to the GND–GNDPWR tie (NT8), or move the tie (N26). Keep the GNDA star point quiet, away from switching currents.
 
 ### Steps
-1. Replace the board outline and holes with the new outline and set the 4-layer 1.6 mm stack-up.
-2. Update the PCB from the schematic: about 90 new parts, new footprints for J2, J3, FL1 and Y1, and J1 removed.
+1. ✅ Replace the board outline and holes with the new outline and set the 4-layer 1.6 mm stack-up.
+2. ✅ Update the PCB from the schematic: about 90 new parts, new footprints for J2, J3, FL1 and Y1, and J1 removed. Old routing deleted; all parts parked off the board.
 3. Place the fixed parts first (U6, mounting holes, connectors, BM78), then the power stage and DC-link bank, regulators, gate driver and MCU, then the rest.
 4. Route power and ground planes first, then the gate drive and current sense, then the signals.
 5. DRC, schematic parity and a review before ordering.
