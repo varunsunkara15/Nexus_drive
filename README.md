@@ -190,7 +190,7 @@ This review covers `main` at commit `8c09fce`, which includes the merged `comms/
 | Communications | CAN-FD (TCAN1042GV) with pass-through, BM78 Bluetooth, 10-pin SWD. | ✅ Unitree uses RS-485, and CAN-FD is the moteus choice. Bus load was checked in `comms-mcu-review.md`. |
 | Protection and sensing | DRV8353 VDS and gate faults → TIM1_BKIN, VBUS and phase-voltage dividers, 2 FET NTCs, motor NTC. | ✅, except the bus overvoltage response time (N36). |
 
-**Verdict:** the schematic is complete in topology and the choices match the goal. Resolve N36 before layout, because it may add a trace or a pin. The rest can be closed during layout or bring-up.
+**Verdict:** the schematic is complete in topology and the choices match the goal. Resolve N36 and N40 before layout, because they may add a trace, a pin or a footprint. The rest can be closed during layout or bring-up.
 
 ### ✅ Closed
 - **N24:** C20 on `GNDPWR` is correct, per the TI pin table (see 30 Nov).
@@ -204,6 +204,14 @@ This review covers `main` at commit `8c09fce`, which includes the merged `comms/
   2. **Better, as on most commercial drives:** feed a VBUS divider tap to an STM32G474 **comparator** input. Use a spare pin (PA1, PA3, PA4, PA5, PB0 or PB2; check which are COMPx_INP in DS12288) and route the comparator output to **TIM1_BKIN2**, with the break outputs set to "all low sides on". That shorts the motor in hardware within microseconds, which is the safe response in `docs/power-stage.md`.
 
   Use the trip level from `docs/power-stage.md` (52–54 V). It replaces the 56–58 V in N32.
+
+- [ ] **N40: where regen energy goes (brake chopper: yes or no).** This closes the open question in `docs/power-stage.md`. The capacitors can't absorb regen on their own. One board's ≈ 270 µF stores only **≈ 0.06 J** between 50 V and 54 V, and all 12 boards together store ≈ 0.7 J. One joint braking at 200 W for 50 ms returns about **10 J**. That energy has to go to one of four places:
+  1. **The battery (normal case, as on Unitree robots and moteus-based robots).** This works only while the PDB path conducts in reverse and the BMS accepts charge. Check both: the PDB main switch must not be an ideal diode, and a full 12S pack at 50.4 V may refuse charge.
+  2. **The motor windings, in firmware ("flux braking", the moteus x1 approach).** Above a set voltage, the controller adds d-axis current so the extra energy turns into heat in the motor. moteus has no brake resistor and uses `servo.flux_brake_margin_voltage` and `servo.max_regen_power_W`. This needs no hardware, so put it in the firmware plan with a regen-current limit (as ODrive's `dc_max_negative_current` does).
+  3. **A brake resistor on each driver (ODrive S1 style).** S1 has R+/R− outputs for an external resistor, not one on the board. At 54 V and 30 A, that's ≈ 1.8 Ω and ≈ 1.6 kW peak, which is too much heat inside a Ø90 mm actuator. **Recommended:** don't fit a resistor, but reserve a spare pin (see N39) and a footprint for an 80 V low-side FET and 2 pads, so a chopper can be added without a respin.
+  4. **One central clamp on the robot's bus (like ODrive's Regen Clamp).** A single resistor outside the joints protects all 12 drivers when the battery can't accept charge. It's a separate small board, so the ordered PDB doesn't need to change.
+
+  **Bench testing:** a lab power supply can't sink current, so the bus will rise when a motor brakes. Until 2 and 4 exist, test on the battery, or put a clamp or brake resistor on the supply output.
 
 ### 🟠 Should fix
 - [ ] **N31 (update):** Analog Devices lists the MAX17760 (U7) at **4.5–76 V, 300 mA**. The estimated load is about 60 mA of gate drive plus the +5 V rail (≈ 130–330 mA at 5 V, about 70–160 mA at 12 V), so roughly **130–220 mA of 300 mA**. That's OK. Change U8/U9 to TPS629206 (same footprint) for regulator headroom, but don't plan more than about 0.4 A on +5 V without upgrading U7. Measure the rail currents on the first board.
