@@ -112,7 +112,7 @@ This review covers the schematic at commit `200ccbd`. It was checked against the
 - [x] **N3: FL1 (TDK ACT1210D) pinout verified.** The TDK datasheet gives windings 1–4 and 2–3, which matches the symbol and footprint (pads 1/2 on one side, 4/3 on the other).
 
 ### 🟠 Should fix
-- [ ] **N24: C20 (DVDD, 1 µF) returns to `GNDPWR`.** The DRV8353 datasheet places the DVDD capacitor to **AGND** (`GND` here). Move it to `GND` next to pin 25.
+- [x] **N24: C20 (DVDD, 1 µF) returns to `GNDPWR`.** *Closed 2 Dec: correct per TI pin table (see 30 Nov).* The DRV8353 datasheet places the DVDD capacitor to **AGND** (`GND` here). Move it to `GND` next to pin 25.
 - [x] **N11 (rest):** decided 30 Nov: VREF stays on `+3V` for the prototype; firmware calibrates the current-sense offsets at startup (gates off). Moving VREF to `+3VA` remains an option for the next revision.
 - [x] **N12 (rest):** accepted for the prototype (30 Nov): a hard short on an encoder cable may reset the MCU before F1/F2 trip. A separate encoder supply can be added in a later revision.
 - [x] **D7:** Nexperia PESD5V0S1BA,115 (SOD-323). See `hardware/comms-mcu-review.md`.
@@ -170,7 +170,51 @@ This review covers branch `comms/bluetooth-bm78` at commit `34ca7fb`. That commi
 
 ### 🟡 Housekeeping
 - [ ] **N34:** D11's value says "US1B", but its MPN is STPS1H100A. Make them match.
-- [ ] **N35: README numbering.** `main` has a 27 Nov review whose N25–N28 mean different things from this branch. When this branch is merged into `main`, keep this branch's README review sections and drop the 27 Nov section from `main`. Its open items (CAN pass-through, FL1 value, capacitor ratings, RGB headroom) are resolved or carried here. The only one left is to add voltage ratings to C23 (≥ 16 V) and C20 (≥ 6.3 V).
+- [x] **N35: README numbering.** *Done when the branch was merged.* `main` has a 27 Nov review whose N25–N28 mean different things from this branch. When this branch is merged into `main`, keep this branch's README review sections and drop the 27 Nov section from `main`. Its open items (CAN pass-through, FL1 value, capacitor ratings, RGB headroom) are resolved or carried here. The only one left is to add voltage ratings to C23 (≥ 16 V) and C20 (≥ 6.3 V).
+
+## Schematic review (2 Dec 2026): final check before layout
+
+This review covers `main` at commit `8c09fce`, which includes the merged `comms/bluetooth-bm78` branch. It's the last schematic check before the board is re-laid on the Ø90 mm outline, done against the project goal: **a moteus x1-class (and Unitree-style, on-motor) FOC driver that drives the CubeMars RO100 KV55, with headroom for larger motors.**
+
+**Checks:**
+- **Parts and ERC:** 208 parts, all with footprints. ERC has 0 errors and 12 warnings (library-symbol copies, plus MAX17760 pin types).
+- **Pin plan:** `firmware/STM32G474 Pinout.ioc` matches the MCU sheet.
+
+### Against the goal
+| Block | Nexus Drive | Verdict for RO100 KV55 (~20 A rated, ~62 A peak, 48 V) |
+|---|---|---|
+| Power stage | 6 × FDMT80080DC (80 V), DRV8353S, 3 × 0.5 mΩ low-side shunts, 36 × 4.7 µF 100 V bank. Same parts as moteus x1. | ✅ 120 A-class, about 2× the RO100's peak. |
+| Current sense | Gain set over SPI: 20 → ±140 A, 40 → ±70 A. | ✅ Start at gain 20, then use 40 for the RO100 once the offsets are calibrated. |
+| Input and supplies | XT60, SMBJ51D TVS, 2 × 100 µF 80 V bulk, MAX17760 → TPS629203 → TPS629203, starting at about 30 V. | ✅ Starts after most of the PDB precharge. See N31 for current headroom. |
+| Position sensing | MA702 on the rotor axis, plus 2 external SPI encoder ports (J5). | ✅ Same idea as moteus and Unitree: rotor encoder for commutation, output encoder for the joint. See N38. |
+| Communications | CAN-FD (TCAN1042GV) with pass-through, BM78 Bluetooth, 10-pin SWD. | ✅ Unitree uses RS-485, and CAN-FD is the moteus choice. Bus load was checked in `comms-mcu-review.md`. |
+| Protection and sensing | DRV8353 VDS and gate faults → TIM1_BKIN, VBUS and phase-voltage dividers, 2 FET NTCs, motor NTC. | ✅, except the bus overvoltage response time (N36). |
+
+**Verdict:** the schematic is complete in topology and the choices match the goal. Resolve N36 before layout, because it may add a trace or a pin. The rest can be closed during layout or bring-up.
+
+### ✅ Closed
+- **N24:** C20 on `GNDPWR` is correct, per the TI pin table (see 30 Nov).
+- **N35:** the 27 Nov section was dropped from `main` when the branch was merged.
+- **N33:** BM78 is fitted on every board (team decision, 1 Dec). Antenna placement is covered in the PCB plan.
+- **N30:** the motor NTC is 10k B3950 (team, 1 Dec).
+
+### 🔴 Decide before layout
+- [ ] **N36: the bus overvoltage response is too slow for regen.** The VBUS divider filter (R24 + R25 = 99.8k, R26 = 4.7k, C31 = 100 nF) has τ ≈ 450 µs. With the PDB disconnected, 30 A of regen into the board's ≈ 270 µF raises the bus by about 0.11 V/µs, so it goes from 50 V to the 76 V input limit of U7 in about **0.25 ms**. That's faster than the filtered VBUS reading can react. Firmware alone (N27/N32) will be late. Two options:
+  1. **Minimum:** reduce C31 to about 10 nF (τ ≈ 45 µs, the same as the phase dividers) and run an ADC watchdog on VBUS.
+  2. **Better, as on most commercial drives:** feed a VBUS divider tap to an STM32G474 **comparator** input. Use a spare pin (PA1, PA3, PA4, PA5, PB0 or PB2; check which are COMPx_INP in DS12288) and route the comparator output to **TIM1_BKIN2**, with the break outputs set to "all low sides on". That shorts the motor in hardware within microseconds, which is the safe response in `docs/power-stage.md`.
+
+  Use the trip level from `docs/power-stage.md` (52–54 V). It replaces the 56–58 V in N32.
+
+### 🟠 Should fix
+- [ ] **N31 (update):** Analog Devices lists the MAX17760 (U7) at **4.5–76 V, 300 mA**. The estimated load is about 60 mA of gate drive plus the +5 V rail (≈ 130–330 mA at 5 V, about 70–160 mA at 12 V), so roughly **130–220 mA of 300 mA**. That's OK. Change U8/U9 to TPS629206 (same footprint) for regulator headroom, but don't plan more than about 0.4 A on +5 V without upgrading U7. Measure the rail currents on the first board.
+- [ ] **N37: part numbers.** 111 parts have no MPN field, including U1, U2, U6, FL1 (the value has it), J3, J5, D1, D7, F1/F2 and C83/C84 (N28). Fill them in before the BOM is made. C20's "MF-CAP-0402-1uF" also needs a real part rated at least 6.3 V.
+- [ ] **N38: rotor encoder resolution.** The MA702 is the entry-level MagAlpha part. For smooth low-speed torque on a humanoid joint, compare it with the higher-resolution MagAlpha parts in the same 3 × 3 mm QFN family (for example MA730), and check pin compatibility before changing. The decision can wait until bring-up, as long as the footprint stays the same.
+- [ ] **N10 and N13 (carried over):** the gate-drive budget against PWM frequency, and the thermal path. The FDMT80080DC is a Dual Cool part: give the FETs a top-side thermal pad to the actuator housing, as moteus x1 assumes a heatsink. Plan this in the mech CAD now.
+
+### 🟡 Housekeeping
+- [ ] **N34:** D11's value is still "US1B", but its MPN is STPS1H100A.
+- [ ] **N39:** bring 2–3 spare MCU pins (from PA1, PA3, PA4, PA5, PB0, PB2, PC5) to test pads for bring-up debugging, a timing probe or a later brake-chopper output.
+- [ ] **N19:** commit the literature review to `docs/`.
 
 ## PCB plan (new board)
 
