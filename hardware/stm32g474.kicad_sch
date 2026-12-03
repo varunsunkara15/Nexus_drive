@@ -5792,28 +5792,8 @@
 		(uuid "869c7df9-5e24-4a04-a7db-2cb8d1d3d679")
 	)
 	(no_connect
-		(at 182.88 162.56)
-		(uuid "8898ea94-89c8-4aaa-9de5-f9675b5511e0")
-	)
-	(no_connect
-		(at 223.52 91.44)
-		(uuid "d2107e4b-dfc6-4118-b487-8cfbd730567e")
-	)
-	(no_connect
-		(at 223.52 132.08)
-		(uuid "e13c3a7f-d8bc-4ba2-9f01-fbcefa992661")
-	)
-	(no_connect
 		(at 182.88 106.68)
 		(uuid "e39043f1-3a5f-4674-9551-320a7de29483")
-	)
-	(no_connect
-		(at 223.52 99.06)
-		(uuid "e994811b-192f-4bea-ae53-5135f456095d")
-	)
-	(no_connect
-		(at 223.52 96.52)
-		(uuid "e9c9164e-3f37-4c32-8ed5-efacb449ac80")
 	)
 	(wire
 		(pts
@@ -7951,6 +7931,15 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-071K5L"
+			(at 279.4 210.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 279.4 210.82 90)
 			(hide yes)
@@ -8030,6 +8019,15 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(property "MPN" "CL10C100JB8NNNC"
+			(at 106.68 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -8128,6 +8126,15 @@
 				(justify left)
 			)
 		)
+		(property "MPN" "CL21A475KAQNNNE"
+			(at 228.6 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 228.6 50.8 0)
 			(hide yes)
@@ -8210,6 +8217,15 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-071KL"
+			(at 279.4 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 279.4 205.74 90)
 			(hide yes)
@@ -8289,6 +8305,15 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(property "MPN" "CL10B104KB8NNNC"
+			(at 208.28 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -8375,6 +8400,15 @@
 				(justify right)
 			)
 		)
+		(property "MPN" "BLM18KG601SN1D"
+			(at 220.98 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
 			(at 220.98 68.58 0)
 			(hide yes)
@@ -8455,6 +8489,15 @@
 				(font
 					(size 1 1)
 				)
+			)
+		)
+		(property "MPN" "150080M153000"
+			(at 297.18 210.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(property "Footprint" "LED_SMD:LED_RGB_Wuerth_150080M153000"
@@ -8543,6 +8586,15 @@
 				(justify left)
 			)
 		)
+		(property "MPN" "CL10B104KB8NNNC"
+			(at 167.64 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 167.64 50.8 0)
 			(hide yes)
@@ -8625,6 +8677,15 @@
 				)
 			)
 		)
+		(property "MPN" "150060VS75000"
+			(at 281.94 193.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
 			(at 281.94 193.04 0)
 			(hide yes)
@@ -8703,6 +8764,15 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(property "MPN" "CL10B104KB8NNNC"
+			(at 177.8 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -8789,6 +8859,15 @@
 				(justify left)
 			)
 		)
+		(property "MPN" "CL10B104KB8NNNC"
+			(at 198.12 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 198.12 50.8 0)
 			(hide yes)
@@ -8873,6 +8952,15 @@
 				(justify left)
 			)
 		)
+		(property "MPN" "CL10B104KB8NNNC"
+			(at 218.44 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 218.44 50.8 0)
 			(hide yes)
@@ -8955,6 +9043,15 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(property "MPN" "CL21A475KAQNNNE"
+			(at 238.76 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
@@ -9123,6 +9220,15 @@
 				(justify left)
 			)
 		)
+		(property "MPN" "CL10B104KB8NNNC"
+			(at 241.3 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 241.3 73.66 0)
 			(hide yes)
@@ -9205,6 +9311,15 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(property "MPN" "C1608X7R1E105K080AE"
+			(at 233.68 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -9391,6 +9506,15 @@
 				(justify right)
 			)
 		)
+		(property "MPN" "CL10C100JB8NNNC"
+			(at 96.52 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 96.52 170.18 0)
 			(hide yes)
@@ -9485,6 +9609,15 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(property "MPN" "STM32G474MET6"
+			(at 203.2 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(property "Footprint" "Package_QFP:LQFP-80_12x12mm_P0.5mm"
@@ -9805,6 +9938,15 @@
 				(justify left)
 			)
 		)
+		(property "MPN" "CL10B104KB8NNNC"
+			(at 187.96 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 187.96 50.8 0)
 			(hide yes)
@@ -9887,6 +10029,15 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-07390RL"
+			(at 279.4 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 279.4 215.9 90)
 			(hide yes)
@@ -9964,6 +10115,15 @@
 				(font
 					(size 1 1)
 				)
+			)
+		)
+		(property "MPN" "RC0603FR-071KL"
+			(at 297.18 193.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -10044,6 +10204,15 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 101.6 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -10130,6 +10299,15 @@
 				(justify left)
 			)
 		)
+		(property "MPN" "CL10B104KB8NNNC"
+			(at 101.6 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 101.6 101.6 0)
 			(hide yes)
@@ -10188,8 +10366,8 @@
 	(wire (pts (xy 360.68 69.85) (xy 360.68 80.01)) (stroke (width 0) (type default)) (uuid "a5d950be-b1d6-4d1b-9ba5-d9d9e64026a5"))
 	(junction (at 345.44 69.85) (diameter 0) (color 0 0 0 0) (uuid "45e7d8b7-1178-46c0-a8bb-e8cad6f3391b"))
 	(junction (at 353.06 69.85) (diameter 0) (color 0 0 0 0) (uuid "f038540a-8f9c-4862-a8ab-93a3cf19a397"))
-	(symbol (lib_id "Device:C_Small") (at 345.44 72.39 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "91a10297-276e-4892-aba1-edeb09677f10") (property "Reference" "C85" (at 341.63 72.39 0) (effects (font (size 1.27 1.27)))) (property "Value" "10uF" (at 341.63 74.3 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 345.44 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 345.44 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "10 uF X5R/X7R >=10 V, BM78 BAT_IN (DS60001380 Table 1-1)" (at 345.44 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "b9c04f6e-d533-4cdf-9bf1-3d2ba8712158")) (pin "2" (uuid "c5c5cb4c-839d-4d27-9b1f-426a9c734f84")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/5f0c7e2a-3b1d-4c8e-9a6f-2d4b8e1c7a90" (reference "C85") (unit 1)))))
-	(symbol (lib_id "Device:C_Small") (at 353.06 72.39 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "0e255948-4804-401f-9f34-7b201b18a63e") (property "Reference" "C86" (at 356.87 72.39 0) (effects (font (size 1.27 1.27)))) (property "Value" "100nF" (at 356.87 74.3 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 353.06 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 353.06 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "7580bcfc-b52c-4787-9bed-1c67eb655b43")) (pin "2" (uuid "16631fc2-9dc2-4c00-84c0-209854f22461")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/5f0c7e2a-3b1d-4c8e-9a6f-2d4b8e1c7a90" (reference "C86") (unit 1)))))
+	(symbol (lib_id "Device:C_Small") (at 345.44 72.39 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "91a10297-276e-4892-aba1-edeb09677f10") (property "Reference" "C85" (at 341.63 72.39 0) (effects (font (size 1.27 1.27)))) (property "Value" "10uF" (at 341.63 74.3 0) (effects (font (size 1.27 1.27)))) (property "MPN" "CL21A106KAYNNNE" (at 345.44 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 345.44 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 345.44 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "10 uF X5R/X7R >=10 V, BM78 BAT_IN (DS60001380 Table 1-1)" (at 345.44 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "b9c04f6e-d533-4cdf-9bf1-3d2ba8712158")) (pin "2" (uuid "c5c5cb4c-839d-4d27-9b1f-426a9c734f84")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/5f0c7e2a-3b1d-4c8e-9a6f-2d4b8e1c7a90" (reference "C85") (unit 1)))))
+	(symbol (lib_id "Device:C_Small") (at 353.06 72.39 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "0e255948-4804-401f-9f34-7b201b18a63e") (property "Reference" "C86" (at 356.87 72.39 0) (effects (font (size 1.27 1.27)))) (property "Value" "100nF" (at 356.87 74.3 0) (effects (font (size 1.27 1.27)))) (property "MPN" "CL10B104KB8NNNC" (at 353.06 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 353.06 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 353.06 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "7580bcfc-b52c-4787-9bed-1c67eb655b43")) (pin "2" (uuid "16631fc2-9dc2-4c00-84c0-209854f22461")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/5f0c7e2a-3b1d-4c8e-9a6f-2d4b8e1c7a90" (reference "C86") (unit 1)))))
 	(global_label "GND" (shape passive) (at 345.44 74.93 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "17f76155-d1a4-464f-b7bc-2ee8d389b3d6") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 345.44 74.93 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify right))))
 	(global_label "GND" (shape passive) (at 353.06 74.93 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "433e66bc-38a3-4236-a6c6-1ba5e19a0d76") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 353.06 74.93 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify right))))
 	(wire (pts (xy 345.44 85.09) (xy 340.36 85.09)) (stroke (width 0) (type default)) (uuid "b46be7ef-ea95-4573-b384-79a2302591e6"))
@@ -10224,9 +10402,9 @@
 	(wire (pts (xy 381 97.79) (xy 381 77.47)) (stroke (width 0) (type default)) (uuid "c8b4543f-cdf4-40cb-b70c-84871c7e726d"))
 	(wire (pts (xy 381 77.47) (xy 363.22 77.47)) (stroke (width 0) (type default)) (uuid "e2c5d213-8a00-42bf-84df-62b0d22f0caa"))
 	(wire (pts (xy 363.22 77.47) (xy 363.22 80.01)) (stroke (width 0) (type default)) (uuid "7388e3f0-525c-4992-8cf0-5b8e9f184e11"))
-	(symbol (lib_id "Device:R_Small") (at 386.08 100.33 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "fc8f726e-7cc8-4c3d-a278-cd5f7f8fdfee") (property "Reference" "R54" (at 389.89 99.7 0) (effects (font (size 1.27 1.27)))) (property "Value" "100R" (at 389.89 101.6 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 386.08 100.33 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 386.08 100.33 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "57d8a509-9586-4b7c-a9ef-824c4f604d44")) (pin "2" (uuid "da99a77e-c25b-45d5-90bc-4a5f5440c55d")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/5f0c7e2a-3b1d-4c8e-9a6f-2d4b8e1c7a90" (reference "R54") (unit 1)))))
+	(symbol (lib_id "Device:R_Small") (at 386.08 100.33 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "fc8f726e-7cc8-4c3d-a278-cd5f7f8fdfee") (property "Reference" "R54" (at 389.89 99.7 0) (effects (font (size 1.27 1.27)))) (property "Value" "100R" (at 389.89 101.6 0) (effects (font (size 1.27 1.27)))) (property "MPN" "RC0603FR-07100RL" (at 386.08 100.33 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 386.08 100.33 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 386.08 100.33 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "57d8a509-9586-4b7c-a9ef-824c4f604d44")) (pin "2" (uuid "da99a77e-c25b-45d5-90bc-4a5f5440c55d")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/5f0c7e2a-3b1d-4c8e-9a6f-2d4b8e1c7a90" (reference "R54") (unit 1)))))
 	(wire (pts (xy 386.08 102.87) (xy 386.08 107.95)) (stroke (width 0) (type default)) (uuid "c535df95-cc16-40ea-9d6b-172764379dd9"))
-	(symbol (lib_id "Device:LED_Small") (at 383.54 107.95 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "a631d81d-e8ad-407d-80e9-f424fe7ffbc5") (property "Reference" "D12" (at 390.53 107.31 0) (effects (font (size 1.27 1.27)))) (property "Value" "150060YS75000" (at 390.53 109.22 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "LED_SMD:LED_0603_1608Metric" (at 383.54 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.we-online.com/components/products/datasheet/150060YS75000.pdf" (at 383.54 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Wurth WL-SMCW yellow 590 nm 0603, Vf 2.0 V typ / 2.4 V max at 20 mA. BT status, BM78 LED1 sinks <= 5 mA (DS60001380 Fig. 2-7)" (at 383.54 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "76fb33d6-f6c1-43f5-bbfc-089e69e8cede")) (pin "2" (uuid "78562e09-3ab5-426d-99f4-30d4fa8014d2")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/5f0c7e2a-3b1d-4c8e-9a6f-2d4b8e1c7a90" (reference "D12") (unit 1)))))
+	(symbol (lib_id "Device:LED_Small") (at 383.54 107.95 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "a631d81d-e8ad-407d-80e9-f424fe7ffbc5") (property "Reference" "D12" (at 390.53 107.31 0) (effects (font (size 1.27 1.27)))) (property "Value" "150060YS75000" (at 390.53 109.22 0) (effects (font (size 1.27 1.27)))) (property "MPN" "150060YS75000" (at 383.54 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "LED_SMD:LED_0603_1608Metric" (at 383.54 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.we-online.com/components/products/datasheet/150060YS75000.pdf" (at 383.54 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Wurth WL-SMCW yellow 590 nm 0603, Vf 2.0 V typ / 2.4 V max at 20 mA. BT status, BM78 LED1 sinks <= 5 mA (DS60001380 Fig. 2-7)" (at 383.54 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "76fb33d6-f6c1-43f5-bbfc-089e69e8cede")) (pin "2" (uuid "78562e09-3ab5-426d-99f4-30d4fa8014d2")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/5f0c7e2a-3b1d-4c8e-9a6f-2d4b8e1c7a90" (reference "D12") (unit 1)))))
 	(wire (pts (xy 375.92 107.95) (xy 381 107.95)) (stroke (width 0) (type default)) (uuid "9fe62787-da53-47d2-b780-dbb2c178914b"))
 	(no_connect (at 375.92 113.03) (uuid "8f83a24e-a793-4b0c-95b1-86bbc1db19f7"))
 	(no_connect (at 375.92 118.11) (uuid "0d25e959-84ca-4b3a-9c55-1fb25326d200"))
@@ -10237,7 +10415,7 @@
 	(wire (pts (xy 375.92 128.27) (xy 381 128.27)) (stroke (width 0) (type default)) (uuid "dafb2dd4-ee8f-45ad-a812-eb1ff11e6167"))
 	(label "BT_STATUS1" (at 381 128.27 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7ae9a3d2-62ef-47cf-8a4e-80929f0106a1"))
 	(wire (pts (xy 375.92 130.81) (xy 381 130.81)) (stroke (width 0) (type default)) (uuid "0cb4edad-8390-4632-8892-1bbb90161730"))
-	(symbol (lib_id "Device:R_Small") (at 381 133.35 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "0b92da3d-0003-4692-9d1a-17f25f2460e2") (property "Reference" "R53" (at 382.91 132.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k" (at 382.91 134.62 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 381 133.35 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 381 133.35 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "50adfca5-75d6-4035-ac94-e0d19f669511")) (pin "2" (uuid "b02430ce-5d28-40fc-93b2-c968aa5c27ee")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/5f0c7e2a-3b1d-4c8e-9a6f-2d4b8e1c7a90" (reference "R53") (unit 1)))))
+	(symbol (lib_id "Device:R_Small") (at 381 133.35 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "0b92da3d-0003-4692-9d1a-17f25f2460e2") (property "Reference" "R53" (at 382.91 132.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k" (at 382.91 134.62 0) (effects (font (size 1.27 1.27)))) (property "MPN" "RC0603FR-0710KL" (at 381 133.35 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 381 133.35 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 381 133.35 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "50adfca5-75d6-4035-ac94-e0d19f669511")) (pin "2" (uuid "b02430ce-5d28-40fc-93b2-c968aa5c27ee")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/5f0c7e2a-3b1d-4c8e-9a6f-2d4b8e1c7a90" (reference "R53") (unit 1)))))
 	(global_label "GND" (shape passive) (at 381 135.89 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "9fc1a397-c037-473f-8aef-2521a4181820") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 381 135.89 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify right))))
 	(wire (pts (xy 360.68 140.97) (xy 360.68 143.51)) (stroke (width 0) (type default)) (uuid "dd3214aa-2398-48f1-b6e0-2f138d49cb67"))
 	(global_label "GND" (shape passive) (at 360.68 143.51 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d5913d79-6ca1-4e3a-9937-c03d23254cbe") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 360.68 143.51 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify right))))
@@ -10280,14 +10458,14 @@
 	(junction (at 312.42 69.85) (diameter 0) (color 0 0 0 0) (uuid "02d8a8ca-5ea5-492d-9d45-da6e0e23cfd6"))
 	(wire (pts (xy 314.96 72.39) (xy 312.42 72.39)) (stroke (width 0) (type default)) (uuid "3a746be4-b375-4e54-9f39-998199a46e69"))
 	(wire (pts (xy 312.42 72.39) (xy 312.42 69.85)) (stroke (width 0) (type default)) (uuid "7a6aeac0-b688-4f01-8f18-0f74db1a37e3"))
-	(symbol (lib_id "Device:C_Small") (at 309.88 72.39 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "43351edd-f6d0-4587-8ce6-66a4ae027573") (property "Reference" "C87" (at 306.07 72.39 0) (effects (font (size 1.27 1.27)))) (property "Value" "1uF" (at 306.07 74.3 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 309.88 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 309.88 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "1 uF X5R/X7R >=10 V, TLV700 input (SLVSA00E 8.2.2.1)" (at 309.88 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "2657aef5-4fbb-4b5a-b4f4-68bb9fb61c5b")) (pin "2" (uuid "8adcc8b9-9f68-454e-a200-d1a080a4e01e")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/5f0c7e2a-3b1d-4c8e-9a6f-2d4b8e1c7a90" (reference "C87") (unit 1)))))
+	(symbol (lib_id "Device:C_Small") (at 309.88 72.39 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "43351edd-f6d0-4587-8ce6-66a4ae027573") (property "Reference" "C87" (at 306.07 72.39 0) (effects (font (size 1.27 1.27)))) (property "Value" "1uF" (at 306.07 74.3 0) (effects (font (size 1.27 1.27)))) (property "MPN" "C1608X7R1E105K080AE" (at 309.88 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 309.88 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 309.88 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "1 uF X5R/X7R >=10 V, TLV700 input (SLVSA00E 8.2.2.1)" (at 309.88 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "2657aef5-4fbb-4b5a-b4f4-68bb9fb61c5b")) (pin "2" (uuid "8adcc8b9-9f68-454e-a200-d1a080a4e01e")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/5f0c7e2a-3b1d-4c8e-9a6f-2d4b8e1c7a90" (reference "C87") (unit 1)))))
 	(global_label "GND" (shape passive) (at 309.88 74.93 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "5715cc9a-b932-429c-9f5d-6152475fffd2") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 309.88 74.93 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify right))))
 	(global_label "GND" (shape passive) (at 322.58 80.01 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2b166b9e-8097-4c44-9cac-0153a854c196") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 322.58 80.01 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify right))))
 	(no_connect (at 327.66 72.39) (uuid "d35f7af9-2147-406d-9cd8-d0bd269a06b7"))
 	(wire (pts (xy 330.2 69.85) (xy 335.28 69.85)) (stroke (width 0) (type default)) (uuid "0818f36f-bb51-46e6-a5e2-a3495ded1b95"))
 	(wire (pts (xy 335.28 69.85) (xy 340.36 69.85)) (stroke (width 0) (type default)) (uuid "f06e97cb-008a-408e-b0a2-418bd656d01d"))
 	(junction (at 335.28 69.85) (diameter 0) (color 0 0 0 0) (uuid "43f9e73e-32c3-42bc-9737-663c678d8c17"))
-	(symbol (lib_id "Device:C_Small") (at 335.28 72.39 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "0f2da856-79e3-43dd-9891-2e75bad3e3ae") (property "Reference" "C88" (at 332.74 72.39 0) (effects (font (size 1.27 1.27)))) (property "Value" "1uF" (at 332.74 74.3 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 335.28 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 335.28 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "1 uF X5R/X7R >=10 V, TLV700 output, place at U11 pin 5 (SLVSA00E 8.2.2.1)" (at 335.28 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "a76f5997-596f-4e0b-8d01-8d6f9117b411")) (pin "2" (uuid "ee3a055a-8ead-44ed-b202-8a774190c3d3")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/5f0c7e2a-3b1d-4c8e-9a6f-2d4b8e1c7a90" (reference "C88") (unit 1)))))
+	(symbol (lib_id "Device:C_Small") (at 335.28 72.39 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "0f2da856-79e3-43dd-9891-2e75bad3e3ae") (property "Reference" "C88" (at 332.74 72.39 0) (effects (font (size 1.27 1.27)))) (property "Value" "1uF" (at 332.74 74.3 0) (effects (font (size 1.27 1.27)))) (property "MPN" "C1608X7R1E105K080AE" (at 335.28 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 335.28 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 335.28 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "1 uF X5R/X7R >=10 V, TLV700 output, place at U11 pin 5 (SLVSA00E 8.2.2.1)" (at 335.28 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "a76f5997-596f-4e0b-8d01-8d6f9117b411")) (pin "2" (uuid "ee3a055a-8ead-44ed-b202-8a774190c3d3")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/5f0c7e2a-3b1d-4c8e-9a6f-2d4b8e1c7a90" (reference "C88") (unit 1)))))
 	(global_label "GND" (shape passive) (at 335.28 74.93 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "52a141b5-b504-45d7-8e40-f417195cc6bf") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 335.28 74.93 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify right))))
 	(label "BT_3V6" (at 340.36 69.85 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "66f67612-4425-49f7-84df-c32a2f1669ec"))
 	(label "BT_3V6" (at 340.36 85.09 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "fa5ad110-1b89-492d-9f2c-3622c239f91f"))
@@ -10305,4 +10483,101 @@
 	(wire (pts (xy 68.58 144.78) (xy 71.12 144.78)) (stroke (width 0) (type default)) (uuid "23c5a5d1-0754-44cb-b0a8-b07a0a7e1a69"))
 	(wire (pts (xy 71.12 144.78) (xy 71.12 147.32)) (stroke (width 0) (type default)) (uuid "e3e297ea-a38b-41f1-9940-db8ce0f68fe4"))
 	(global_label "GND" (shape passive) (at 71.12 147.32 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "10e50822-cadc-4cbb-8441-e7250f91511e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 71.12 147.32 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify right))))
+	(wire
+		(pts
+			(xy 223.52 91.44) (xy 228.6 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af371936-4bd2-4897-8779-0be6019b9291")
+	)
+	(global_label "VBUS_FAST"
+		(shape input)
+		(at 228.6 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c8ed9693-7f3b-4ff0-b302-72d610e95411")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 228.6 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 223.52 132.08) (xy 228.6 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "edf7f444-0694-4c7a-8a0f-9fe0c695e29b")
+	)
+	(global_label "BRAKE_PWM"
+		(shape output)
+		(at 228.6 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8ce0f5ef-164c-4eca-9506-5e11ccc58ce9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 228.6 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 223.52 96.52) (xy 228.6 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1784381f-bf93-4676-bb5d-56e831db2fb7")
+	)
+	(symbol (lib_id "Connector:TestPoint") (at 228.6 96.52 270) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "65486594-e47a-4cc0-b926-05291f3d539f") (property "Reference" "TP11" (at 231.14 92.71 0) (effects (font (size 1.27 1.27)))) (property "Value" "SPARE PA3" (at 231.14 94.61 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 228.6 96.52 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 228.6 96.52 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "ae587252-d405-41c4-8bde-63d25e049ec0")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/5f0c7e2a-3b1d-4c8e-9a6f-2d4b8e1c7a90" (reference "TP11") (unit 1)))))
+	(wire
+		(pts
+			(xy 223.52 99.06) (xy 228.6 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "752fb763-757c-4a24-84e7-748cdc40ef03")
+	)
+	(symbol (lib_id "Connector:TestPoint") (at 228.6 99.06 270) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "c33ebb16-4d11-4b8d-a3e7-65e0b2bd9041") (property "Reference" "TP12" (at 231.14 95.25 0) (effects (font (size 1.27 1.27)))) (property "Value" "SPARE PA4" (at 231.14 97.15 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 228.6 99.06 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 228.6 99.06 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "cb46291a-bb4c-4893-b036-1ea302314575")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/5f0c7e2a-3b1d-4c8e-9a6f-2d4b8e1c7a90" (reference "TP12") (unit 1)))))
+	(wire
+		(pts
+			(xy 182.88 162.56) (xy 177.8 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cbf12f19-c519-48ec-81cb-7a2efd981e44")
+	)
+	(symbol (lib_id "Connector:TestPoint") (at 177.8 162.56 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "278c2d76-2c1c-43a4-85be-b9c32aa9ce7f") (property "Reference" "TP13" (at 180.34 158.75 0) (effects (font (size 1.27 1.27)))) (property "Value" "SPARE PC5" (at 180.34 160.65 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 177.8 162.56 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 177.8 162.56 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "f797524e-7cf9-481b-9299-0669a4d51b2a")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/5f0c7e2a-3b1d-4c8e-9a6f-2d4b8e1c7a90" (reference "TP13") (unit 1)))))
 )

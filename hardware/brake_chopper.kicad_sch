@@ -1,0 +1,1501 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "e618c150-f503-4589-a24a-d3d820823a16")
+	(paper "A4")
+	(title_block
+		(title "Nexus Drive - brake chopper provision (DNP)")
+		(rev "A")
+	)
+	(lib_symbols
+		(symbol "Transistor_FET:FDMT80080DC"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+				(at 5.08 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "FDMT80080DC"
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:PQFN_8x8"
+				(at 5.08 -1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "https://www.onsemi.com/pub/Collateral/FDMT80080DC-D.pdf"
+				(at 5.08 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "36A Id, 80V Vds, N-Channel Dual Cool PowerTrench MOSFET, 1.35mOhm Ron, 273nC Qgmax, -55 to 150 °C, 8x8mm MLP"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "dual-cool-powertrench MOSFET fairchild"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "PQFN*8x8*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "FDMT80080DC_0_1"
+				(polyline
+					(pts
+						(xy 0.254 1.905) (xy 0.254 -1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 0) (xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 2.286) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.508) (xy 0.762 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.27) (xy 0.762 -2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 1.651 0)
+					(radius 2.794)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54) (xy 2.54 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 2.54 -1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.794 0.508) (xy 2.921 0.381) (xy 3.683 0.381) (xy 3.81 0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "FDMT80080DC_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Connector_Generic:Conn_01x01"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x01"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x01_1_1"
+				(rectangle
+					(start -1.27 1.27)
+					(end 1.27 -1.27)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:R_US"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.54 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R_US"
+				(at -2.54 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 1.016 -0.254 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor, US symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_US_0_1"
+				(polyline
+					(pts
+						(xy 0 2.286) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.286) (xy 1.016 1.905) (xy 0 1.524) (xy -1.016 1.143) (xy 0 0.762)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0.762) (xy 1.016 0.381) (xy 0 0) (xy -1.016 -0.381) (xy 0 -0.762)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -0.762) (xy 1.016 -1.143) (xy 0 -1.524) (xy -1.016 -1.905) (xy 0 -2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.286) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_US_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762) (xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762) (xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Driver_FET:UCC27511ADBV"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at 5.08 6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "UCC27511ADBV"
+			(at 8.89 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+			(at 0 -12.065 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ucc27511a.pdf"
+			(at 0 19.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Single-Channel High-Speed Low-Side Gate Driver With 4-A Peak Source and 8-A Peak Sink, SOT-23-6"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "single channel low side gate drive dual input split output"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "SOT?23*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "UCC27511ADBV_0_1"
+			(rectangle
+				(start -7.62 5.08)
+				(end 7.62 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "UCC27511ADBV_1_1"
+			(pin power_in line
+				(at 0 7.62 270)
+				(length 2.54)
+				(name "V_{DD}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 2.54 180)
+				(length 2.54)
+				(name "OUTH"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 -2.54 180)
+				(length 2.54)
+				(name "OUTL"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -7.62 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -10.16 -2.54 0)
+				(length 2.54)
+				(name "IN-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -10.16 2.54 0)
+				(length 2.54)
+				(name "IN+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Device:D_Schottky"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D_Schottky"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Schottky diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "diode Schottky"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "D_Schottky_0_1"
+			(polyline
+				(pts
+					(xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "D_Schottky_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	)
+	(symbol (lib_id "Driver_FET:UCC27511ADBV") (at 101.6 88.9 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "b1c4cf07-fe32-4093-89c8-8e0578e952d9") (property "Reference" "U12" (at 105.41 87.63000000000001 0) (effects (font (size 1.27 1.27)))) (property "Value" "UCC27511A" (at 105.41 90.17 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 101.6 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 101.6 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 101.6 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "UCC27511ADBVR" (at 101.6 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "3bde6f13-a0a4-4c42-899c-948a7350205f")) (pin "2" (uuid "d0b2ece3-16c5-42c4-b621-06df97b83ea3")) (pin "3" (uuid "d7f60f4b-64bc-41d3-951a-8f8c408a4eb7")) (pin "4" (uuid "c08f8a8a-8752-477f-809b-274d45fddb50")) (pin "5" (uuid "6dd7b863-31eb-43b1-a471-be8acb37339f")) (pin "6" (uuid "92fabc9b-fe3d-43ea-998a-2e67374d327e")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/e618c150-f503-4589-a24a-d3d820823a16" (reference "U12") (unit 1)))))
+	(wire (pts (xy 101.6 81.28) (xy 101.6 78.74)) (stroke (width 0) (type default)) (uuid "2c597bcb-46d5-4835-b133-a461d7c8ba11"))
+	(global_label "+12V"
+		(shape passive)
+		(at 101.6 78.74 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "efb7a8b8-8448-4e9f-9c87-2f62d331f2b4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 101.6 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire (pts (xy 111.75999999999999 86.36) (xy 114.3 86.36)) (stroke (width 0) (type default)) (uuid "13848481-cdbf-4d6c-8d02-dde25b1a73ed"))
+	(label "BRK_DRV" (at 114.3 86.36 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2bd7d282-8d47-4944-a37c-346dd4cf7a8c"))
+	(wire (pts (xy 111.75999999999999 91.44000000000001) (xy 114.3 91.44)) (stroke (width 0) (type default)) (uuid "ebfe56a3-a7f7-4b08-a513-ca34c79dd35a"))
+	(label "BRK_G" (at 114.3 91.44 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8b181366-147d-483c-ad5d-89c777b7be87"))
+	(wire (pts (xy 101.6 96.52000000000001) (xy 101.6 99.06)) (stroke (width 0) (type default)) (uuid "ad0a1db4-edd7-44bb-9cde-3bd0253246d7"))
+	(global_label "GNDPWR"
+		(shape passive)
+		(at 101.6 99.06 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1332f410-473f-4434-b5dc-99f3ca19a425")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 101.6 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire (pts (xy 91.44 91.44000000000001) (xy 88.9 91.44)) (stroke (width 0) (type default)) (uuid "842db9e2-7f4c-4d91-9cbd-5c0080ade999"))
+	(global_label "GNDPWR"
+		(shape passive)
+		(at 88.9 91.44 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "580b2bcb-683a-4365-bd3b-2900c762c003")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 88.9 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire (pts (xy 91.44 86.36) (xy 88.9 86.36)) (stroke (width 0) (type default)) (uuid "f54abab9-3efa-4aa6-b3df-9132eb370cff"))
+	(global_label "BRAKE_PWM"
+		(shape passive)
+		(at 88.9 86.36 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "de878ec4-c457-4670-af3f-0b6b0435fda9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 88.9 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(symbol (lib_id "Device:R_US") (at 132.08 88.9 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "aa723a27-44bb-4dee-b759-2394d9830c22") (property "Reference" "R58" (at 135.89000000000001 87.63000000000001 0) (effects (font (size 1.27 1.27)))) (property "Value" "10R" (at 135.89000000000001 90.17 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 132.08 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 132.08 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 132.08 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "RC0603FR-0710RL" (at 132.08 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "8eaedfcc-c4a0-41dd-8f55-ee1d058e8e65")) (pin "2" (uuid "4af8f474-335c-4c3f-a776-eec7e5cf151b")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/e618c150-f503-4589-a24a-d3d820823a16" (reference "R58") (unit 1)))))
+	(wire (pts (xy 132.08 85.09) (xy 132.08 82.55)) (stroke (width 0) (type default)) (uuid "1d321cdb-68fb-4016-a39e-12889db03d3d"))
+	(label "BRK_DRV" (at 132.08 82.55 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3929aa4e-4b87-43ba-92be-8266a4504a77"))
+	(wire (pts (xy 132.08 92.71000000000001) (xy 132.08 95.25)) (stroke (width 0) (type default)) (uuid "4a419d56-f690-4160-b14e-22c6b32f1289"))
+	(label "BRK_G" (at 132.08 95.25 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "6dcfa137-d16b-431d-bf1f-774fa54ccf57"))
+	(symbol (lib_id "Transistor_FET:FDMT80080DC") (at 167.64 88.9 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "9d3228d4-652f-4d05-8fd3-f59ab4c7540f") (property "Reference" "Q7" (at 171.45 87.63000000000001 0) (effects (font (size 1.27 1.27)))) (property "Value" "FDMT80080DC" (at 171.45 90.17 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_TO_SOT_SMD:PQFN_8x8" (at 167.64 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 167.64 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 167.64 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "FDMT80080DC" (at 167.64 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "606e47e2-98d6-4bc2-b4be-753fa7ee2130")) (pin "2" (uuid "96c57716-a4a7-4a81-bd83-3b1d95aee33c")) (pin "3" (uuid "b26bf63d-1067-4461-8573-3b6778180daa")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/e618c150-f503-4589-a24a-d3d820823a16" (reference "Q7") (unit 1)))))
+	(wire (pts (xy 162.55999999999997 88.9) (xy 160.02 88.9)) (stroke (width 0) (type default)) (uuid "7c7d98c9-b7f9-4c28-98f6-ce42a617fdca"))
+	(label "BRK_G" (at 160.02 88.9 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ca798d61-4b5f-4c3e-957b-25c1eb2a9d43"))
+	(wire (pts (xy 170.17999999999998 93.98) (xy 170.18 96.52)) (stroke (width 0) (type default)) (uuid "822bbc43-6937-4b8d-976e-68fafce25a23"))
+	(global_label "GNDPWR"
+		(shape passive)
+		(at 170.18 96.52 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6ecc45bd-9efc-410d-a755-684137c79014")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 170.18 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire (pts (xy 170.17999999999998 83.82000000000001) (xy 170.18 81.28)) (stroke (width 0) (type default)) (uuid "6463d75f-c9ac-4986-86c0-ec34e2ad3ae6"))
+	(label "BRK_SW" (at 170.18 81.28 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "05e9b0cc-99d1-4c28-b878-428356353937"))
+	(symbol (lib_id "Device:R_US") (at 149.86 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "a01e39f9-793b-4bc9-a52e-70a388e6bfad") (property "Reference" "R59" (at 153.67000000000002 105.41000000000001 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k" (at 153.67000000000002 107.95 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 149.86 106.68 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 149.86 106.68 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 149.86 106.68 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "RC0603FR-0710KL" (at 149.86 106.68 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "844f07ed-3325-4522-8391-e33d2f6f4fde")) (pin "2" (uuid "4c6db539-9399-46d0-91fc-b861cd359bcf")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/e618c150-f503-4589-a24a-d3d820823a16" (reference "R59") (unit 1)))))
+	(wire (pts (xy 149.86 102.87) (xy 149.86 100.33)) (stroke (width 0) (type default)) (uuid "e6c59767-fb3b-46d7-b164-214a9e3f5dfc"))
+	(label "BRK_G" (at 149.86 100.33 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "13fb814b-3ae3-4553-a895-cceefc097a32"))
+	(wire (pts (xy 149.86 110.49000000000001) (xy 149.86 113.03)) (stroke (width 0) (type default)) (uuid "ff7ad0a6-4835-4d48-ba8f-db9b13902b94"))
+	(global_label "GNDPWR"
+		(shape passive)
+		(at 149.86 113.03 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "fd080662-d232-44e2-be0e-6c7273a54c49")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 149.86 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(symbol (lib_id "Device:R_US") (at 76.2 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "50895eb3-c393-442f-b631-e9d35efb665e") (property "Reference" "R60" (at 80.01 105.41000000000001 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k" (at 80.01 107.95 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 76.2 106.68 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 76.2 106.68 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 76.2 106.68 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "RC0603FR-0710KL" (at 76.2 106.68 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "43b17508-a653-4507-a0b8-01c223a51ef4")) (pin "2" (uuid "8fed4fda-cfd8-4a67-82d1-2dd8bc8c7069")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/e618c150-f503-4589-a24a-d3d820823a16" (reference "R60") (unit 1)))))
+	(wire (pts (xy 76.2 102.87) (xy 76.2 100.33)) (stroke (width 0) (type default)) (uuid "0ca3f603-de18-4c77-989d-4e69c631f6e7"))
+	(global_label "BRAKE_PWM"
+		(shape passive)
+		(at 76.2 100.33 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d1736247-7ebb-4b9e-bbf0-caec1da2f84b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 76.2 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire (pts (xy 76.2 110.49000000000001) (xy 76.2 113.03)) (stroke (width 0) (type default)) (uuid "28ea9612-459e-442d-8624-151bebfe9e10"))
+	(global_label "GNDPWR"
+		(shape passive)
+		(at 76.2 113.03 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e583276f-d836-4618-8f16-b59af95d11eb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 76.2 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(symbol (lib_id "Device:C") (at 76.2 63.5 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "af96d2a2-b44e-4b00-b851-ce3bb2e80c30") (property "Reference" "C90" (at 80.01 62.23 0) (effects (font (size 1.27 1.27)))) (property "Value" "1uF 25V" (at 80.01 64.77 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 76.2 63.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 76.2 63.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 76.2 63.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "C1608X7R1E105K080AE" (at 76.2 63.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "74199d17-66ea-4bdc-bd90-7a170bc1bb18")) (pin "2" (uuid "5309ce5b-4042-4d04-aa07-385f39f04779")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/e618c150-f503-4589-a24a-d3d820823a16" (reference "C90") (unit 1)))))
+	(wire (pts (xy 76.2 59.69) (xy 76.2 57.15)) (stroke (width 0) (type default)) (uuid "6d098b4d-33c4-4591-8307-f0aec3239434"))
+	(global_label "+12V"
+		(shape passive)
+		(at 76.2 57.15 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "340385f2-7b5f-46ab-85d3-5c7eda4f3b81")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 76.2 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire (pts (xy 76.2 67.31) (xy 76.2 69.85)) (stroke (width 0) (type default)) (uuid "5c2c9885-c411-4d35-bc11-de15bddf98f9"))
+	(global_label "GNDPWR"
+		(shape passive)
+		(at 76.2 69.85 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "00ab9241-4f68-44e6-8f16-bb42c63814c6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 76.2 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(symbol (lib_id "Device:D_Schottky") (at 198.12 63.5 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "9345c34b-c3ad-4996-b5d2-d40f7e374cbd") (property "Reference" "D13" (at 201.93 62.23 0) (effects (font (size 1.27 1.27)))) (property "Value" "STPS3H100U" (at 201.93 64.77 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Diode_SMD:D_SMB" (at 198.12 63.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 198.12 63.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 198.12 63.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "STPS3H100U" (at 198.12 63.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "c3f00106-ccd2-4ee9-9fd1-09d751ce0976")) (pin "2" (uuid "18c64876-6d39-4c04-b991-2a23d9b9af35")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/e618c150-f503-4589-a24a-d3d820823a16" (reference "D13") (unit 1)))))
+	(wire (pts (xy 194.31 63.5) (xy 191.77 63.5)) (stroke (width 0) (type default)) (uuid "01ee716e-8fcc-4130-be96-d1e9e5290f81"))
+	(global_label "V+"
+		(shape passive)
+		(at 191.77 63.5 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "45468fd0-780a-417f-91ff-4292f04e1ede")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 191.77 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire (pts (xy 201.93 63.5) (xy 204.47 63.5)) (stroke (width 0) (type default)) (uuid "9b8684e3-c507-4415-97c3-54e13305fac9"))
+	(label "BRK_SW" (at 204.47 63.5 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "75403dfa-972c-4db1-964e-a634aea83093"))
+	(symbol (lib_id "Connector_Generic:Conn_01x01") (at 223.52 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "7c4d8802-42d2-49dd-8ddd-dba30631edad") (property "Reference" "J7" (at 227.33 74.93 0) (effects (font (size 1.27 1.27)))) (property "Value" "BRAKE R+" (at 227.33 77.47 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_Wire:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm" (at 223.52 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 223.52 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 223.52 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "" (at 223.52 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "fb15ff79-5da9-4df8-8379-617adfd9bcd9")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/e618c150-f503-4589-a24a-d3d820823a16" (reference "J7") (unit 1)))))
+	(wire (pts (xy 218.44 76.2) (xy 215.9 76.2)) (stroke (width 0) (type default)) (uuid "50db0f19-46d7-42eb-9d5e-5efdb86c044d"))
+	(global_label "V+"
+		(shape passive)
+		(at 215.9 76.2 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a84eadc8-ce67-479c-a26c-cfe1a804c46c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 215.9 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(symbol (lib_id "Connector_Generic:Conn_01x01") (at 223.52 101.6 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "9d7c5b53-a84a-4183-9d2e-955b04eae168") (property "Reference" "J8" (at 227.33 100.33 0) (effects (font (size 1.27 1.27)))) (property "Value" "BRAKE R-" (at 227.33 102.86999999999999 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_Wire:SolderWire-1.5sqmm_1x01_D1.7mm_OD3.9mm" (at 223.52 101.6 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 223.52 101.6 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 223.52 101.6 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "" (at 223.52 101.6 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "ad6a0ee6-9371-4100-94dc-95a2e7f41048")) (instances (project "nexus_drive" (path "/2d97709d-a8ce-4889-9b37-2fa808653238/e618c150-f503-4589-a24a-d3d820823a16" (reference "J8") (unit 1)))))
+	(wire (pts (xy 218.44 101.6) (xy 215.9 101.6)) (stroke (width 0) (type default)) (uuid "4c68ed62-863a-4fc8-8c7f-e38dc4412812"))
+	(label "BRK_SW" (at 215.9 101.6 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "1bb0ce3c-a661-40c4-8999-7540a407f1e0"))
+	(text "Brake chopper provision (README N40) - ALL PARTS DNP.\nFit only if a per-joint brake resistor is needed: external resistor (~1.8 ohm, rated for the regen energy) between J7 and J8.\nBRAKE_PWM = PB0 (TIM3_CH3); R60 keeps the FET off while the MCU is in reset.\nD13 clamps the resistor-lead inductance." (exclude_from_sim no) (at 50.8 137.16 0) (effects (font (size 1.524 1.524)) (justify left bottom)) (uuid "12401027-4316-4438-98a9-914cb4928343"))
+	(embedded_fonts no)
+)

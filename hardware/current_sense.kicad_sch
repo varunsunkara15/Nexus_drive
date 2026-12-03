@@ -726,7 +726,7 @@
 				)
 			)
 		)
-		(property "MPN" "MF-RES-0402-22"
+		(property "MPN" "RC0402FR-0722RL"
 			(at 77.47 45.72 90)
 			(hide yes)
 			(show_name no)
@@ -830,7 +830,7 @@
 				)
 			)
 		)
-		(property "MPN" "MF-CAP-0402-1nF"
+		(property "MPN" "GRM155R71H102KA01D"
 			(at 87.63 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -934,7 +934,7 @@
 				)
 			)
 		)
-		(property "MPN" "MF-CAP-0402-1nF"
+		(property "MPN" "GRM155R71H102KA01D"
 			(at 87.63 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -1038,7 +1038,7 @@
 				)
 			)
 		)
-		(property "MPN" "MF-CAP-0402-1nF"
+		(property "MPN" "GRM155R71H102KA01D"
 			(at 87.63 127 0)
 			(hide yes)
 			(show_name no)
@@ -1140,7 +1140,7 @@
 				)
 			)
 		)
-		(property "MPN" "MF-RES-0402-22"
+		(property "MPN" "RC0402FR-0722RL"
 			(at 77.47 120.65 90)
 			(hide yes)
 			(show_name no)
@@ -1242,7 +1242,7 @@
 				)
 			)
 		)
-		(property "MPN" "MF-RES-0402-22"
+		(property "MPN" "RC0402FR-0722RL"
 			(at 77.47 85.09 90)
 			(hide yes)
 			(show_name no)

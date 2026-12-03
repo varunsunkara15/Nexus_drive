@@ -4856,6 +4856,52 @@
 			)
 		)
 	)
+	(sheet
+		(at 140.97 190.5)
+		(size 27.94 15.24)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "e618c150-f503-4589-a24a-d3d820823a16")
+		(property "Sheetname" "Brake Chopper (DNP)"
+			(at 140.97 189.7884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "brake_chopper.kicad_sch"
+			(at 140.97 206.3246 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "nexus_drive"
+				(path "/2d97709d-a8ce-4889-9b37-2fa808653238"
+					(page "13")
+				)
+			)
+		)
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")

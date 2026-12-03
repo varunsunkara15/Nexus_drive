@@ -5991,6 +5991,24 @@
 				(justify left)
 			)
 		)
+		(property "LCSC" "C5246576"
+			(at 205.74 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RVT100UF80V167RV0112"
+			(at 205.74 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:CP_Elec_10x10.5"
 			(at 205.74 104.14 0)
 			(hide yes)
@@ -6898,7 +6916,7 @@
 				)
 			)
 		)
-		(property "MPN" "MF-CAP-0402-1uF"
+		(property "MPN" "GRM155R61E105KA12D"
 			(at 152.4 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -7663,6 +7681,24 @@
 				(justify left)
 			)
 		)
+		(property "LCSC" "C5246576"
+			(at 193.04 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RVT100UF80V167RV0112"
+			(at 193.04 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:CP_Elec_10x10.5"
 			(at 193.04 104.14 0)
 			(hide yes)
@@ -7733,7 +7769,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS629203DRLR"
+		(property "Value" "TPS629206DRLR"
 			(at 71.12 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7778,7 +7814,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPS629203DRLR"
+		(property "MPN" "TPS629206DRLR"
 			(at 101.6 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -8001,7 +8037,7 @@
 				)
 			)
 		)
-		(property "MPN" "MF-RES-0402-22"
+		(property "MPN" "RC0402FR-0722RL"
 			(at 158.75 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -8311,7 +8347,7 @@
 				)
 			)
 		)
-		(property "MPN" "MF-CAP-0402-1uF"
+		(property "MPN" "GRM155R61E105KA12D"
 			(at 71.12 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -8747,7 +8783,7 @@
 				)
 			)
 		)
-		(property "MPN" "74404063101"
+		(property "MPN" "SWPA6028S101MT"
 			(at 156.21 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -8932,7 +8968,7 @@
 				)
 			)
 		)
-		(property "Value" "US1B"
+		(property "Value" "STPS1H100A"
 			(at 123.19 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
