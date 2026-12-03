@@ -3,3 +3,9 @@
 (rule "JLCPCB pad hole spacing"
   (condition "A.Type == 'Pad' && B.Type == 'Pad'")
   (constraint hole_to_hole (min 0.45mm)))
+
+# Up to 60 V (V+, phases, high-side gates, charge pump). IC pins (0.5 mm pitch) keep the 0.2 mm board
+# minimum; tracks, vias and pours of these nets keep 0.3 mm from everything else.
+(rule "HV copper spacing"
+  (condition "(A.NetClass == 'Power' || A.NetClass == 'Gate') && A.Type != 'Pad' && A.Net != B.Net")
+  (constraint clearance (min 0.3mm)))

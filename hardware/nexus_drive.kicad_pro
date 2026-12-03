@@ -172,7 +172,6 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
-          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -184,7 +183,6 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
-          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -196,7 +194,6 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
-          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -527,7 +524,7 @@
         "microvia_drill": 0.254,
         "name": "Current Sense",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
+        "priority": 2,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
         "tuning_profile": "",
@@ -537,7 +534,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.23,
+        "clearance": 0.2,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -548,7 +545,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.384,
+        "track_width": 0.3,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -556,18 +553,37 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.23,
+        "clearance": 0.2,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
         "line_style": 0,
         "microvia_diameter": 0.381,
         "microvia_drill": 0.254,
-        "name": "HV",
+        "name": "Power",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2,
+        "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
+        "track_width": 1.0,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.381,
+        "microvia_drill": 0.254,
+        "name": "Rails",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 3,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.4,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -577,7 +593,7 @@
     "meta": {
       "version": 5
     },
-    "net_colors": {},
+    "net_colors": null,
     "netclass_assignments": {
       "/GHA": [
         "Gate"
@@ -627,20 +643,48 @@
     },
     "netclass_patterns": [
       {
-        "netclass": "HV",
+        "netclass": "Power",
         "pattern": "V+"
       },
       {
-        "netclass": "HV",
-        "pattern": "/GHA"
+        "netclass": "Power",
+        "pattern": "GNDPWR"
       },
       {
-        "netclass": "HV",
+        "netclass": "Power",
         "pattern": "/SHA"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/SHB"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/SHC"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/H Bridge A/SPX_Q"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/H Bridge B/SPX_Q"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/H Bridge C/SPX_Q"
       },
       {
         "netclass": "Gate",
         "pattern": "/GHA"
+      },
+      {
+        "netclass": "Gate",
+        "pattern": "/GHB"
+      },
+      {
+        "netclass": "Gate",
+        "pattern": "/GHC"
       },
       {
         "netclass": "Gate",
@@ -648,55 +692,7 @@
       },
       {
         "netclass": "Gate",
-        "pattern": "/SHA"
-      },
-      {
-        "netclass": "Current Sense",
-        "pattern": "/SPA"
-      },
-      {
-        "netclass": "Current Sense",
-        "pattern": "/SNA"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "/GHB"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "/SHB"
-      },
-      {
-        "netclass": "Gate",
-        "pattern": "/GHB"
-      },
-      {
-        "netclass": "Gate",
         "pattern": "/GLB"
-      },
-      {
-        "netclass": "Gate",
-        "pattern": "/SHB"
-      },
-      {
-        "netclass": "Current Sense",
-        "pattern": "/SPB"
-      },
-      {
-        "netclass": "Current Sense",
-        "pattern": "/SNB"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "/GHC"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "/SHC"
-      },
-      {
-        "netclass": "Gate",
-        "pattern": "/GHC"
       },
       {
         "netclass": "Gate",
@@ -704,7 +700,19 @@
       },
       {
         "netclass": "Gate",
-        "pattern": "/SHC"
+        "pattern": "/Gate Driver/CPH"
+      },
+      {
+        "netclass": "Gate",
+        "pattern": "/Gate Driver/CPL"
+      },
+      {
+        "netclass": "Current Sense",
+        "pattern": "/SPA"
+      },
+      {
+        "netclass": "Current Sense",
+        "pattern": "/SPB"
       },
       {
         "netclass": "Current Sense",
@@ -712,15 +720,39 @@
       },
       {
         "netclass": "Current Sense",
+        "pattern": "/SNA"
+      },
+      {
+        "netclass": "Current Sense",
+        "pattern": "/SNB"
+      },
+      {
+        "netclass": "Current Sense",
         "pattern": "/SNC"
       },
       {
-        "netclass": "HV",
-        "pattern": "/Gate Driver/CPH"
+        "netclass": "Rails",
+        "pattern": "+12V"
       },
       {
-        "netclass": "HV",
-        "pattern": "/Gate Driver/CPL"
+        "netclass": "Rails",
+        "pattern": "+5V"
+      },
+      {
+        "netclass": "Rails",
+        "pattern": "+3V"
+      },
+      {
+        "netclass": "Rails",
+        "pattern": "+3VA"
+      },
+      {
+        "netclass": "Rails",
+        "pattern": "/MCU/BT_3V6"
+      },
+      {
+        "netclass": "Rails",
+        "pattern": "/Power Input/5V_IN"
       }
     ]
   },
@@ -901,7 +933,7 @@
         "uuid": "2d97709d-a8ce-4889-9b37-2fa808653238"
       }
     ],
-    "used_designators": "#PWR1,C1-17,C30-37,D1,FB1,FL1,J1-7,JP1-2,NT1,R1-11,R20-38,TH1-2,U2-4,U6",
+    "used_designators": "#PWR1,D1,C1-17,C30-37,FB1,FL1,JP1-2,NT1,J1-7,R1-11,R20-38,TH1-2,U2-4,U6",
     "variants": []
   },
   "sheets": [
