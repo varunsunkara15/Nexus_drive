@@ -137,7 +137,7 @@ Motor: CubeMars **RO100 KV55 Standard**, the version with Hall and temperature s
 
 - [x] **N25: logic supplies start at very low input voltage.** Fixed: R51 (3.32 MΩ) / R52 (140 kΩ) divider on MAX17760 EN/UVLO, so the supplies turn on at ≈ 30 V (V_th 1.215 V) and stay off during PDB precharge. EN sees ≈ 3.2 V at 80 V (abs max 26 V).
 - [ ] **N26: ground tie location.** moteus ties GND to GNDPWR at the power input; here NT8 sits under the DRV8353. The 12 V buck's output caps (C80, C81) return to GND, so its switching current flows through NT8. Place the power-input block right next to NT8, or move the tie.
-- [ ] **N27: regen.** The rotor alone stores ≈ 31 J at 2550 rpm. The bus (≈ 270 µF) can absorb only ≈ 0.14 J between 50.4 V and 60 V. If the battery or PDB disconnects while the joint is braking, the bus will pump past 80 V within milliseconds. Limit regen current in firmware using VBUS, apply the "short the motor" strategy on overvoltage, and decide on a brake chopper.
+- [ ] **N27: regen.** The rotor alone stores ≈ 31 J at 2550 rpm. The bus (≈ 270 µF) can absorb only ≈ 0.14 J between 50.4 V and 60 V. If the battery or PDB disconnects while the joint is braking, the bus will pump past 80 V within milliseconds. Limit regen current in firmware using VBUS, apply the "short the motor" strategy on overvoltage, and decide on a brake chopper. **2 Dec:** decided in N40 (firmware flux braking + optional DNP chopper footprint) and N36 (hardware overvoltage trip).
 - [ ] **N28: pick MPNs** for C83/C84 (≥ 80 V, ESR ≈ 0.2–0.4 Ω, 10 × 10 mm).
 - [x] **N30: motor temperature sensor.** Confirmed by the team (1 Dec): RO80 and RO100 both use a **10 kΩ NTC, B = 3950**. This matches R35 (10 kΩ), so no schematic change. Still to confirm for the harness: which two wires of the Hall/temperature lead it uses, and whether one is shared with Hall GND (they go to J5 pins 13/14).
 - [ ] **N29: +3.3 V budget.** TPS629203 is a 300 mA part. The MCU, MA702 and LEDs use ≈ 100–150 mA, leaving ≈ 150 mA for both external encoders. Their PTCs hold 100 mA each, so check the real encoder current or use a higher-current buck for +3.3 V. **Update 30 Nov:** U9 runs from +5V, so U8 (+5V, also a 300 mA TPS629203) carries the whole logic load: ≈ 130–330 mA estimated with CAN TX, BM78 and D9. Proposal: TPS629206 (600 mA, same package and pinout) for U8 and probably U9; check L1/L3 current rating.
@@ -163,13 +163,13 @@ This review covers branch `comms/bluetooth-bm78` at commit `34ca7fb`. That commi
 - **Communications:** J3 CAN pass-through, FL1 51 µH, the −40 to +85 °C crystal with 10 pF caps, the 10-pin SWD header, and D9 on +5 V (PB6/PB7/PB9 are 5 V-tolerant, per Akash's DS12288 reference).
 
 ### 🟠 Should fix or decide
-- [ ] **N31: rail current (follows N29).** Agreed: change U8, and probably U9, to **TPS629206** (0.6 A, same family and pinout per TI's device comparison table; TPS629203 is 0.3 A). Then recheck **U7 (MAX17760)**. It feeds the DRV8353 VM (about 35–60 mA) plus the whole +5 V rail. Confirm U7's rated output current against the new 5 V load. If the 12 V rail becomes the limit, choose a larger part.
+- [x] **N31: rail current (follows N29).** U9 (+3.3 V) stays TPS629203: the electrical lead confirmed on 2 Dec that 0.6 A is not needed there. Still to do: change U8 to **TPS629206** (0.6 A, same family and pinout per TI's device comparison table; TPS629203 is 0.3 A). Then recheck **U7 (MAX17760)**. It feeds the DRV8353 VM (about 35–60 mA) plus the whole +5 V rail. Confirm U7's rated output current against the new 5 V load. If the 12 V rail becomes the limit, choose a larger part. *Closed 2 Dec, see N31 (update).*
 - [ ] **N32: bus voltage ceiling.** The FETs are 80 V, and U7's maximum input voltage is in the same range. D10 only absorbs short spikes, so regen (N27) must be capped by a firmware overvoltage trip at about 56–58 V, with a brake resistor if the motor can pump the bus above that.
 - [ ] **N33: BM78 antenna and population.** Place U10 at a board edge with the antenna keep-out free of copper on every layer, as the Microchip layout guide requires. Check RF range inside the actuator housing. Also decide whether every one of the 12 drivers needs Bluetooth, or whether U10 is fitted only on debug boards. It adds cost and per-board pairing. **Decided 1 Dec: U10 is fitted on every board.** The antenna placement remains for the PCB stage.
 - [ ] **N4 (rest): PCB.** About 90 new parts (36 DC-link capacitors, XT60, three regulators, BM78) need placing. Re-lay the power stage first, then route. Steps in the [PCB plan](#pcb-plan-new-board).
 
 ### 🟡 Housekeeping
-- [ ] **N34:** D11's value says "US1B", but its MPN is STPS1H100A. Make them match.
+- [x] **N34:** D11's value says "US1B", but its MPN is STPS1H100A. Make them match. *Done 2 Dec, see below.*
 - [x] **N35: README numbering.** *Done when the branch was merged.* `main` has a 27 Nov review whose N25–N28 mean different things from this branch. When this branch is merged into `main`, keep this branch's README review sections and drop the 27 Nov section from `main`. Its open items (CAN pass-through, FL1 value, capacitor ratings, RGB headroom) are resolved or carried here. The only one left is to add voltage ratings to C23 (≥ 16 V) and C20 (≥ 6.3 V).
 
 ## Schematic review (2 Dec 2026): final check before layout
@@ -199,13 +199,13 @@ This review covers `main` at commit `8c09fce`, which includes the merged `comms/
 - **N30:** the motor NTC is 10k B3950 (team, 1 Dec).
 
 ### 🔴 Decide before layout
-- [ ] **N36: the bus overvoltage response is too slow for regen.** The VBUS divider filter (R24 + R25 = 99.8k, R26 = 4.7k, C31 = 100 nF) has τ ≈ 450 µs. With the PDB disconnected, 30 A of regen into the board's ≈ 270 µF raises the bus by about 0.11 V/µs, so it goes from 50 V to the 76 V input limit of U7 in about **0.25 ms**. That's faster than the filtered VBUS reading can react. Firmware alone (N27/N32) will be late. Two options:
+- [x] **N36: the bus overvoltage response is too slow for regen.** The VBUS divider filter (R24 + R25 = 99.8k, R26 = 4.7k, C31 = 100 nF) has τ ≈ 450 µs. With the PDB disconnected, 30 A of regen into the board's ≈ 270 µF raises the bus by about 0.11 V/µs, so it goes from 50 V to the 76 V input limit of U7 in about **0.25 ms**. That's faster than the filtered VBUS reading can react. Firmware alone (N27/N32) will be late. Two options: *Done 2 Dec (option 2):* second VBUS divider R55/R56 (49.9k each) + R57 4.7k + C89 1 nF (τ ≈ 4.5 µs) on the Sensing sheet → global label `VBUS_FAST` → **PA1 (COMP1_INP)**. Firmware: COMP1 against an internal DAC threshold (52–54 V), output to TIM1_BKIN2 internally (no pin), break = all low sides on. The slow VBUS ADC path (C31) is unchanged.
   1. **Minimum:** reduce C31 to about 10 nF (τ ≈ 45 µs, the same as the phase dividers) and run an ADC watchdog on VBUS.
   2. **Better, as on most commercial drives:** feed a VBUS divider tap to an STM32G474 **comparator** input. Use a spare pin (PA1, PA3, PA4, PA5, PB0 or PB2; check which are COMPx_INP in DS12288) and route the comparator output to **TIM1_BKIN2**, with the break outputs set to "all low sides on". That shorts the motor in hardware within microseconds, which is the safe response in `docs/power-stage.md`.
 
   Use the trip level from `docs/power-stage.md` (52–54 V). It replaces the 56–58 V in N32.
 
-- [ ] **N40: where regen energy goes (brake chopper: yes or no).** This closes the open question in `docs/power-stage.md`. The capacitors can't absorb regen on their own. One board's ≈ 270 µF stores only **≈ 0.06 J** between 50 V and 54 V, and all 12 boards together store ≈ 0.7 J. One joint braking at 200 W for 50 ms returns about **10 J**. That energy has to go to one of four places:
+- [x] **N40: where regen energy goes (brake chopper: yes or no).** This closes the open question in `docs/power-stage.md`. The capacitors can't absorb regen on their own. One board's ≈ 270 µF stores only **≈ 0.06 J** between 50 V and 54 V, and all 12 boards together store ≈ 0.7 J. One joint braking at 200 W for 50 ms returns about **10 J**. That energy has to go to one of four places: *Done 2 Dec (layout provision, all DNP):* new sheet **Brake Chopper (DNP)**: Q7 FDMT80080DC low-side switch, U12 UCC27511A gate driver from +12 V (OUTH via R58 10 Ω, OUTL direct), R59 gate pull-down, R60 pull-down on `BRAKE_PWM` (= **PB0**, TIM3_CH3 capable) so the FET stays off in reset, D13 STPS3H100U clamp, J7/J8 solder-wire pads (V+ / BRK_SW) for an external resistor. Energy plan for now: firmware flux braking + regen limit (option 2) and a central clamp (option 4).
   1. **The battery (normal case, as on Unitree robots and moteus-based robots).** This works only while the PDB path conducts in reverse and the BMS accepts charge. Check both: the PDB main switch must not be an ideal diode, and a full 12S pack at 50.4 V may refuse charge.
   2. **The motor windings, in firmware ("flux braking", the moteus x1 approach).** Above a set voltage, the controller adds d-axis current so the extra energy turns into heat in the motor. moteus has no brake resistor and uses `servo.flux_brake_margin_voltage` and `servo.max_regen_power_W`. This needs no hardware, so put it in the firmware plan with a regen-current limit (as ODrive's `dc_max_negative_current` does).
   3. **A brake resistor on each driver (ODrive S1 style).** S1 has R+/R− outputs for an external resistor, not one on the board. At 54 V and 30 A, that's ≈ 1.8 Ω and ≈ 1.6 kW peak, which is too much heat inside a Ø90 mm actuator. **Recommended:** don't fit a resistor, but reserve a spare pin (see N39) and a footprint for an 80 V low-side FET and 2 pads, so a chopper can be added without a respin.
@@ -214,14 +214,14 @@ This review covers `main` at commit `8c09fce`, which includes the merged `comms/
   **Bench testing:** a lab power supply can't sink current, so the bus will rise when a motor brakes. Until 2 and 4 exist, test on the battery, or put a clamp or brake resistor on the supply output.
 
 ### 🟠 Should fix
-- [ ] **N31 (update):** Analog Devices lists the MAX17760 (U7) at **4.5–76 V, 300 mA**. The estimated load is about 60 mA of gate drive plus the +5 V rail (≈ 130–330 mA at 5 V, about 70–160 mA at 12 V), so roughly **130–220 mA of 300 mA**. That's OK. Change U8/U9 to TPS629206 (same footprint) for regulator headroom, but don't plan more than about 0.4 A on +5 V without upgrading U7. Measure the rail currents on the first board.
-- [ ] **N37: part numbers.** 111 parts have no MPN field, including U1, U2, U6, FL1 (the value has it), J3, J5, D1, D7, F1/F2 and C83/C84 (N28). Fill them in before the BOM is made. C20's "MF-CAP-0402-1uF" also needs a real part rated at least 6.3 V.
+- [x] **N31 (update):** Analog Devices lists the MAX17760 (U7) at **4.5–76 V, 300 mA**. The estimated load is about 60 mA of gate drive plus the +5 V rail (≈ 130–330 mA at 5 V, about 70–160 mA at 12 V), so roughly **130–220 mA of 300 mA**. That's OK. Change U8/U9 to TPS629206 (same footprint) for regulator headroom, but don't plan more than about 0.4 A on +5 V without upgrading U7. Measure the rail currents on the first board. *Done 2 Dec:* U8 (+5 V) → TPS629206DRLR. U9 (+3.3 V) stays TPS629203 (electrical lead, on a call on 2 Dec).
+- [x] **N37: part numbers.** 111 parts have no MPN field, including U1, U2, U6, FL1 (the value has it), J3, J5, D1, D7, F1/F2 and C83/C84 (N28). Fill them in before the BOM is made. C20's "MF-CAP-0402-1uF" also needs a real part rated at least 6.3 V. *Done 2 Dec:* every BOM part now has an MPN (only test pads, solder jumpers and wire pads have none). C20 → GRM155R61E105KA12D (25 V). Stock-check fixes: C38 → 22 µF 25 V 1210 ceramic (GRM32ER71E226KE15L, same part as C78/C81/C82), C24–C26 → KEMET C1812C104K1RACTU, L2 → Sunlord SWPA6028S101MT, U2 → TCAN1042GVDRQ1, C83/C84 → EEE-FK1K101P. Recheck stock for C24–C26, L2 and C83/C84 at LCSC.
 - [ ] **N38: rotor encoder resolution.** The MA702 is the entry-level MagAlpha part. For smooth low-speed torque on a humanoid joint, compare it with the higher-resolution MagAlpha parts in the same 3 × 3 mm QFN family (for example MA730), and check pin compatibility before changing. The decision can wait until bring-up, as long as the footprint stays the same.
-- [ ] **N10 and N13 (carried over):** the gate-drive budget against PWM frequency, and the thermal path. The FDMT80080DC is a Dual Cool part: give the FETs a top-side thermal pad to the actuator housing, as moteus x1 assumes a heatsink. Plan this in the mech CAD now.
+- [ ] **N10 and N13 (carried over):** the gate-drive budget against PWM frequency, and the thermal path. The FDMT80080DC is a Dual Cool part: give the FETs a top-side thermal pad to the actuator housing, as moteus x1 assumes a heatsink. Plan this in the mech CAD now. *2 Dec:* thermal path planned with mech (housing presses on the FET tops through a 0.5 mm insulating gap pad); loss estimate in `docs/power-stage.md`. The gate-drive budget is still open.
 
 ### 🟡 Housekeeping
-- [ ] **N34:** D11's value is still "US1B", but its MPN is STPS1H100A.
-- [ ] **N39:** bring 2–3 spare MCU pins (from PA1, PA3, PA4, PA5, PB0, PB2, PC5) to test pads for bring-up debugging, a timing probe or a later brake-chopper output.
+- [x] **N34:** D11's value is still "US1B", but its MPN is STPS1H100A. *Done 2 Dec:* value set to STPS1H100A (a Schottky suits the 5 V bench-input OR diode).
+- [x] **N39:** bring 2–3 spare MCU pins (from PA1, PA3, PA4, PA5, PB0, PB2, PC5) to test pads for bring-up debugging, a timing probe or a later brake-chopper output. *Done 2 Dec:* PA3, PA4, PC5 → TP11–TP13; PA1 and PB0 used by N36/N40.
 - [ ] **N19:** commit the literature review to `docs/`.
 
 ## PCB plan (new board)
@@ -265,8 +265,33 @@ Good decisions worth reusing, but only after checking them against the new outli
 ### Steps
 1. ✅ Replace the board outline and holes with the new outline and set the 4-layer 1.6 mm stack-up.
 2. ✅ Update the PCB from the schematic: about 90 new parts, new footprints for J2, J3, FL1 and Y1, and J1 removed. Old routing deleted; all parts parked off the board.
-3. Place the fixed parts first (U6, mounting holes, connectors, BM78), then the power stage and DC-link bank, regulators, gate driver and MCU, then the rest.
+3. ✅ Place the fixed parts first (U6, mounting holes, connectors, BM78), then the power stage and DC-link bank, regulators, gate driver and MCU, then the rest. **2 Dec: first full placement done**, all 228 parts on the board. **3 Dec: reviewed and tuned**, with no DRC errors and parity clean (only the 4 board-only holes, silkscreen and unrouted nets are reported).
+   - **Front:** power stage in 3 columns between the lower screws, phase pads at the bottom; XT60, J3 and J5 on the left cable edge; BM78 at the top, with its antenna at the edge; DRV8353 above the bridges; 12 V buck on the right; brake provision (DNP) right of the bridges; status LEDs around H1, clear of the SWD plug (J2).
+   - **Back:** U6 on the axis, MCU above it, DC-link ceramics and snubbers under the FETs, +5 V/+3.3 V bucks on the left.
+   - **Kelvin net ties** sit under each shunt body, so the sense traces leave from the inner pad edges.
+   - **3 Dec tuning:**
+     - **MCU:** moved 3.5 mm up. Each 100 nF decoupling cap is about 2.7 mm from its VDD pin. A 2.5 mm ring around the MCU is kept clear for the fan-out vias.
+     - **12 V buck:** the U7 feedback parts are on the opposite side from the switch node and L2.
+     - **Phase-voltage dividers:** each sits complete at its phase pad on the back, so the 48 V switching end stays away from the MCU. Their 10 nF filter caps sit at the ADC pins.
+     - **FET-temperature parts:** the pull-ups and filter caps are at the MCU; only the NTCs stay at the FETs.
+     - **DC-link ceramics:** 36 caps in 3 rows, 3.3 mm pitch, with 2.5 mm via strips between the rows (upper strip V+, lower strip GNDPWR). Each cap is turned so the ends facing a strip share its net.
+     - **Antenna:** an all-layer keep-out under the BM78 antenna. The library footprint only had one on F.Cu.
+     - **BM78 supply:** U11 and its caps are next to BAT_IN.
+     - **U8:** its input cap is at VIN.
 4. Route power and ground planes first, then the gate drive and current sense, then the signals.
+   - **Layout split (3 Dec):** only one person edits `nexus_drive.kicad_pcb` at a time, because it can't be merged.
+     - **Power owner:** FETs, shunts and Kelvin ties, the DC-link caps (C83/C84 and C39–C74), C24–C26, gate resistors and diodes, the DRV8353 and its caps, U7 12 V buck, brake chopper, XT60.
+     - **Comms/MCU owner:** MCU, CAN, encoders, BM78, U8/U9 bucks, sensing, LEDs.
+   - **Fixed for everyone:**
+     - the Ø90 outline and H1–H4;
+     - the front heat-sink contact area (x ±17.6, y −27.2 to −8.4 mm from the motor axis), which holds only the FETs, NTCs and Kelvin ties;
+     - the phase pads at the bottom edge, and all cables on the left edge;
+     - U6 on the axis;
+     - the antenna keep-out.
+   - **Worth a look in the power area:**
+     - C83/C84 are 12–22 mm from the bridges;
+     - the U7 output cap C38 returns to PGND across the part;
+     - the DRV8353 caps C18/C19 are 4.5–6 mm from their pins.
 5. DRC, schematic parity and a review before ordering.
 
 ### Open questions for the mech team

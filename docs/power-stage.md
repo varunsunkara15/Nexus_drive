@@ -75,6 +75,32 @@ Also:
 - Route each high-side gate trace alongside its phase return; keep gate loops short.
 - Optional footprints: 0 Ω series gate resistors and 10–100 kΩ gate-to-source pull-downs.
 
+## Heat (estimate, 2 Dec)
+
+Assumptions: 50.4 V bus, 30 kHz PWM, Rds(on) 1.35 mΩ × 1.6 when hot, edges 70 ns / 36 ns (IDRIVE 0.5 A / 1 A), 100 ns dead time, Qrr about 100 nC (not yet checked in the datasheet).
+
+| Case | Conduction | Switching | Dead time + recovery | Shunts | FETs total | Power stage total |
+|---|---|---|---|---|---|---|
+| Rated, 20 A rms per phase (continuous) | 2.6 W | 4.3 W | 0.7 W | 0.3 W | **7.6 W** | **≈ 9 W** |
+| Peak torque, 62 A peak = 44 A rms (seconds) | 12.5 W | 9.5 W | 1.0 W | 1.4 W | **23 W** | **≈ 25 W** |
+
+"Power stage total" adds about 0.8 W for copper, the gate drive and U7.
+
+- At rated current, switching is the largest loss. Faster gate edges (higher IDRIVE) cut it, at the cost of more ringing and EMI. Tune this on hardware.
+- **Heat path:** the housing metal presses on the six FET tops (Dual Cool slug) through an **insulating** gap pad. Each FET carries about 1.3 W. With roughly 30 mm² of slug per FET:
+
+  | Pad | Temperature rise across the pad |
+  |---|---|
+  | 0.5 mm, 6 W/mK | ≈ 4 °C |
+  | 0.5 mm, 3 W/mK | ≈ 8 °C |
+  | 1.0 mm, 3 W/mK | ≈ 17 °C |
+
+  Use a pad 0.5 mm thick, rated ≥ 3 W/mK and electrically insulating.
+- **For mech:** the housing must sink about 10 W continuously and about 25 W for a few seconds.
+  - The contact face must be flat and touch all six FET tops at the same height.
+  - Nothing taller than the FETs may sit inside the contact area.
+  - DC-link electrolytics, connectors and the BM78 stay outside it.
+
 ## Schematic status
 
 The phase power section has been copied into the schematic (sheets in [`hardware/`](../hardware/)) from the moteus x1 (see [NOTICE.md](../NOTICE.md)):
