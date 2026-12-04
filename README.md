@@ -247,13 +247,41 @@ This review covers `main` at commit `12392bc`. It checks the 2 Dec fixes against
 
 ### 🟡 During routing
 - [ ] **N26 (still open):** the GND–GNDPWR tie NT8 is still under U5, away from the power input. Decide it now that placement is fixed: move the tie, or route the U7 output-capacitor return so it doesn't pass through NT8.
-- [ ] **N42: brake-chopper ground.** U12's input comes from the MCU (GND), but its ground is GNDPWR. Place U12 close to NT8 and keep the `BRAKE_PWM` track short, so ground bounce stays well below the input threshold margin of about 1 V at 3.3 V logic.
+- [ ] **N42: brake-chopper ground.** U12's input comes from the MCU (GND), but its ground is GNDPWR. *Corrected in the 4 Dec placement review:* keep U12 next to Q7, where it is now, because a short gate loop matters more. Route `BRAKE_PWM` over a solid ground plane all the way from PB0, so ground bounce stays well below the input threshold margin of about 1 V at 3.3 V logic.
 
 ### 🟡 Firmware and bring-up
 - [ ] **N43: break state.** U5 is wired for 6-input PWM (INHx/INLx on separate TIM1 outputs). "All low sides on" in a TIM1 break therefore needs OISxN = 1 and OISx = 0 with OSSI set. Test it on the bench with the motor shorted at low voltage.
 - [ ] **N29 (still open):** U9 stays 0.3 A. Measure the +3.3 V current with both external encoders connected.
 - [ ] **N10 (still open):** the gate-drive budget at the chosen PWM frequency (Qg × 6 × f against the DRV8353 charge-pump and VGLS limits).
 - [ ] **N38 and N19:** unchanged.
+
+## PCB placement review (4 Dec 2026)
+
+This review covers the placement on `main` at commit `12392bc`. It was checked against 3D renders of both sides, the part positions in `nexus_drive.kicad_pcb`, and the guide drawings on Dwgs.User. Coordinates are in mm from the motor axis (215, 100), with +X toward the flat and +Y downward as in KiCad. Item numbers P1–P8 are for the PCB.
+
+**Verdict:** the placement is well thought out, and the power stage and heat-sink area are right. **Answer P1 with the mech team before routing.** P2–P4 are routing work.
+
+### ✅ Good
+- **Outline and holes:** Ø90 with the flat at +38.5. H1–H4 are at (±21.8, ±30), which matches the CAD.
+- **U6:** on the back, exactly on the motor axis.
+- **Power stage:** Q1–Q6 in 3 columns with the shunts R14–R16 below. The phase pads X1–X3 are at the bottom edge (y = +37), where the guide drawing shows the motor phase leads. C39–C74 are on the back, directly under the FETs.
+- **Heat-sink contact area** (x ±17.6, y +8.4 to +27.2): only Q1–Q6 and TH1/TH2 (0603) are inside, so nothing is taller than the FETs. D5 and D6 sit just outside it.
+- **MCU and ground tie:** U1 is on the back above U5, so the gate, sense and SPI paths are short. NT8 is 1.6 mm from U5.
+- **BM78 (U10):** at the top edge, with an all-layer keep-out under the antenna.
+
+### 🔴 Ask the mech team before routing
+- [ ] **P1: cable exit side.** The guide drawing ("Ø15 cable notch in housing", at about x = +46) and the PCB plan put the housing's cable notch on the **gearbox side (+X, the flat)**. J4 (XT60), J3 (CAN) and J5 (encoders/NTC) are all on the **left edge (x ≈ −22 to −37)**, about 80 mm away. The 3 Dec notes say "all cables on the left edge", but no mech decision moving the notch is recorded. "Lessons from the first layout" says not to place edge connectors until the cable exits are confirmed. Confirm the exit side with mech. If the notch stays at +X, the connectors have to move before routing.
+
+### 🟠 Fix during placement and routing
+- [ ] **P2: U5 decoupling.** C18–C23 are 5–8 mm from U5's centre, about 4–6 mm from the pins. Move the VM, VCP, CPH/CPL, VGLS and DVDD capacitors to within about 1–2 mm of their pins. There's free space either side of U5.
+- [ ] **P3: current-sense routing.** The Kelvin traces run about 32 mm from the shunts (y = +29.5) to U5 (y = −3). Route each SNx/SPx pair together on an inner layer next to the GND plane, away from the SHx switch nodes and the gate traces.
+- [ ] **P4: gate routing.** The gate traces run about 12–25 mm from U5 to Q1–Q6. Run each gate trace next to its return (SHx for the high side, GNDPWR for the low side), with the gate resistors at the FETs.
+- [ ] **P5: motor sensor lead.** The guide drawing shows the motor's sensor header at about (+21, +20), but J5 is at about (−34, −20). The Hall/NTC lead has to cross the whole board. Check its length and routing with mech, and keep it away from the phase leads.
+- [ ] **P6: input to bridges.** C83/C84 are 12–22 mm from the bridges. That's acceptable because C39–C74 carry the ripple, but give the J4 → C83/C84 → bridge path wide copper on both outer layers, plus via strips into the inner planes.
+
+### 🟡 Before ordering the board
+- [ ] **P7: silkscreen.** DRC shows 245 silkscreen warnings. The "J5 ENC / NTC" label sits on top of U10, and the shunt and phase-pad labels overlap (they read "R1X4").
+- [ ] **P8: antenna inside the housing.** The housing flange is Ø93 mm around the Ø90 mm board, so the BM78 antenna sits inside metal. This is linked to the open question on the cover material. Test the range on the first board with the housing closed.
 
 ## PCB plan (new board)
 
