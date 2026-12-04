@@ -137,8 +137,8 @@ Motor: CubeMars **RO100 KV55 Standard**, the version with Hall and temperature s
 
 - [x] **N25: logic supplies start at very low input voltage.** Fixed: R51 (3.32 MΩ) / R52 (140 kΩ) divider on MAX17760 EN/UVLO, so the supplies turn on at ≈ 30 V (V_th 1.215 V) and stay off during PDB precharge. EN sees ≈ 3.2 V at 80 V (abs max 26 V).
 - [ ] **N26: ground tie location.** moteus ties GND to GNDPWR at the power input; here NT8 sits under the DRV8353. The 12 V buck's output caps (C80, C81) return to GND, so its switching current flows through NT8. Place the power-input block right next to NT8, or move the tie.
-- [ ] **N27: regen.** The rotor alone stores ≈ 31 J at 2550 rpm. The bus (≈ 270 µF) can absorb only ≈ 0.14 J between 50.4 V and 60 V. If the battery or PDB disconnects while the joint is braking, the bus will pump past 80 V within milliseconds. Limit regen current in firmware using VBUS, apply the "short the motor" strategy on overvoltage, and decide on a brake chopper. **2 Dec:** decided in N40 (firmware flux braking + optional DNP chopper footprint) and N36 (hardware overvoltage trip).
-- [ ] **N28: pick MPNs** for C83/C84 (≥ 80 V, ESR ≈ 0.2–0.4 Ω, 10 × 10 mm).
+- [x] **N27: regen.** The rotor alone stores ≈ 31 J at 2550 rpm. The bus (≈ 270 µF) can absorb only ≈ 0.14 J between 50.4 V and 60 V. If the battery or PDB disconnects while the joint is braking, the bus will pump past 80 V within milliseconds. Limit regen current in firmware using VBUS, apply the "short the motor" strategy on overvoltage, and decide on a brake chopper. **2 Dec:** decided in N40 (firmware flux braking + optional DNP chopper footprint) and N36 (hardware overvoltage trip).
+- [x] **N28: pick MPNs** for C83/C84 (≥ 80 V, ESR ≈ 0.2–0.4 Ω, 10 × 10 mm). *Done 2 Dec; the schematic and README name different parts, see N41.*
 - [x] **N30: motor temperature sensor.** Confirmed by the team (1 Dec): RO80 and RO100 both use a **10 kΩ NTC, B = 3950**. This matches R35 (10 kΩ), so no schematic change. Still to confirm for the harness: which two wires of the Hall/temperature lead it uses, and whether one is shared with Hall GND (they go to J5 pins 13/14).
 - [ ] **N29: +3.3 V budget.** TPS629203 is a 300 mA part. The MCU, MA702 and LEDs use ≈ 100–150 mA, leaving ≈ 150 mA for both external encoders. Their PTCs hold 100 mA each, so check the real encoder current or use a higher-current buck for +3.3 V. **Update 30 Nov:** U9 runs from +5V, so U8 (+5V, also a 300 mA TPS629203) carries the whole logic load: ≈ 130–330 mA estimated with CAN TX, BM78 and D9. Proposal: TPS629206 (600 mA, same package and pinout) for U8 and probably U9; check L1/L3 current rating.
 
@@ -164,8 +164,8 @@ This review covers branch `comms/bluetooth-bm78` at commit `34ca7fb`. That commi
 
 ### 🟠 Should fix or decide
 - [x] **N31: rail current (follows N29).** U9 (+3.3 V) stays TPS629203: the electrical lead confirmed on 2 Dec that 0.6 A is not needed there. Still to do: change U8 to **TPS629206** (0.6 A, same family and pinout per TI's device comparison table; TPS629203 is 0.3 A). Then recheck **U7 (MAX17760)**. It feeds the DRV8353 VM (about 35–60 mA) plus the whole +5 V rail. Confirm U7's rated output current against the new 5 V load. If the 12 V rail becomes the limit, choose a larger part. *Closed 2 Dec, see N31 (update).*
-- [ ] **N32: bus voltage ceiling.** The FETs are 80 V, and U7's maximum input voltage is in the same range. D10 only absorbs short spikes, so regen (N27) must be capped by a firmware overvoltage trip at about 56–58 V, with a brake resistor if the motor can pump the bus above that.
-- [ ] **N33: BM78 antenna and population.** Place U10 at a board edge with the antenna keep-out free of copper on every layer, as the Microchip layout guide requires. Check RF range inside the actuator housing. Also decide whether every one of the 12 drivers needs Bluetooth, or whether U10 is fitted only on debug boards. It adds cost and per-board pairing. **Decided 1 Dec: U10 is fitted on every board.** The antenna placement remains for the PCB stage.
+- [x] **N32: bus voltage ceiling.** *Replaced by N36 (hardware trip at 52–54 V) and N40.* The FETs are 80 V, and U7's maximum input voltage is in the same range. D10 only absorbs short spikes, so regen (N27) must be capped by a firmware overvoltage trip at about 56–58 V, with a brake resistor if the motor can pump the bus above that.
+- [x] **N33: BM78 antenna and population.** Place U10 at a board edge with the antenna keep-out free of copper on every layer, as the Microchip layout guide requires. Check RF range inside the actuator housing. Also decide whether every one of the 12 drivers needs Bluetooth, or whether U10 is fitted only on debug boards. It adds cost and per-board pairing. **Decided 1 Dec: U10 is fitted on every board.** The antenna placement remains for the PCB stage. *Placed 3 Dec at the top edge with an all-layer keep-out. Check RF range in the closed housing on the first board.*
 - [ ] **N4 (rest): PCB.** About 90 new parts (36 DC-link capacitors, XT60, three regulators, BM78) need placing. Re-lay the power stage first, then route. Steps in the [PCB plan](#pcb-plan-new-board).
 
 ### 🟡 Housekeeping
@@ -223,6 +223,37 @@ This review covers `main` at commit `8c09fce`, which includes the merged `comms/
 - [x] **N34:** D11's value is still "US1B", but its MPN is STPS1H100A. *Done 2 Dec:* value set to STPS1H100A (a Schottky suits the 5 V bench-input OR diode).
 - [x] **N39:** bring 2–3 spare MCU pins (from PA1, PA3, PA4, PA5, PB0, PB2, PC5) to test pads for bring-up debugging, a timing probe or a later brake-chopper output. *Done 2 Dec:* PA3, PA4, PC5 → TP11–TP13; PA1 and PB0 used by N36/N40.
 - [ ] **N19:** commit the literature review to `docs/`.
+
+## Schematic review (4 Dec 2026): 2 Dec items checked
+
+This review covers `main` at commit `12392bc`. It checks the 2 Dec fixes against the KiCad netlist, not only the README notes.
+
+**Checks:**
+- **Parts and ERC:** 224 parts. ERC has 0 errors and 12 warnings, the same as before.
+- **DRC with schematic parity:** 0 errors. Only silkscreen warnings, the 4 board-only mounting holes, 5 library-copy notes and 494 unrouted connections (routing hasn't started).
+
+**Verdict: the schematic is complete and can be frozen for routing.** Every 2 Dec item is closed in the files. Nothing found here needs a schematic change, apart from the part-number mismatch in N41.
+
+### ✅ Verified in the netlist
+- **N36, fast overvoltage trip:** R55 + R56 (2 × 49.9k, 0805) / R57 4.7k / C89 1 nF to `GNDA` → `VBUS_FAST` → U1 PA1 (COMP1_INP). τ ≈ 4.5 µs. Scale: 53 V → 2.38 V, and 3.3 V ≈ 73 V, so the 52–54 V trip sits mid-range for the DAC threshold.
+- **N40, brake chopper (all DNP):** U12 UCC27511A IN+ = `BRAKE_PWM` (PB0), IN− = GNDPWR (non-inverting), VDD = +12 V with C90. OUTH → R58 10 Ω → gate and OUTL direct, so turn-off is fast. R59 holds the gate low, and R60 holds the input low during MCU reset. Q7 FDMT80080DC source on GNDPWR, drain on `BRK_SW`. D13 STPS3H100U (K → V+, A → BRK_SW) clamps the resistor's inductance. J7/J8 take the external resistor across V+ and BRK_SW.
+- **N31:** U8 is TPS629206DRLR. L1 (DFE252012PD-2R2M) is rated well above 0.6 A. U9 stays TPS629203 (team decision).
+- **N37:** every part that goes on the BOM has an MPN. The 30 without one are test points, net ties, solder jumpers, wire pads, phase pads and J6.
+- **N34 and N39:** D11 is STPS1H100A in both value and MPN. PA3, PA4 and PC5 go to TP11–TP13.
+- **Heat estimate** in `docs/power-stage.md`: recalculated. Conduction 3 × 20² × 2.16 mΩ ≈ 2.6 W, and switching ≈ 4.3 W at 30 kHz, both match.
+
+### 🟠 Fix before ordering parts
+- [ ] **N41: C83/C84 part numbers don't match.** The schematic MPN is KNSCHA **RVT100UF80V167RV0112**, but the 2 Dec note on N37 says Panasonic **EEE-FK1K101P**. Pick one, use it in both places, and check that its ESR is in the 0.2–0.4 Ω range from N28. That ESR is what damps hot-plug ringing.
+
+### 🟡 During routing
+- [ ] **N26 (still open):** the GND–GNDPWR tie NT8 is still under U5, away from the power input. Decide it now that placement is fixed: move the tie, or route the U7 output-capacitor return so it doesn't pass through NT8.
+- [ ] **N42: brake-chopper ground.** U12's input comes from the MCU (GND), but its ground is GNDPWR. Place U12 close to NT8 and keep the `BRAKE_PWM` track short, so ground bounce stays well below the input threshold margin of about 1 V at 3.3 V logic.
+
+### 🟡 Firmware and bring-up
+- [ ] **N43: break state.** U5 is wired for 6-input PWM (INHx/INLx on separate TIM1 outputs). "All low sides on" in a TIM1 break therefore needs OISxN = 1 and OISx = 0 with OSSI set. Test it on the bench with the motor shorted at low voltage.
+- [ ] **N29 (still open):** U9 stays 0.3 A. Measure the +3.3 V current with both external encoders connected.
+- [ ] **N10 (still open):** the gate-drive budget at the chosen PWM frequency (Qg × 6 × f against the DRV8353 charge-pump and VGLS limits).
+- [ ] **N38 and N19:** unchanged.
 
 ## PCB plan (new board)
 
