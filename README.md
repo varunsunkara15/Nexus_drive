@@ -134,7 +134,7 @@ Motor: CubeMars **RO100 KV55 Standard**, the version with Hall and temperature s
 - [ ] **N27: regen.** The rotor alone stores ≈ 31 J at 2550 rpm. The bus (≈ 270 µF) can absorb only ≈ 0.14 J between 50.4 V and 60 V. If the battery or PDB disconnects while the joint is braking, the bus will pump past 80 V within milliseconds. Limit regen current in firmware using VBUS, apply the "short the motor" strategy on overvoltage, and decide on a brake chopper.
 - [ ] **N28: pick MPNs** for C83/C84 (≥ 80 V, ESR ≈ 0.2–0.4 Ω, 10 × 10 mm).
 - [ ] **N30: confirm the motor's temperature sensor.** The RO100 KV55 Standard has a built-in temperature sensor on its Hall/temperature lead (30 AWG), but CubeMars doesn't publish its type. Measure it (≈ 10 kΩ at 25 °C and falling when warm = 10 k NTC, which matches R35) or ask CubeMars, get its B-value for the firmware, and identify its two wires so they go to J5 pins 13/14.
-- [ ] **N29: +3.3 V budget.** TPS629203 is a 300 mA part. The MCU, MA702 and LEDs use ≈ 100–150 mA, leaving ≈ 150 mA for both external encoders. Their PTCs hold 100 mA each, so check the real encoder current or use a higher-current buck for +3.3 V.
+- [x] **N29: +3.3 V / +5 V budget.** U8 and U9 changed from TPS629203 (0.3 A) to **TPS629206DRLR (0.6 A)**, so both external encoder ports can draw their full 100 mA (worst case ≈ 310 mA on 3.3 V, ≈ 340 mA on 5 V). TI lists it as pin-to-pin compatible: same SOT-583 footprint, same VSET and MODE/S-CONF tables (R46 80.6 k = 5 V, U9 FB/VSET open = 3.3 V, R48 unchanged; R44 later changed to 52.3 k so U8 also runs forced-PWM at 2.5 MHz, keeping its ripple out of the ADC band), and DFE252012PD-2R2M (2.8 A) is on its recommended inductor list.
 
 
 ## Getting started

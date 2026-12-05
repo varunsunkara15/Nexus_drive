@@ -8,7 +8,7 @@
 		(title "Nexus Drive - Power input and logic supplies")
 		(rev "A")
 		(comment 1 "Derived from mjbots moteus-x1 r1 (Apache-2.0), https://github.com/mjbots/moteus")
-		(comment 2 "XT60 input, SMBJ51D TVS, 2x100uF bulk, MAX17760 12V, TPS629203 5V and 3V3")
+		(comment 2 "XT60 input, SMBJ51D TVS, 2x100uF bulk, MAX17760 12V, TPS629206 (0.6 A) 5V and 3V3")
 	)
 	(lib_symbols
 		(symbol "Connector:Conn_01x01_Pin"
@@ -3319,7 +3319,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "FB: VSET\nFSW: 2.5MHz\nOutput Discharge: No\nMode: Auto PFM"
+	(text "FB: VSET\nFSW: 2.5MHz\nOutput Discharge: No\nMode: FPWM (R44 52.3k, for lower ADC noise)"
 		(exclude_from_sim no)
 		(at 26.67 74.93 0)
 		(effects
@@ -5503,7 +5503,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "42.2k 1%"
+		(property "Value" "52.3k 1%"
 			(at 26.67 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5547,7 +5547,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0742K2L"
+		(property "MPN" "RC0402FR-0752K3L"
 			(at 24.13 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -5617,7 +5617,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS629203DRLR"
+		(property "Value" "TPS629206DRLR"
 			(at 207.01 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5639,7 +5639,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "TPS629203DRLR"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps629206.pdf"
 			(at 237.49 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -5662,7 +5662,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPS629203DRLR"
+		(property "MPN" "TPS629206DRLR"
 			(at 237.49 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -7733,7 +7733,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS629203DRLR"
+		(property "Value" "TPS629206DRLR"
 			(at 71.12 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7755,7 +7755,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "TPS629203DRLR"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps629206.pdf"
 			(at 101.6 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -7778,7 +7778,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPS629203DRLR"
+		(property "MPN" "TPS629206DRLR"
 			(at 101.6 45.72 0)
 			(hide yes)
 			(show_name no)
