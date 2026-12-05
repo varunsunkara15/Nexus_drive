@@ -4,7 +4,7 @@
 
 The goal is a compact board that can sit near each joint actuator and drive its motor accurately and efficiently. It should also report back to the robot's main controller.
 
-> **Status:** 🚧 Early development. Schematic complete in topology (power stage, DC-link bank, power input + TVS + logic supplies, gate driver, MCU, CAN-FD, encoders, sensing; ERC has 0 errors). Open items are listed in the reviews below. PCB is placed and partly routed, but does not yet contain the DC-link bank or the power-input parts.
+> **Status:** 🚧 Early development. Schematic complete in topology (power stage, DC-link bank, power input + TVS + logic supplies, gate driver, MCU, CAN-FD, encoders, sensing; ERC has 0 errors). Open items are listed in the reviews below. PCB: all parts are placed, including the power input, DC-link bank and logic supplies (6 Dec 2026). Control signals are partly routed; the power section is not routed yet and has no copper pours.
 
 ---
 
@@ -23,7 +23,7 @@ Nexus_drive/
 │   ├── encoders.kicad_sch        On-board MA702GQ encoder and external SPI encoder connectors
 │   ├── sensing.kicad_sch         Bus and phase voltage dividers, FET and motor temperature inputs
 │   ├── nexus_drive.kicad_sym     Project symbols (TCAN1042GV, MA702GQ, EMI filter)
-│   ├── nexus_drive.kicad_pcb     PCB layout (not started)
+│   ├── nexus_drive.kicad_pcb     PCB layout (placed, partly routed)
 │   ├── fp-lib-table, sym-lib-table   Project library tables
 │   └── lib/                      Project-local symbol and footprint libraries (moteus)
 ├── firmware/
@@ -103,7 +103,7 @@ This review covers the schematic at commit `200ccbd`. It was checked against the
 - [x] **N21: logic supplies.** Copied from moteus x1: MAX17760 (U7) V+ → +12 V, TPS629203 (U8) +12 V → +5 V, TPS629203 (U9) +5 V → +3.3 V, with test points TP1–TP3 and a 5 V bench input (J6, D11).
 - [x] **N22: DC-link capacitance.** `DC Link Bank` sheet: C39–C74, 36 × 4.7 µF 100 V (as moteus x1). Plus C83/C84, 2 × 100 µF 80 V bulk at the input (not on moteus). Simulation: hot-plug peak ≈ 60 V instead of 99 V (see `sim/results.md`).
 - [x] **N23: input TVS.** D10 SMBJ51D from V+ to GNDPWR (as moteus x1). Regen must still be limited in firmware (see N27).
-- [ ] **N4: stop routing until N20–N23 are drawn.** The PCB is already routed (147 connections left), but the input connector, bulk capacitors and three regulators need space near the power stage and the ground tie. Adding them now will move parts that are already routed.
+- [x] **N4: stop routing until N20–N23 are drawn.** Done: the parts are placed (see the 6 Dec placement notes below) without moving any routed part. The PCB is already routed (147 connections left), but the input connector, bulk capacitors and three regulators need space near the power stage and the ground tie. Adding them now will move parts that are already routed.
 - [x] **N3: FL1 (TDK ACT1210D) pinout verified.** The TDK datasheet gives windings 1–4 and 2–3, which matches the symbol and footprint (pads 1/2 on one side, 4/3 on the other).
 
 ### 🟠 Should fix
@@ -119,9 +119,9 @@ This review covers the schematic at commit `200ccbd`. It was checked against the
 - [ ] **N17 (rest):** match the SWD header to your programmer. Check that the 12 pF crystal caps suit the new 3225 crystal's load capacitance.
 - [ ] **N18:** consider split CAN termination (2 × 60 Ω + about 4.7 nF to GND).
 - [ ] **N19:** commit the literature review (moteus, ODrive, ODESC, ODRI) to `docs/`.
-- [ ] The status line at the top of this README still says "PCB layout not started".
+- [x] The status line at the top of this README is up to date.
 
-**Most important now:** N26–N27 below, then update the PCB from the schematic (N4).
+**Most important now:** N27 (regen) and the PCB items P1–P3 in the 6 Dec placement notes below.
 
 ## Power input and RO100 KV55 Standard check (25 Nov 2026)
 
@@ -135,6 +135,27 @@ Motor: CubeMars **RO100 KV55 Standard**, the version with Hall and temperature s
 - [ ] **N28: pick MPNs** for C83/C84 (≥ 80 V, ESR ≈ 0.2–0.4 Ω, 10 × 10 mm).
 - [ ] **N30: confirm the motor's temperature sensor.** The RO100 KV55 Standard has a built-in temperature sensor on its Hall/temperature lead (30 AWG), but CubeMars doesn't publish its type. Measure it (≈ 10 kΩ at 25 °C and falling when warm = 10 k NTC, which matches R35) or ask CubeMars, get its B-value for the firmware, and identify its two wires so they go to J5 pins 13/14.
 - [x] **N29: +3.3 V / +5 V budget.** U8 and U9 changed from TPS629203 (0.3 A) to **TPS629206DRLR (0.6 A)**, so both external encoder ports can draw their full 100 mA (worst case ≈ 310 mA on 3.3 V, ≈ 340 mA on 5 V). TI lists it as pin-to-pin compatible: same SOT-583 footprint, same VSET and MODE/S-CONF tables (R46 80.6 k = 5 V, U9 FB/VSET open = 3.3 V, R48 unchanged; R44 later changed to 52.3 k so U8 also runs forced-PWM at 2.5 MHz, keeping its ripple out of the ADC band), and DFE252012PD-2R2M (2.8 A) is on its recommended inductor list.
+
+## PCB placement: power input, DC-link and logic supplies (6 Dec 2026)
+
+All 68 new parts are on the board. Nothing that was already placed or routed moved. DRC: 0 errors (silkscreen warnings only); 253 connections are still unrouted.
+
+| Block | Side | Where |
+|---|---|---|
+| J4 XT60PW-M | Top | Bottom edge, between phase pads X1 and X2. The body hangs ≈ 5 mm past the board edge, so battery and phase wires leave on the same side. |
+| D10 TVS | Top | Just above J4, under shunt R14 |
+| C83/C84 bulk (10 × 10.5 mm) | Bottom | Left edge, under phase A |
+| C39–C74 DC-link ceramics | Bottom | Around the half-bridges, wherever the MCU, CAN parts and MA702 left space |
+| U7 12 V buck, L2 | Bottom | Right edge, near the DRV8353's +12 V input |
+| U8/U9 5 V and 3.3 V bucks, L1/L3 | Bottom | Upper left, near the MCU |
+| J6 + D11 bench 5 V input, TP1–TP3 | Top | J6/D11 upper right; test points near the bottom edge |
+
+**Next:**
+- [ ] **P1: mechanical check.** C83/C84 are 10.5 mm tall on the motor side (the same side as the MA702). Confirm the clearance to the motor or housing at the board's outer edge. Also check that the XT60 overhang fits the housing.
+- [ ] **P2: power planes.** There are no copper pours yet. The scattered DC-link ceramics only work once V+ and GNDPWR planes join them to the half-bridges. Add those planes, then route the regulators.
+- [ ] **P3: N26 is still open.** NT8 (the GND–GNDPWR tie) is still under the DRV8353; it did not move to the power input.
+- [ ] **P4: 3D models.** J4's model file (`AMASS_XT60PW-M…Horizontal.step`) isn't in the KiCad 10 library, and U7–U9, L1–L3 have no model. Add them so the 3D clearance check is meaningful.
+- [ ] **P5: silkscreen.** References of the small new parts are hidden; about 60 warnings remain where existing labels overlap the new caps.
 
 
 ## Getting started
@@ -158,7 +179,7 @@ Then open `hardware/nexus_drive.kicad_pro` in KiCad.
 - [ ] Define the specifications (battery voltage ✅, motor current, motor type)
 - [ ] Choose the main parts (gate driver ✅, MOSFETs ✅, MCU ✅, shunts, encoder)
 - [x] Draw the schematic (phase power section ✅, gate driver ✅, MCU pin connections ✅, CAN-FD ✅, encoders ✅, sensing ✅, logic supplies ✅, DC-link ✅, input protection ✅)
-- [ ] Lay out the PCB
+- [ ] Lay out the PCB (placement ✅, control routing ✅, power routing and planes)
 - [ ] Run design review, DRC and ERC
 - [ ] Order and assemble the first prototype
 - [ ] Bring up the board and write the firmware (FOC loop, communication)
