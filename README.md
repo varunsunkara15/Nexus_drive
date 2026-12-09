@@ -255,6 +255,81 @@ This review covers `main` at commit `12392bc`. It checks the 2 Dec fixes against
 - [ ] **N10 (still open):** the gate-drive budget at the chosen PWM frequency (Qg × 6 × f against the DRV8353 charge-pump and VGLS limits).
 - [ ] **N38 and N19:** unchanged.
 
+## Schematic review (9 Dec 2026): full pass, moteus comparison, SMD-only bulk capacitors
+
+This review covers the schematic on `main` at `c1c93da`. The schematic has not changed since `5ddcc87` (3 Dec). It was checked against the board-file netlist (every pin of U1, U2, U5–U12 and their passives), TI's DRV8353 pin table and Table 21, the mjbots moteus documentation, and a re-run of the team's hot-plug model. Item numbers continue from N43.
+
+**Verdict:** the schematic is correct, and it is a moteus-class design: the same core parts as the moteus x1, plus a hardware overvoltage trip, a brake-chopper option and Bluetooth. Two small fixes are needed before ordering (N44, N45). The mech team wants SMD-only bulk capacitors, and that needs a decision first (N46). Removing C83/C84 is possible, but only with the system rules in N46.
+
+### ✅ Verified
+- **U5 pin mapping matches TI's 40-pin table:** 1 CPL, 2 CPH, 3 VM (+12 V), 4 VDRAIN (V+), 5 VCP, 21/22/23 SOC/SOB/SOA, 24 VREF, 25 AGND, 38 DVDD, 39 GND (power), 40 VGLS. `CUR1`/`CUR3` = SOC/SOA, so `CURR_C`/`CURR_A` are named correctly.
+- **U5 support parts:**
+  - C21 (VCP) goes from VCP to VDRAIN, as the pin description says. Its 25 V rating covers the ~11 V across it.
+  - C22 is 47 nF 100 V, rated for VDRAIN.
+  - C20 (DVDD) and C23 (VGLS) go to pin 39.
+  - C18 (VREF) goes to AGND.
+  - nFAULT and SDO have 2k pull-ups.
+- **Gate drive:**
+  - IDRIVE sets the edges, so there are no series gate resistors. P4's "gate resistors at the FETs" does not apply.
+  - D4–D6 clamp negative low-side gate undershoot.
+  - C24–C26 (0.1 µF 100 V) span each half-bridge.
+- **Current-sense range:** 0.5 mΩ shunts with gain 40 give ±70 A, which covers the RO100's 62 A peak.
+- **Supplies:**
+  - U7: 12.0 V output, ~30 V start.
+  - U8: 5.0 V. U9: 3.3 V with VSET open.
+  - The U7 load is within its 300 mA rating (N31).
+- **CAN and MCU:**
+  - CAN: STB is pulled low (active at reset, TXD recessive), with 120 Ω on JP2, NUP2105L and the 51 µH choke.
+  - MCU: BOOT0 is pulled down, NRST has its cap, VDDA/VREF+ are filtered through FB1.
+- **Sensing:** the bus and phase dividers (÷22.2, 73 V full scale), VBUS_FAST (τ 4.5 µs), the FET and motor NTCs, and the brake-chopper input pull-down are correct.
+
+### 🔴 Decide before the next PCB step
+- [ ] **N46: bulk capacitors, SMD only.** C83/C84 are already SMD parts (CP_Elec_10x10.5), but they stand **10.5 mm tall**. No 80 V electrolytic or hybrid-polymer capacitor is much lower. So "SMD only" in practice means **ceramics only**, as on moteus. The team's hot-plug model was re-run without C83/C84. It reproduces the team's ngspice results: case B gives 81.6 V / 86.4 V.
+
+  | Bus option (battery hot-plugged, no precharge) | Peak, 0.5 µH lead | Peak, 1 µH lead | Height |
+  |---|---|---|---|
+  | Now: 36 × 4.7 µF + 2 × 100 µF electrolytic + SMBJ51 | 61 V | 62 V | 10.5 mm |
+  | Ceramics + SMBJ51, C83/C84 removed | **81 V** | **86 V** | 1.6 mm |
+  | … with an SMCJ51 (1500 W) instead | 81 V | 85 V | 2.6 mm |
+  | … + damper: 8 × 10 µF 100 V 1210 in series with 0.1 Ω | 75 V | 80 V | ≈ 2.5 mm |
+  | … + damper: 12 × 10 µF 1210 + 0.1 Ω | 72 V | 77 V | ≈ 2.5 mm |
+  | … + 2 × 47 µF 80 V hybrid polymer | 71 V | 77 V | ≈ 10 mm |
+
+  The battery lead's inductance and the low-ESR ceramics form an LC circuit. No board-sized SMD part damps it well, and the TVS clamps at about 82 V, which is above the FETs' 80 V rating. **A ceramics-only board cannot survive a hot-plug.** moteus works the same way: the mjbots docs say moteus uses low-ESR bulk capacitance, relies on a precharge board (power_dist or mjpower-ss), and warns against hot-plugging. Choose one:
+  1. **Keep C83/C84 (recommended if any 10.5 mm space exists).** They could go on the back, or at the board edge in a housing pocket. Fix N41 at the same time.
+  2. **Ceramics only, moteus-style.** Remove C83/C84. Add 8–12 × 10 µF 100 V X7S 1210 with a 0.1 Ω 2512 resistor as a damper, about 2.5 mm tall. Then make these system rules:
+     - every power-up goes through the PDB precharge;
+     - an XT60 is never plugged into a live bus;
+     - write this rule into the README and the robot's assembly procedure.
+
+     Also recheck N36: with about 100 µF instead of 270 µF, 30 A of regen raises the bus about 3× faster. That's 0.3–0.4 V/µs, and the bus reaches U7's 76 V limit in about 70 µs. The VBUS_FAST comparator trip (τ 4.5 µs) still reacts in time. A firmware-only response would not.
+  3. **Ceramics only, with an on-board inrush limiter.** Add a hot-swap controller and a series FET. This makes hot-plug safe, but it costs board area and adds about 1.4 mΩ in the 62 A path. Only worth it if hot-plugging can't be ruled out.
+
+### 🟠 Fix before ordering parts
+- [ ] **N44: no bulk capacitor on VM.** TI asks for 0.1 µF **plus ≥ 10 µF local** between VM (pin 3) and GND (Table 21: CVM1, CVM2). U5 has only C19 (0.1 µF). The nearest bulk capacitor on +12 V is C38, next to U7, about 33 mm away. Gate-drive current (≈ 35 mA average at 30 kHz, with ampere-level edges) comes from VM. Add a second 22 µF 25 V 1210 next to pin 3, the same part as C38 (GRM32ER71E226KE15L), returned to pin 39.
+- [ ] **N45: U7's feedback and EXTVCC return to the wrong ground.** U7 (MAX17760) grounds to GNDPWR (pins 2, 10, 11, EP), but R50 (FB divider bottom) and C80 (EXTVCC) go to **GND**. U7 then regulates against a ground on the other side of NT8, and every GND–GNDPWR voltage difference appears at FB. Move R50 pin 2 and C80 pin 2 to GNDPWR. N26 named C80 in its original text; this closes that part.
+- [ ] **N41 (still open):** C83/C84 MPNs. It becomes moot if N46 removes them.
+
+### 🟡 Worth doing
+- [ ] **N47: VREF from the clean rail.** VREF (pin 24) is on `+3V`, but the ADC reference is `+3VA` (after FB1). The CSA zero sits at VREF/2, so +3V noise appears on all three current readings. Moving VREF and C18 to `+3VA` makes them ratiometric with the ADC. Firmware offset calibration covers the DC part either way.
+- [ ] **N48: optional gate footprints.** `docs/power-stage.md` lists optional 0 Ω series gate resistors and 10–100 kΩ gate pull-downs, but neither is in the schematic. With IDRIVE they aren't required. Six 0402 0 Ω footprints are cheap insurance if ringing needs slowing on the first board. Decide now, before the gates are routed.
+- [ ] **N10 (still open), PWM frequency:** the FDMT80080DC has Qg 195 nC, so 30 kHz means ≈ 35 mA of gate drive and 4.3 W of switching loss, the largest loss in the stage. mjbots' hardware table lists the moteus x1's default PWM as **15 kHz**. Plan bring-up at 15–20 kHz and raise it only if current ripple or noise needs it.
+- [ ] **N49: README spec table.** It lists an "anti-spark connector", but XT60PW-M is not anti-spark. Replace it with "inrush handled by PDB precharge" (and the N46 rules).
+
+### Compared with moteus x1
+
+| | moteus x1 (mjbots docs, team notes) | Nexus Drive |
+|---|---|---|
+| Input | 10–54 V (≤ 12S) | 36–50.4 V (12S) |
+| Peak phase current | 120 A | sensed to ±70 A (gain 40) or ±140 A (gain 20); motor needs 62 A |
+| Core parts | STM32G474, DRV8353, 0.5 mΩ shunts, 36 × 4.7 µF | same |
+| Bus protection | low-ESR ceramics, external precharge, firmware OV fault and flux braking | same, plus a **hardware** OV comparator trip (VBUS_FAST → TIM1 break) and a brake-chopper footprint |
+| Encoders | on-board AS5047P; aux ports with SPI, I²C, UART, quadrature, Hall, sin/cos, BiSS-C, RS422 | on-board MA702, 2 × external SPI only |
+| Extras | none of these | Bluetooth (BM78), FET HS/LS NTCs, phase-voltage sense |
+| Default PWM | 15 kHz | 30 kHz planned (N10) |
+
+On paper, the electrical design matches moteus x1 and adds protection. Whether it performs at that level depends on the parts that aren't proven yet: the PCB copper (phase and source paths, see the PCB review), the thermal path through the housing, and the firmware (FOC tuning, flux braking, fault handling), which is the most mature part of moteus.
+
 ## PCB placement review (4 Dec 2026)
 
 This review covers the placement on `main` at commit `12392bc`. It was checked against 3D renders of both sides, the part positions in `nexus_drive.kicad_pcb`, and the guide drawings on Dwgs.User. Coordinates are in mm from the motor axis (215, 100), with +X toward the flat and +Y downward as in KiCad. Item numbers P1–P8 are for the PCB.
