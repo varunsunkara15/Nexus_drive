@@ -8,7 +8,7 @@
 		(title "Nexus Drive - Power input and logic supplies")
 		(rev "A")
 		(comment 1 "Derived from mjbots moteus-x1 r1 (Apache-2.0), https://github.com/mjbots/moteus")
-		(comment 2 "XT60 input, SMBJ51D TVS, LM5069 hot-swap, MAX17760 12V, TPS629203 5V and 3V3")
+		(comment 2 "XT60 input, SMBJ51D TVS, ceramic bus + RC damper, MAX17760 12V, TPS629203 5V and 3V3")
 	)
 	(lib_symbols
 		(symbol "Connector:Conn_01x01_Pin"
@@ -3318,638 +3318,6 @@
 			)
 			(embedded_fonts no)
 		)
-	(symbol "Power_Management:LM5069MM-2"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at -7.62 -11.43 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "LM5069MM-2"
-				(at 1.27 -11.43 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" "Package_SO:MSOP-10_3x3mm_P0.5mm"
-				(at 1.27 -21.844 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm5069.pdf"
-				(at -0.508 -25.146 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Hot swap & inrush current controller with power limiting, auto retry on fault, 9V to 80Vin, UVLO & OVLO, VSSOP-10"
-				(at 0.762 -23.368 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "high-voltage mosfet-driver efuse"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "MSOP*3x3mm*P0.5mm*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "LM5069MM-2_0_1"
-				(rectangle
-					(start -10.16 7.62)
-					(end 10.16 -10.16)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "LM5069MM-2_1_0"
-				(pin input line
-					(at 12.7 -7.62 180)
-					(length 2.54)
-					(name "TIMER"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "LM5069MM-2_1_1"
-				(pin input line
-					(at -2.54 10.16 270)
-					(length 2.54)
-					(name "SENSE"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -7.62 10.16 270)
-					(length 2.54)
-					(name "VIN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 -7.62 0)
-					(length 2.54)
-					(name "UVLO"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 -2.54 0)
-					(length 2.54)
-					(name "OVLO"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -12.7 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 12.7 -5.08 180)
-					(length 2.54)
-					(name "PWR"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin open_collector line
-					(at 12.7 -2.54 180)
-					(length 2.54)
-					(name "PGD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 7.62 10.16 270)
-					(length 2.54)
-					(name "OUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 2.54 10.16 270)
-					(length 2.54)
-					(name "GATE"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-	(symbol "Transistor_FET:PSMN5R2-60YL"
-			(pin_names
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "Q"
-				(at 5.715 1.905 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "PSMN5R2-60YL"
-				(at 12.7 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Package_TO_SOT_SMD:LFPAK56"
-				(at 5.08 -1.905 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(italic yes)
-					)
-					(justify left)
-				)
-			)
-			(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PSMN5R2-60YL.pdf"
-				(at 5.08 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Description" "100A, 60V Vds, N-Channel MOSFET, 5.2mOhm Ron, LFPAK56"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "N-Channel MOSFET"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "LFPAK56*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "PSMN5R2-60YL_0_1"
-				(polyline
-					(pts
-						(xy 0.254 1.905) (xy 0.254 -1.905)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.254 0) (xy -2.54 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.762 2.286) (xy 0.762 1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.762 0.508) (xy 0.762 -0.508)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.762 -1.27) (xy 0.762 -2.286)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(circle
-					(center 1.651 0)
-					(radius 2.794)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 2.54) (xy 2.54 1.778)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.54 1.778)
-					(radius 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(circle
-					(center 2.54 -1.778)
-					(radius 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.794 0.508) (xy 2.921 0.381) (xy 3.683 0.381) (xy 3.81 0.254)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "PSMN5R2-60YL_1_1"
-				(pin passive line
-					(at 2.54 -5.08 90)
-					(length 2.54)
-					(name "S"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 -5.08 90)
-					(length 2.54)
-					(hide yes)
-					(name "S"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 -5.08 90)
-					(length 2.54)
-					(hide yes)
-					(name "S"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 2.54)
-					(name "G"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 5.08 270)
-					(length 2.54)
-					(name "D"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 	)
 	(text "FB: VSET\nFSW: 2.5MHz\nOutput Discharge: No\nMode: Auto PFM"
 		(exclude_from_sim no)
@@ -4184,6 +3552,12 @@
 		(uuid "d400febc-f26c-4137-a35e-2452bfe328c4")
 	)
 	(junction
+		(at 45.72 134.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d451682a-b3a5-45ad-8101-53628111b0d7")
+	)
+	(junction
 		(at 38.1 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4344,6 +3718,16 @@
 			(type default)
 		)
 		(uuid "17284b38-af0e-4a76-b3cb-8c39189ff6fb")
+	)
+	(wire
+		(pts
+			(xy 45.72 134.62) (xy 48.26 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1754d6d8-70d5-4bfb-aeb4-92962ce029f7")
 	)
 	(wire
 		(pts
@@ -5461,7 +4845,7 @@
 			)
 		)
 	)
-	(global_label "VBAT_IN"
+	(global_label "V+"
 		(shape input)
 		(at 53.34 125.73 0)
 		(fields_autoplaced yes)
@@ -5599,7 +4983,7 @@
 			)
 		)
 	)
-	(global_label "VBAT_IN"
+	(global_label "V+"
 		(shape input)
 		(at 257.81 156.21 90)
 		(fields_autoplaced yes)
@@ -9471,174 +8855,27 @@
 			)
 		)
 	)
-	(text "INPUT PROTECTION: hot-swap inrush limiter (N46, 10 Dec 2026).\nReplaces C83/C84 (no tall caps allowed). J4 and TVS D10 are on VBAT_IN;\nthe bus V+ only charges through Q8, slowly, so a live plug-in cannot ring\nthe ceramic bank past 80 V. Regen returns via Q8 or its body diode.\nInrush: 16 uA / C94 = ~4.8 V/ms -> 0-50 V in ~10 ms, ~1.2 A.\nCurrent limit 55 mV / R61 1 mOhm = 55 A. Breaker 105 A in ~1 us.\nPower limit R62 24.9k: ~250 W. Fault timer C93 22 nF: ~1 ms, auto-retry.\nR64/R65/R66: ON > 32 V, OFF < 28 V, OFF > 65 V."
+	(text "BUS / INPUT (N46, decided 10 Dec 2026): moteus x1 approach, flat parts only.\nBus = 36 x 4.7 uF ceramic bank + RC damper below. No tall bulk caps, no on-board inrush limiter.\nRULE: power always comes through the PDB precharge. NEVER plug the XT60 into a live bus:\na live plug-in rings the ceramics to ~81-86 V, above the 80 V FET rating.\nU7 starts at ~30 V, so the logic stays off during most of the precharge (N25).\nRegen: VBUS_FAST comparator trip (N36) is still fast enough with ~100 uF effective bus."
 		(exclude_from_sim no)
-		(at 302.26 36.83 0)
+		(at 302.26 38.1 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "8d845519-3872-4ee6-b6af-54fab11d1d1c")
+		(uuid "8999d8a1-7816-47ee-b8b1-5a78c7e20ae7")
 	)
-	(symbol
-		(lib_id "Device:C")
-		(at 304.8 55.88 0)
-		(unit 1)
-		(body_style 1)
+	(text "BUS DAMPER: R61 in series with C92-C99 (8 x 10 uF 100 V X7S 1210)\nacross V+. Damps the battery-lead / ceramic-bank resonance\n(~15-20 kHz, near the PWM). All parts <= 2.5 mm tall."
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "60a9ae45-4e17-4e73-857c-7a3a06d47a9d")
-		(property "Reference" "C92"
-			(at 307.34 54.61 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "0.1uF 100V"
-			(at 307.34 57.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 304.8 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 304.8 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "LM5069 VIN bypass. Place at R61 input side, not at U13 pin (TI layout note)"
-			(at 304.8 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "GCJ188R72A104KA01D"
-			(at 304.8 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d2c6967c-2750-4a11-8362-6a944aaa0b6f")
-		)
-		(pin "2"
-			(uuid "7218759d-c300-4d83-8eda-10d1ec9bd11d")
-		)
-		(instances
-			(project "nexus_drive"
-				(path "/2d97709d-a8ce-4889-9b37-2fa808653238/30984f49-cc24-42f2-9919-661f49854739"
-					(reference "C92")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 304.8 52.07) (xy 304.8 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f393544e-7cbc-4bfb-9a43-845aaa49825a")
-	)
-	(global_label "VBAT_IN"
-		(shape input)
-		(at 304.8 49.53 90)
-		(fields_autoplaced yes)
+		(at 330.2 52.07 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify left bottom)
 		)
-		(uuid "1c775c80-44ef-43a0-9577-c56b9fc5c149")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 304.8 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 304.8 59.69) (xy 304.8 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1cf65f53-d881-4495-aa08-5fef60ed43be")
-	)
-	(global_label "GNDPWR"
-		(shape input)
-		(at 304.8 62.23 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f4d098bf-cb6a-48cb-9daf-66b27099d497")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 304.8 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "0b19fb16-0f70-4458-981b-1ce87a030924")
 	)
 	(symbol
 		(lib_id "Device:R_US")
@@ -9650,7 +8887,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "87a3db79-f995-41a5-b946-76462a0528ad")
+		(uuid "2aa94e91-dd54-498f-802c-58dae2ad23c2")
 		(property "Reference" "R61"
 			(at 322.58 54.61 0)
 			(show_name no)
@@ -9662,7 +8899,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1m 1% 2W"
+		(property "Value" "0.1 1% 1W"
 			(at 322.58 57.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9695,7 +8932,7 @@
 				)
 			)
 		)
-		(property "Description" "Hot-swap current sense, 1 mOhm metal strip. KELVIN sense traces to U13 VIN/SENSE"
+		(property "Description" "Bus RC damper resistor"
 			(at 320.04 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -9706,7 +8943,18 @@
 				)
 			)
 		)
-		(property "MPN" "CRF2512-FZ-R001ELF"
+		(property "MPN" "RL2512FK-070R1L"
+			(at 320.04 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C326592"
 			(at 320.04 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -9718,10 +8966,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "97425f4e-6801-4a71-9c2b-05b41b8161d2")
+			(uuid "b99b85bb-a677-49e8-a77a-5cb671926bb4")
 		)
 		(pin "2"
-			(uuid "af375aa5-cde8-4bb1-88cd-b6126cfae27a")
+			(uuid "8662120e-4578-4fff-bb78-b81568a20e4a")
 		)
 		(instances
 			(project "nexus_drive"
@@ -9740,9 +8988,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "86de9daf-ce2a-43f3-8a62-cbda4c7d2151")
+		(uuid "9fd359a2-2f46-4ec6-aa2f-cb7545ee55ee")
 	)
-	(global_label "VBAT_IN"
+	(global_label "V+"
 		(shape input)
 		(at 320.04 49.53 90)
 		(fields_autoplaced yes)
@@ -9752,7 +9000,7 @@
 			)
 			(justify left)
 		)
-		(uuid "9b9094a2-6652-4132-a761-bce4380ea229")
+		(uuid "461062d1-1d50-4b4e-8811-cc7c8fd4925d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 320.04 49.53 0)
 			(hide yes)
@@ -9767,333 +9015,97 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 59.69) (xy 320.04 62.23)
+			(xy 320.04 59.69) (xy 320.04 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "12708d54-be89-4467-9cb9-43b6f1229208")
-	)
-	(label "HS_SENSE"
-		(at 320.04 62.23 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "81df5aad-e298-4a59-853c-2475191a3efa")
-	)
-	(symbol
-		(lib_id "Transistor_FET:PSMN5R2-60YL")
-		(at 345.44 55.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "df0b9092-9084-43d5-b70c-6050f646d98e")
-		(property "Reference" "Q8"
-			(at 351.79 54.61 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "PSMN2R3-100SSE"
-			(at 351.79 57.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:LFPAK88"
-			(at 345.44 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PSMN2R3-100SSE.pdf"
-			(at 345.44 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Hot-swap series FET, 100 V 2.3 mOhm, enhanced SOA (33 A at 50 V for 1 ms). Pads 1-3 S, 4 G, tab D"
-			(at 345.44 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "PSMN2R3-100SSEJ"
-			(at 345.44 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "28b850da-0849-4d77-8192-3e4a01ea3291")
-		)
-		(pin "2"
-			(uuid "de33ecdd-73bd-4214-b225-2745607f22eb")
-		)
-		(pin "3"
-			(uuid "94c8c93e-9d90-4314-ab3a-63a2b1c6c57d")
-		)
-		(pin "4"
-			(uuid "acfc0ad5-f063-4f16-8cbb-28762d898823")
-		)
-		(pin "5"
-			(uuid "19dc85bb-6a86-45e8-a172-a0fa12e3af15")
-		)
-		(instances
-			(project "nexus_drive"
-				(path "/2d97709d-a8ce-4889-9b37-2fa808653238/30984f49-cc24-42f2-9919-661f49854739"
-					(reference "Q8")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "d7de77ff-8aeb-4416-bc1f-e26620ae307f")
 	)
 	(wire
 		(pts
-			(xy 347.98 50.8) (xy 347.98 48.26)
+			(xy 320.04 63.5) (xy 332.74 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "542c7aff-a114-4518-8ef0-691bec2c2345")
-	)
-	(label "HS_SENSE"
-		(at 347.98 48.26 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "c5f73bde-fa37-4341-bcb0-64b22d93dd90")
+		(uuid "c050c60a-e940-46c8-a1e0-dcaee660a5db")
 	)
 	(wire
 		(pts
-			(xy 340.36 55.88) (xy 337.82 55.88)
+			(xy 332.74 63.5) (xy 340.36 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "af6d402a-67f9-4106-a2cc-5858d97704fa")
-	)
-	(label "HS_GATE"
-		(at 337.82 55.88 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "68da8e25-63ee-4450-b783-a84034d12e62")
+		(uuid "ec4fce74-37f9-4541-85b4-8478cb1199e5")
 	)
 	(wire
 		(pts
-			(xy 347.98 60.96) (xy 347.98 63.5)
+			(xy 340.36 63.5) (xy 347.98 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "962721c6-6834-4107-a8ea-5ed5ff2e0075")
-	)
-	(global_label "V+"
-		(shape input)
-		(at 347.98 63.5 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "b08c257e-228b-4a8d-af15-6fc7541a5777")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 347.98 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_US")
-		(at 373.38 55.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0275ed15-45a9-415e-b256-d8c2bed01b0e")
-		(property "Reference" "R63"
-			(at 375.92 54.61 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1k"
-			(at 375.92 57.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 373.38 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 373.38 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "dv/dt start-up series resistor (keeps fast circuit-breaker turn-off)"
-			(at 373.38 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "RC0603FR-071KL"
-			(at 373.38 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3e2d6aa4-d629-4884-a3b7-8bff32fd794e")
-		)
-		(pin "2"
-			(uuid "ed600153-7391-4c2f-81af-2581b2a4880c")
-		)
-		(instances
-			(project "nexus_drive"
-				(path "/2d97709d-a8ce-4889-9b37-2fa808653238/30984f49-cc24-42f2-9919-661f49854739"
-					(reference "R63")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "3d58eab4-d52d-42a2-a8e2-df06fa3e0580")
 	)
 	(wire
 		(pts
-			(xy 373.38 52.07) (xy 373.38 49.53)
+			(xy 347.98 63.5) (xy 355.6 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8a08690a-d6d9-446a-ae44-ea9986527b2f")
-	)
-	(label "HS_GATE"
-		(at 373.38 49.53 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "943ea175-aadf-46e0-88e1-ce09e3c2425a")
+		(uuid "3c8feb7e-4837-4729-a3b4-c0afae410afa")
 	)
 	(wire
 		(pts
-			(xy 373.38 59.69) (xy 373.38 62.23)
+			(xy 355.6 63.5) (xy 363.22 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "907d88e2-a711-49e0-9058-8e712cf07c78")
+		(uuid "eee7af0c-dc3b-4b6a-bb4f-9004aa98564c")
 	)
-	(label "HS_DVDT"
-		(at 373.38 62.23 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
+	(wire
+		(pts
+			(xy 363.22 63.5) (xy 370.84 63.5)
 		)
-		(uuid "2047b0cf-8c6b-4d3b-8000-a0fc72d57202")
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8fae571-5bf8-4004-88c2-b10b655dd282")
+	)
+	(wire
+		(pts
+			(xy 370.84 63.5) (xy 378.46 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80077327-2612-4132-823e-4e5ca6d5f154")
+	)
+	(wire
+		(pts
+			(xy 378.46 63.5) (xy 386.08 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "05a07d16-b51a-4513-8c87-e69881ccd98a")
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 383.54 55.88 0)
+		(at 332.74 68.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10101,9 +9113,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "da08bc28-12d3-4794-be8f-5d520c061e5f")
-		(property "Reference" "C94"
-			(at 386.08 54.61 0)
+		(uuid "871f9fe7-d2df-4793-bb12-a9cce7725ce1")
+		(property "Reference" "C92"
+			(at 335.28 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10113,8 +9125,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "3.3nF 100V C0G"
-			(at 386.08 57.15 0)
+		(property "Value" "10uF 100V X7S"
+			(at 335.28 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10124,8 +9136,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 383.54 55.88 0)
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+			(at 332.74 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10136,7 +9148,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 383.54 55.88 0)
+			(at 332.74 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10146,8 +9158,8 @@
 				)
 			)
 		)
-		(property "Description" "dv/dt start-up cap: inrush slew = 16 uA / C94. Must be 100 V (sees gate voltage)"
-			(at 383.54 55.88 0)
+		(property "Description" "Bus damper cap (in series with R61)"
+			(at 332.74 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10157,8 +9169,8 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1885C2A332JA01D"
-			(at 383.54 55.88 0)
+		(property "MPN" "GRM32EC72A106KE05L"
+			(at 332.74 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10168,153 +9180,8 @@
 				)
 			)
 		)
-		(pin "1"
-			(uuid "d0d4483e-abfb-4782-8a1d-16d71e42cf8e")
-		)
-		(pin "2"
-			(uuid "cb704a77-7128-48fe-8695-1da29e784492")
-		)
-		(instances
-			(project "nexus_drive"
-				(path "/2d97709d-a8ce-4889-9b37-2fa808653238/30984f49-cc24-42f2-9919-661f49854739"
-					(reference "C94")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 383.54 52.07) (xy 383.54 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fd01aa20-4475-4af8-8fe3-a401337a589f")
-	)
-	(label "HS_DVDT"
-		(at 383.54 49.53 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "8bf897f7-ebb1-4624-8fd2-3eccda625155")
-	)
-	(wire
-		(pts
-			(xy 383.54 59.69) (xy 383.54 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a10322e0-a014-4dfd-a5e0-b4cad526ee34")
-	)
-	(global_label "GNDPWR"
-		(shape input)
-		(at 383.54 62.23 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "5b1c4019-dda7-430f-9243-a009732f5977")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 383.54 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Power_Management:LM5069MM-2")
-		(at 345.44 101.6 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a5ed7b03-8344-425e-8aee-6d1afccd0ae4")
-		(property "Reference" "U13"
-			(at 347.98 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "LM5069MM-2"
-			(at 347.98 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_SO:MSOP-10_3x3mm_P0.5mm"
-			(at 345.44 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm5069.pdf"
-			(at 345.44 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Hot-swap controller 9-80 V (100 V abs), auto-retry"
-			(at 345.44 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "LM5069MM-2/NOPB"
-			(at 345.44 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C111822"
-			(at 345.44 101.6 0)
+		(property "LCSC" "C576517"
+			(at 332.74 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10325,39 +9192,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "401896cb-3187-4a43-8c62-03d67e5d40a3")
+			(uuid "3791f909-e3c3-44b4-9fa8-a812dc3cb202")
 		)
 		(pin "2"
-			(uuid "b5ce34cf-25a6-4b52-bae6-8901fbbc918b")
-		)
-		(pin "3"
-			(uuid "f0ed4d55-6311-4620-ac31-e0b3522a271c")
-		)
-		(pin "4"
-			(uuid "8a23773f-6072-40ba-8c1b-dbc5b49c96f1")
-		)
-		(pin "5"
-			(uuid "82412bb6-f310-422b-be5b-c2a85dee4dcc")
-		)
-		(pin "6"
-			(uuid "2f985de7-80c7-490c-9c05-91149a48f17b")
-		)
-		(pin "7"
-			(uuid "307dd61f-9e85-4281-b862-5f587126aa0e")
-		)
-		(pin "8"
-			(uuid "0dc0de26-8e52-4ad9-8771-b6b479120dc6")
-		)
-		(pin "9"
-			(uuid "3a142dea-726b-465d-bfee-4df2807f6f50")
-		)
-		(pin "10"
-			(uuid "a3c05d71-e51a-4082-92b3-c82aef650563")
+			(uuid "47435a9e-bf74-46c5-8438-7f25f6b992d0")
 		)
 		(instances
 			(project "nexus_drive"
 				(path "/2d97709d-a8ce-4889-9b37-2fa808653238/30984f49-cc24-42f2-9919-661f49854739"
-					(reference "U13")
+					(reference "C92")
 					(unit 1)
 				)
 			)
@@ -10365,375 +9208,33 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 91.44) (xy 337.82 88.9)
+			(xy 332.74 63.5) (xy 332.74 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "96759224-1e9f-46d9-a251-1c353de95a0d")
-	)
-	(global_label "VBAT_IN"
-		(shape input)
-		(at 337.82 88.9 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "3941db74-dd33-409a-8dd0-3d8d3f62c61c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 337.82 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "f41a7a82-773e-423a-b062-342d84ce9529")
 	)
 	(wire
 		(pts
-			(xy 342.9 91.44) (xy 342.9 88.9)
+			(xy 332.74 72.39) (xy 332.74 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9f558455-e661-477d-9a69-9762223db4b4")
+		(uuid "4a8e221f-0d48-4083-b224-a6d61fadd2a9")
 	)
-	(label "HS_SENSE"
-		(at 342.9 88.9 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "d0723997-2355-499c-ad53-13485531448c")
-	)
-	(wire
-		(pts
-			(xy 347.98 91.44) (xy 347.98 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a3a4faac-f934-4b07-ad07-84dab6d0660c")
-	)
-	(label "HS_GATE"
-		(at 347.98 88.9 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "2ce8aa35-6ed5-48ba-8f99-f8b249b1b021")
-	)
-	(wire
-		(pts
-			(xy 353.06 91.44) (xy 353.06 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "82d4b021-a62c-4886-8154-4d722c660b1f")
-	)
-	(global_label "V+"
-		(shape input)
-		(at 353.06 88.9 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "17fed608-c8b6-4e1e-97a0-edaa5029c297")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 353.06 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 332.74 109.22) (xy 330.2 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bc440fd6-de29-4a0f-b965-798de4d36082")
-	)
-	(label "HS_UVLO"
-		(at 330.2 109.22 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "1d7c54fc-b8a1-49f9-a18d-e51619e868a5")
-	)
-	(wire
-		(pts
-			(xy 332.74 104.14) (xy 330.2 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b788ec1a-84ee-4c47-b22b-6b9065dcd435")
-	)
-	(label "HS_OVLO"
-		(at 330.2 104.14 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a713a3c7-8af7-48b2-b9c7-77def3f047f5")
-	)
-	(wire
-		(pts
-			(xy 345.44 114.3) (xy 345.44 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "49ba5a76-3d69-457e-85eb-9fd8f18c68af")
-	)
-	(global_label "GNDPWR"
-		(shape input)
-		(at 345.44 116.84 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a646570a-8980-43f1-9e95-07937ec8eed4")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 345.44 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 358.14 109.22) (xy 360.68 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f3bea2a6-4901-4c67-b183-2fb334474ac2")
-	)
-	(label "HS_TIMER"
-		(at 360.68 109.22 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e057c290-d1ec-4d8b-a0a4-2502ad0629dd")
-	)
-	(wire
-		(pts
-			(xy 358.14 106.68) (xy 360.68 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9acd6ef5-cbea-4cad-a31a-5f42fafa3a5d")
-	)
-	(label "HS_PWR"
-		(at 360.68 106.68 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "abaac744-a538-446d-99c9-3d12d6cf5844")
-	)
-	(no_connect
-		(at 358.14 104.14)
-		(uuid "7cd99998-d3be-4cf4-9268-6f225c42cd29")
-	)
-	(symbol
-		(lib_id "Device:R_US")
-		(at 370.84 111.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8fa240f6-8bae-465f-8657-93ed65964412")
-		(property "Reference" "R62"
-			(at 373.38 110.49 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "24.9k 1%"
-			(at 373.38 113.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 370.84 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 370.84 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "LM5069 power limit ~250 W at Vds 50 V (Rsns 1 mOhm)"
-			(at 370.84 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "RC0603FR-0724K9L"
-			(at 370.84 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7864ee1a-c188-47ba-90b6-f91e1dbaf0f5")
-		)
-		(pin "2"
-			(uuid "39166c64-82c8-4662-a419-dfd55a373f22")
-		)
-		(instances
-			(project "nexus_drive"
-				(path "/2d97709d-a8ce-4889-9b37-2fa808653238/30984f49-cc24-42f2-9919-661f49854739"
-					(reference "R62")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 370.84 107.95) (xy 370.84 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "334cf338-6a4a-4280-98bf-b61877e202ad")
-	)
-	(label "HS_PWR"
-		(at 370.84 105.41 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "120abecb-71ba-4960-8dca-a8c3dd5d3c75")
-	)
-	(wire
-		(pts
-			(xy 370.84 115.57) (xy 370.84 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "858ad9dc-3b9c-4e37-a61a-627e7ea2838a")
-	)
-	(global_label "GNDPWR"
-		(shape input)
-		(at 370.84 118.11 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "4f3c1faa-0d63-47ce-93d7-f07d5ab8eca1")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 370.84 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+	(junction
+		(at 332.74 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7f2133df-308a-4406-96b4-4d693b6e2ae7")
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 381 111.76 0)
+		(at 340.36 68.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10741,9 +9242,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8420cf84-4250-403c-9dd4-2fefc2242005")
+		(uuid "15533f8b-4637-4673-8f60-7bf8bf1d0064")
 		(property "Reference" "C93"
-			(at 383.54 110.49 0)
+			(at 342.9 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10753,8 +9254,9 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22nF"
-			(at 383.54 113.03 0)
+		(property "Value" "10uF 100V X7S"
+			(at 342.9 69.85 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10764,8 +9266,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 381 111.76 0)
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+			(at 340.36 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10776,7 +9278,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 381 111.76 0)
+			(at 340.36 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10786,8 +9288,8 @@
 				)
 			)
 		)
-		(property "Description" "LM5069 fault timer ~1 ms (insertion delay ~16 ms)"
-			(at 381 111.76 0)
+		(property "Description" "Bus damper cap (in series with R61)"
+			(at 340.36 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10797,8 +9299,19 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H223KA01D"
-			(at 381 111.76 0)
+		(property "MPN" "GRM32EC72A106KE05L"
+			(at 340.36 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C576517"
+			(at 340.36 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10809,10 +9322,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "0b9d5fa8-2299-463a-9b8f-433fcce5231b")
+			(uuid "931cc5e1-50cb-477d-af1f-6c8a3295b360")
 		)
 		(pin "2"
-			(uuid "74339ded-5c16-4e6f-9d22-b7ec1f3be3c3")
+			(uuid "6fe69a73-644e-42b1-ab40-1a84d3b83e4d")
 		)
 		(instances
 			(project "nexus_drive"
@@ -10825,688 +9338,39 @@
 	)
 	(wire
 		(pts
-			(xy 381 107.95) (xy 381 105.41)
+			(xy 340.36 63.5) (xy 340.36 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "13e50e96-ee58-4ee2-a2a8-deb74f65f8fc")
-	)
-	(label "HS_TIMER"
-		(at 381 105.41 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "9d3209df-cfa7-4767-a69e-a0b729a91b48")
+		(uuid "7be36f32-5f82-4287-a68e-b70d2e38b9d6")
 	)
 	(wire
 		(pts
-			(xy 381 115.57) (xy 381 118.11)
+			(xy 340.36 72.39) (xy 340.36 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ba42dded-bd40-49b1-846f-1113c69e32c2")
+		(uuid "3382f8c0-7be6-4dc6-a291-7fe2cc2469c4")
 	)
-	(global_label "GNDPWR"
-		(shape input)
-		(at 381 118.11 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "ddf6e1b8-2ba7-48c1-ac0a-82f26d9af159")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 381 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+	(junction
+		(at 340.36 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c1dd829b-153a-4de5-9100-716c1c866853")
 	)
-	(symbol
-		(lib_id "Device:R_US")
-		(at 309.88 96.52 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "13b74c8a-8356-46c8-ab53-2fe80e159941")
-		(property "Reference" "R64"
-			(at 312.42 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "191k 1%"
-			(at 312.42 97.79 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 309.88 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 309.88 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "UVLO/OVLO top: hysteresis = 21 uA x R64 = 4 V"
-			(at 309.88 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "RC0805FR-07191KL"
-			(at 309.88 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "034b006c-484b-47f3-838b-9d2947cb399e")
-		)
-		(pin "2"
-			(uuid "b711c744-061b-4ea2-b40b-224ba13eff45")
-		)
-		(instances
-			(project "nexus_drive"
-				(path "/2d97709d-a8ce-4889-9b37-2fa808653238/30984f49-cc24-42f2-9919-661f49854739"
-					(reference "R64")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 309.88 92.71) (xy 309.88 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "39bfa287-8dfa-4cfd-bf43-faaadf41959c")
-	)
-	(global_label "VBAT_IN"
-		(shape input)
-		(at 309.88 90.17 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "191c3b95-4c81-4fc0-b9e2-ced8094a5221")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 309.88 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 309.88 100.33) (xy 309.88 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ffa3bd0f-0c6d-40cd-b6f9-379450831d76")
-	)
-	(wire
-		(pts
-			(xy 309.88 104.14) (xy 309.88 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "823f222d-1cac-4c37-b3e8-00b64afc9513")
-	)
-	(label "HS_UVLO"
-		(at 309.88 104.14 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "8a74b693-b21f-428d-becb-53a642457f0f")
-	)
-	(symbol
-		(lib_id "Device:R_US")
-		(at 309.88 111.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "06aa2e43-fd98-4958-8f6a-c3341063d084")
-		(property "Reference" "R65"
-			(at 312.42 110.49 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10.7k 1%"
-			(at 312.42 113.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 309.88 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 309.88 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "UVLO/OVLO middle"
-			(at 309.88 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "RC0603FR-0710K7L"
-			(at 309.88 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f0237296-a0c9-4d15-b3f5-46610bbec4ba")
-		)
-		(pin "2"
-			(uuid "11a57b7a-cd82-41b6-bbfa-0b576e5c3156")
-		)
-		(instances
-			(project "nexus_drive"
-				(path "/2d97709d-a8ce-4889-9b37-2fa808653238/30984f49-cc24-42f2-9919-661f49854739"
-					(reference "R65")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 309.88 115.57) (xy 309.88 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "43716a4a-07ff-4ab6-ab07-047e163e35a1")
-	)
-	(wire
-		(pts
-			(xy 309.88 119.38) (xy 309.88 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "037d895b-6964-46bc-9f3f-3df9fda0f53c")
-	)
-	(label "HS_OVLO"
-		(at 309.88 119.38 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "bf387925-ae69-4757-9dd8-d272f96fc76a")
-	)
-	(symbol
-		(lib_id "Device:R_US")
-		(at 309.88 127 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "497e715b-d858-4f96-93b0-388c9e23860e")
-		(property "Reference" "R66"
-			(at 312.42 125.73 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "8.06k 1%"
-			(at 312.42 128.27 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 309.88 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 309.88 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "UVLO/OVLO bottom: OVLO 2.5 V at ~65 V"
-			(at 309.88 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "RC0603FR-078K06L"
-			(at 309.88 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "42b96448-f6a3-4197-a883-0b2d4bd5352f")
-		)
-		(pin "2"
-			(uuid "062a93dc-3015-46a9-8a21-836c485bf726")
-		)
-		(instances
-			(project "nexus_drive"
-				(path "/2d97709d-a8ce-4889-9b37-2fa808653238/30984f49-cc24-42f2-9919-661f49854739"
-					(reference "R66")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 309.88 130.81) (xy 309.88 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "44ababfd-0eb8-4ab0-955c-8e53e677c5d1")
-	)
-	(global_label "GNDPWR"
-		(shape input)
-		(at 309.88 133.35 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "b099db10-06b6-4c11-a8c7-25dbe91969eb")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 309.88 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(text "BUS DAMPER (N46): R67 in series with C95-C102\n(8 x 10 uF 100 V X7S 1210) across V+. Damps the battery-lead /\nceramic-bank resonance (~15-20 kHz, near the PWM). All parts <= 2.5 mm."
-		(exclude_from_sim no)
-		(at 330.2 148.59 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f704e0bc-e234-40c0-a7aa-1a3bb59a4428")
-	)
-	(symbol
-		(lib_id "Device:R_US")
-		(at 320.04 152.4 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "46cf17bb-346e-4da0-afd9-4ae34bef2031")
-		(property "Reference" "R67"
-			(at 322.58 151.13 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "0.1 1% 1W"
-			(at 322.58 153.67 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
-			(at 320.04 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.04 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Bus RC damper resistor"
-			(at 320.04 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "RL2512FK-070R1L"
-			(at 320.04 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d474cd05-d095-47fb-aa76-fd02c2381090")
-		)
-		(pin "2"
-			(uuid "d43275c7-85ab-4930-8698-93b19f09cf2c")
-		)
-		(instances
-			(project "nexus_drive"
-				(path "/2d97709d-a8ce-4889-9b37-2fa808653238/30984f49-cc24-42f2-9919-661f49854739"
-					(reference "R67")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 320.04 148.59) (xy 320.04 146.05)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6a48ddec-14ed-4de6-a2aa-308bb7bf5c22")
-	)
-	(global_label "V+"
-		(shape input)
-		(at 320.04 146.05 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "68647136-c6c0-4efd-a3f1-5e6532aad34a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 320.04 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 320.04 156.21) (xy 320.04 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c025d1c7-fdbf-48b2-89c3-a746d6857632")
-	)
-	(wire
-		(pts
-			(xy 320.04 160.02) (xy 332.74 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "44d86f54-dd60-4d8b-b969-8d447a2e64f1")
-	)
-	(wire
-		(pts
-			(xy 332.74 160.02) (xy 340.36 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1e62261b-42df-4c13-ab2d-9425e7e8e0c8")
-	)
-	(wire
-		(pts
-			(xy 340.36 160.02) (xy 347.98 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bdd6c38c-47c7-44da-8acc-ec664e702593")
-	)
-	(wire
-		(pts
-			(xy 347.98 160.02) (xy 355.6 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2792cc7b-7a9a-4c0d-b806-252db4e07b3c")
-	)
-	(wire
-		(pts
-			(xy 355.6 160.02) (xy 363.22 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a6672773-9cfb-4f9b-9cda-d2424ca5253c")
-	)
-	(wire
-		(pts
-			(xy 363.22 160.02) (xy 370.84 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "486c0977-afe5-401e-b205-ec841e3a0aa5")
-	)
-	(wire
-		(pts
-			(xy 370.84 160.02) (xy 378.46 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e7d2db43-3b69-4959-92a4-6fedeb056e78")
-	)
-	(wire
-		(pts
-			(xy 378.46 160.02) (xy 386.08 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "37dfd493-765e-4f71-bdac-b1d1ec16f276")
+	(junction
+		(at 340.36 74.93)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b1846828-9948-4c95-b9ec-d848a8022768")
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 332.74 165.1 0)
+		(at 347.98 68.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11514,9 +9378,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1ba0870b-ceb8-47f1-9a3f-62fbda4335c3")
-		(property "Reference" "C95"
-			(at 335.28 163.83 0)
+		(uuid "6944d6dc-5a98-4aeb-8a84-bdb0ec1698fa")
+		(property "Reference" "C94"
+			(at 350.52 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11527,7 +9391,8 @@
 			)
 		)
 		(property "Value" "10uF 100V X7S"
-			(at 335.28 166.37 0)
+			(at 350.52 69.85 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11538,7 +9403,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 332.74 165.1 0)
+			(at 347.98 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11549,7 +9414,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 332.74 165.1 0)
+			(at 347.98 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11559,8 +9424,8 @@
 				)
 			)
 		)
-		(property "Description" "Bus damper cap (in series with R67)"
-			(at 332.74 165.1 0)
+		(property "Description" "Bus damper cap (in series with R61)"
+			(at 347.98 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11571,7 +9436,18 @@
 			)
 		)
 		(property "MPN" "GRM32EC72A106KE05L"
-			(at 332.74 165.1 0)
+			(at 347.98 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C576517"
+			(at 347.98 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11582,10 +9458,146 @@
 			)
 		)
 		(pin "1"
-			(uuid "a285db40-900e-4f0b-bdec-80e037998eb2")
+			(uuid "b73ffb54-a0a8-4303-8c7e-1c158065209c")
 		)
 		(pin "2"
-			(uuid "88f6ec58-457f-4ba1-bc30-fd4260022f11")
+			(uuid "261bf0d3-d649-4fd0-9840-db79f5f78f2d")
+		)
+		(instances
+			(project "nexus_drive"
+				(path "/2d97709d-a8ce-4889-9b37-2fa808653238/30984f49-cc24-42f2-9919-661f49854739"
+					(reference "C94")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 347.98 63.5) (xy 347.98 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "699f1105-d26e-401f-a0cb-207ab83fb19d")
+	)
+	(wire
+		(pts
+			(xy 347.98 72.39) (xy 347.98 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b32ed61a-4aef-4e39-9378-d204eef611f9")
+	)
+	(junction
+		(at 347.98 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9da2ff06-e1d6-4dbe-a0d9-798b97eeace2")
+	)
+	(junction
+		(at 347.98 74.93)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "daf89047-068f-43c5-b3a2-21f8b7100f78")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 355.6 68.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c7ccbea1-9d1c-4b7b-a368-d79fc3b73a28")
+		(property "Reference" "C95"
+			(at 358.14 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF 100V X7S"
+			(at 358.14 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+			(at 355.6 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 355.6 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Bus damper cap (in series with R61)"
+			(at 355.6 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM32EC72A106KE05L"
+			(at 355.6 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C576517"
+			(at 355.6 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "270cf628-0f1e-4fc3-bc67-6d2f5ac6b56e")
+		)
+		(pin "2"
+			(uuid "85bf3239-a876-42ab-884e-590800e8086d")
 		)
 		(instances
 			(project "nexus_drive"
@@ -11598,33 +9610,39 @@
 	)
 	(wire
 		(pts
-			(xy 332.74 160.02) (xy 332.74 161.29)
+			(xy 355.6 63.5) (xy 355.6 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e47dc41a-d8a7-4320-8fcf-57f9b57f00c9")
+		(uuid "4e45aaf5-aa6d-495b-aeb3-aaa2f30f599c")
 	)
 	(wire
 		(pts
-			(xy 332.74 168.91) (xy 332.74 171.45)
+			(xy 355.6 72.39) (xy 355.6 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "514768b4-d367-40cb-8636-5c99133ab84a")
+		(uuid "b329ab1a-d49d-445c-afed-069ac8fd54f7")
 	)
 	(junction
-		(at 332.74 160.02)
+		(at 355.6 63.5)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "5a2b20e5-d268-4df5-b1fb-7f80b717ecc7")
+		(uuid "2228f2ed-7e06-46d8-a076-cf403adb2237")
+	)
+	(junction
+		(at 355.6 74.93)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0383f2f0-2e94-4f44-acd9-60040f8accf8")
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 340.36 165.1 0)
+		(at 363.22 68.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11632,9 +9650,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c2348521-2a19-42bf-9170-21bdbcb7b80a")
+		(uuid "de3639cf-056b-47d2-9d09-84ca54bba421")
 		(property "Reference" "C96"
-			(at 342.9 163.83 0)
+			(at 365.76 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11645,7 +9663,7 @@
 			)
 		)
 		(property "Value" "10uF 100V X7S"
-			(at 342.9 166.37 0)
+			(at 365.76 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11657,7 +9675,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 340.36 165.1 0)
+			(at 363.22 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11668,7 +9686,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 340.36 165.1 0)
+			(at 363.22 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11678,8 +9696,8 @@
 				)
 			)
 		)
-		(property "Description" "Bus damper cap (in series with R67)"
-			(at 340.36 165.1 0)
+		(property "Description" "Bus damper cap (in series with R61)"
+			(at 363.22 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11690,7 +9708,18 @@
 			)
 		)
 		(property "MPN" "GRM32EC72A106KE05L"
-			(at 340.36 165.1 0)
+			(at 363.22 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C576517"
+			(at 363.22 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11701,10 +9730,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "c7fb9882-5588-40af-88f8-73da6437ead1")
+			(uuid "2bd64d9c-f9ec-4e9f-ad74-2869746cf689")
 		)
 		(pin "2"
-			(uuid "da20573c-de6a-4cc3-874e-0cf7d34601b8")
+			(uuid "0a25aef2-28d9-40a9-b983-882f988d17b5")
 		)
 		(instances
 			(project "nexus_drive"
@@ -11717,39 +9746,39 @@
 	)
 	(wire
 		(pts
-			(xy 340.36 160.02) (xy 340.36 161.29)
+			(xy 363.22 63.5) (xy 363.22 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "99f1d8af-7731-4a4f-99a0-9590ca7807a8")
+		(uuid "00fb4da7-1ce8-49b0-a7a5-c181e7c21e4d")
 	)
 	(wire
 		(pts
-			(xy 340.36 168.91) (xy 340.36 171.45)
+			(xy 363.22 72.39) (xy 363.22 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d330ef3d-14f4-44b4-817c-e6f64afdaeab")
+		(uuid "34c744a1-d71d-41f5-b5ab-dde5fbf5a9f0")
 	)
 	(junction
-		(at 340.36 160.02)
+		(at 363.22 63.5)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "5fa5d244-72cf-44bb-9344-67c9a8087d0b")
+		(uuid "a2896416-699e-4874-a0fa-575ec4122cb1")
 	)
 	(junction
-		(at 340.36 171.45)
+		(at 363.22 74.93)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "2b4071ea-d3e9-45a7-8b2f-28750a0bac33")
+		(uuid "d6acf6ca-098b-433a-9687-0dd27c5f8cef")
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 347.98 165.1 0)
+		(at 370.84 68.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11757,9 +9786,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1fa7bb90-6c10-4960-b0e9-4d19aa73fb25")
+		(uuid "eaa2898e-4686-4ba7-b719-2de5e996e997")
 		(property "Reference" "C97"
-			(at 350.52 163.83 0)
+			(at 373.38 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11770,7 +9799,7 @@
 			)
 		)
 		(property "Value" "10uF 100V X7S"
-			(at 350.52 166.37 0)
+			(at 373.38 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11782,7 +9811,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 347.98 165.1 0)
+			(at 370.84 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11793,7 +9822,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 347.98 165.1 0)
+			(at 370.84 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11803,8 +9832,8 @@
 				)
 			)
 		)
-		(property "Description" "Bus damper cap (in series with R67)"
-			(at 347.98 165.1 0)
+		(property "Description" "Bus damper cap (in series with R61)"
+			(at 370.84 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11815,7 +9844,18 @@
 			)
 		)
 		(property "MPN" "GRM32EC72A106KE05L"
-			(at 347.98 165.1 0)
+			(at 370.84 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C576517"
+			(at 370.84 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11826,10 +9866,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "1921fc17-2b69-41a8-9d99-bcafc9492ad1")
+			(uuid "28217455-3ecd-4213-a172-3827135e6767")
 		)
 		(pin "2"
-			(uuid "717ca9ef-75f2-4a81-9456-8183b9330412")
+			(uuid "718a6cae-01b9-4963-a682-7796816470db")
 		)
 		(instances
 			(project "nexus_drive"
@@ -11842,39 +9882,39 @@
 	)
 	(wire
 		(pts
-			(xy 347.98 160.02) (xy 347.98 161.29)
+			(xy 370.84 63.5) (xy 370.84 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8fc80f89-c801-446c-b0c8-4c23e0d2cd6f")
+		(uuid "6b2ce8db-0937-4844-a31a-6f704fb60cdb")
 	)
 	(wire
 		(pts
-			(xy 347.98 168.91) (xy 347.98 171.45)
+			(xy 370.84 72.39) (xy 370.84 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "97b91d3a-41ee-401a-97c4-a9c4f7dd1c54")
+		(uuid "40396382-22c9-47cc-818a-b0cde4b5cfb2")
 	)
 	(junction
-		(at 347.98 160.02)
+		(at 370.84 63.5)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "c157e6a6-c03a-488e-8d18-0d68b6ed5ce2")
+		(uuid "178c80e9-bc42-48cb-83ca-f31fdf531c9b")
 	)
 	(junction
-		(at 347.98 171.45)
+		(at 370.84 74.93)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "f38ff64e-2cf3-44d1-b576-14a939c7c52c")
+		(uuid "9e13c5e3-16d2-40ed-a17b-7af51fbaef7b")
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 355.6 165.1 0)
+		(at 378.46 68.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11882,9 +9922,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8df6f958-3971-45bd-8e87-52dab09fed4d")
+		(uuid "2be9bb08-220b-4016-bada-f76cd9d70c41")
 		(property "Reference" "C98"
-			(at 358.14 163.83 0)
+			(at 381 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11895,7 +9935,7 @@
 			)
 		)
 		(property "Value" "10uF 100V X7S"
-			(at 358.14 166.37 0)
+			(at 381 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11907,7 +9947,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 355.6 165.1 0)
+			(at 378.46 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11918,7 +9958,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 355.6 165.1 0)
+			(at 378.46 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11928,8 +9968,8 @@
 				)
 			)
 		)
-		(property "Description" "Bus damper cap (in series with R67)"
-			(at 355.6 165.1 0)
+		(property "Description" "Bus damper cap (in series with R61)"
+			(at 378.46 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11940,7 +9980,18 @@
 			)
 		)
 		(property "MPN" "GRM32EC72A106KE05L"
-			(at 355.6 165.1 0)
+			(at 378.46 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C576517"
+			(at 378.46 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11951,10 +10002,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "5d15dff6-001c-4f90-9fa6-9bab7842c441")
+			(uuid "14783a79-08b4-47df-b47b-3063e968977b")
 		)
 		(pin "2"
-			(uuid "561bf31a-338a-4367-8e7e-bbcad85bc744")
+			(uuid "8623cc65-c9d2-4ade-a26c-424cf3a962a6")
 		)
 		(instances
 			(project "nexus_drive"
@@ -11967,39 +10018,39 @@
 	)
 	(wire
 		(pts
-			(xy 355.6 160.02) (xy 355.6 161.29)
+			(xy 378.46 63.5) (xy 378.46 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3251966d-5011-4b9c-9af7-bb23eaf7592a")
+		(uuid "59356d06-22d9-4961-bd42-83f654c7d31f")
 	)
 	(wire
 		(pts
-			(xy 355.6 168.91) (xy 355.6 171.45)
+			(xy 378.46 72.39) (xy 378.46 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "29281d92-14e6-4479-b626-44051d58b3d9")
+		(uuid "0a582a22-cd06-49c3-a9eb-1de3eea23239")
 	)
 	(junction
-		(at 355.6 160.02)
+		(at 378.46 63.5)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "9c3c90f7-e74f-44e8-a410-dd9833741c20")
+		(uuid "a50e2c85-6412-4d6e-bfbe-3f9f0ef3d1ec")
 	)
 	(junction
-		(at 355.6 171.45)
+		(at 378.46 74.93)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "826538cf-e5c7-4f77-b10c-020c717370fd")
+		(uuid "1c23a48d-fc45-4fc4-ba75-ca09a3e7e060")
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 363.22 165.1 0)
+		(at 386.08 68.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12007,9 +10058,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5c73569b-9b79-4764-b97f-a3a324113f5f")
+		(uuid "7aa7b71b-eb80-4094-a48d-fd8cf484131d")
 		(property "Reference" "C99"
-			(at 365.76 163.83 0)
+			(at 388.62 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12020,7 +10071,7 @@
 			)
 		)
 		(property "Value" "10uF 100V X7S"
-			(at 365.76 166.37 0)
+			(at 388.62 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12032,7 +10083,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 363.22 165.1 0)
+			(at 386.08 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12043,7 +10094,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 363.22 165.1 0)
+			(at 386.08 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12053,8 +10104,8 @@
 				)
 			)
 		)
-		(property "Description" "Bus damper cap (in series with R67)"
-			(at 363.22 165.1 0)
+		(property "Description" "Bus damper cap (in series with R61)"
+			(at 386.08 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12065,7 +10116,18 @@
 			)
 		)
 		(property "MPN" "GRM32EC72A106KE05L"
-			(at 363.22 165.1 0)
+			(at 386.08 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C576517"
+			(at 386.08 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12076,10 +10138,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "17b7feb5-32ce-483d-8eda-82a8be435773")
+			(uuid "14927cae-c4a3-49e5-a545-50b8ce1169b1")
 		)
 		(pin "2"
-			(uuid "23a50eb7-1e6b-4697-ada3-9b6c3be79577")
+			(uuid "856f1b45-9781-4f2f-9e8e-86088b944fc1")
 		)
 		(instances
 			(project "nexus_drive"
@@ -12092,488 +10154,113 @@
 	)
 	(wire
 		(pts
-			(xy 363.22 160.02) (xy 363.22 161.29)
+			(xy 386.08 63.5) (xy 386.08 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "97663de2-7f7a-4626-9bc3-0304fd2b907e")
+		(uuid "ee782aa7-a67a-4718-b2a6-ffe28eb980b6")
 	)
 	(wire
 		(pts
-			(xy 363.22 168.91) (xy 363.22 171.45)
+			(xy 386.08 72.39) (xy 386.08 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "77912ec0-1baa-4e2b-be0d-1c140dfd07be")
+		(uuid "52ee8245-cd05-4658-add2-e00391b62170")
 	)
 	(junction
-		(at 363.22 160.02)
+		(at 386.08 74.93)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "262f36f1-2cac-464a-ad0d-d9a45bec00ee")
-	)
-	(junction
-		(at 363.22 171.45)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a3d540df-f391-4e26-ab7c-e658ebf6eae2")
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 370.84 165.1 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e67a14c4-4e2f-46c3-997f-4785cd9d0954")
-		(property "Reference" "C100"
-			(at 373.38 163.83 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10uF 100V X7S"
-			(at 373.38 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 370.84 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 370.84 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Bus damper cap (in series with R67)"
-			(at 370.84 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "GRM32EC72A106KE05L"
-			(at 370.84 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "49a1398e-e5b1-4880-a18b-2ac9c710cdb9")
-		)
-		(pin "2"
-			(uuid "049878a2-4f27-4943-b0e1-f3d2be71ef7c")
-		)
-		(instances
-			(project "nexus_drive"
-				(path "/2d97709d-a8ce-4889-9b37-2fa808653238/30984f49-cc24-42f2-9919-661f49854739"
-					(reference "C100")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "295aa55f-aea7-4599-a861-6d1d6890151b")
 	)
 	(wire
 		(pts
-			(xy 370.84 160.02) (xy 370.84 161.29)
+			(xy 332.74 74.93) (xy 340.36 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "72a64311-20b3-471e-a5cf-5ad9aa78b21c")
+		(uuid "c63d7023-98f5-444a-995f-c0ce13269cb3")
 	)
 	(wire
 		(pts
-			(xy 370.84 168.91) (xy 370.84 171.45)
+			(xy 340.36 74.93) (xy 347.98 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d571f107-c5b2-4762-8ff4-a65603db6efd")
-	)
-	(junction
-		(at 370.84 160.02)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "73fe8b97-8d48-4464-8c72-b9eb90fc11b1")
-	)
-	(junction
-		(at 370.84 171.45)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9da6b918-9ebe-4c51-8b69-a88ac0bc9605")
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 378.46 165.1 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "45a8c8cf-594f-44ed-b9e4-fe65822a5055")
-		(property "Reference" "C101"
-			(at 381 163.83 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10uF 100V X7S"
-			(at 381 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 378.46 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 378.46 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Bus damper cap (in series with R67)"
-			(at 378.46 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "GRM32EC72A106KE05L"
-			(at 378.46 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "293cb76f-3d24-4376-98f1-55bbec4c4990")
-		)
-		(pin "2"
-			(uuid "92f7495f-0949-4e21-8881-948b201be5cf")
-		)
-		(instances
-			(project "nexus_drive"
-				(path "/2d97709d-a8ce-4889-9b37-2fa808653238/30984f49-cc24-42f2-9919-661f49854739"
-					(reference "C101")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "7a7ec360-0381-4932-8a08-4df84313490a")
 	)
 	(wire
 		(pts
-			(xy 378.46 160.02) (xy 378.46 161.29)
+			(xy 347.98 74.93) (xy 355.6 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8691c100-9fed-4bdc-a145-314a024bf4a2")
+		(uuid "7e83660f-eee7-4110-bfb8-a0a9e4daab28")
 	)
 	(wire
 		(pts
-			(xy 378.46 168.91) (xy 378.46 171.45)
+			(xy 355.6 74.93) (xy 363.22 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "66965244-fde9-4919-82e8-1ff79efe2f22")
-	)
-	(junction
-		(at 378.46 160.02)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a652ef6f-a451-45ab-ac81-b3e4d05439b1")
-	)
-	(junction
-		(at 378.46 171.45)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "cd656fc1-b9e6-42e5-b797-0a10b068cdc2")
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 386.08 165.1 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0c552e2b-39b4-46d6-a85a-d4c0abc9f935")
-		(property "Reference" "C102"
-			(at 388.62 163.83 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10uF 100V X7S"
-			(at 388.62 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 386.08 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 386.08 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Bus damper cap (in series with R67)"
-			(at 386.08 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "GRM32EC72A106KE05L"
-			(at 386.08 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a54aa2da-1a06-403d-80a7-89aa153e4d36")
-		)
-		(pin "2"
-			(uuid "29ff2f88-fd2d-4c67-8732-4e147b429968")
-		)
-		(instances
-			(project "nexus_drive"
-				(path "/2d97709d-a8ce-4889-9b37-2fa808653238/30984f49-cc24-42f2-9919-661f49854739"
-					(reference "C102")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "35b39fc5-00a2-422c-bf87-2352be9c1c4d")
 	)
 	(wire
 		(pts
-			(xy 386.08 160.02) (xy 386.08 161.29)
+			(xy 363.22 74.93) (xy 370.84 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "339372e6-fab7-4364-b197-708053291428")
+		(uuid "87911c68-a99d-42bd-bffc-861aaf4d54a8")
 	)
 	(wire
 		(pts
-			(xy 386.08 168.91) (xy 386.08 171.45)
+			(xy 370.84 74.93) (xy 378.46 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6c219d99-c831-4b83-b8dc-1aee8006351f")
-	)
-	(junction
-		(at 386.08 171.45)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "8e0cd2d6-78ad-4b9c-ae2e-d495af0b6e56")
+		(uuid "c51c0854-5b9b-47a7-ae20-b7ee34899202")
 	)
 	(wire
 		(pts
-			(xy 332.74 171.45) (xy 340.36 171.45)
+			(xy 378.46 74.93) (xy 386.08 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3945ef9c-a4b9-4f12-979e-a39c8636dcfe")
+		(uuid "f85dcb8d-6cfa-4470-8b8e-5ba34cd76f03")
 	)
 	(wire
 		(pts
-			(xy 340.36 171.45) (xy 347.98 171.45)
+			(xy 386.08 74.93) (xy 391.16 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4ecc8cdc-9156-4902-af8d-722676671e39")
-	)
-	(wire
-		(pts
-			(xy 347.98 171.45) (xy 355.6 171.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9490288b-7fc0-46e9-b42c-4279b1dfabd3")
-	)
-	(wire
-		(pts
-			(xy 355.6 171.45) (xy 363.22 171.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3e897bba-87f3-4d05-a0ff-a70720e064aa")
-	)
-	(wire
-		(pts
-			(xy 363.22 171.45) (xy 370.84 171.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4bf164f6-87ff-4c58-a6e4-1d262cd5c89f")
-	)
-	(wire
-		(pts
-			(xy 370.84 171.45) (xy 378.46 171.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5694d82b-ec40-4784-a223-7370f43bbccb")
-	)
-	(wire
-		(pts
-			(xy 378.46 171.45) (xy 386.08 171.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "90c695dc-ecdd-4415-a82f-ada1acb4c496")
-	)
-	(wire
-		(pts
-			(xy 386.08 171.45) (xy 391.16 171.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "281a92bc-6670-4a0b-8be1-59d9f20100ba")
+		(uuid "2ec9a543-d27a-42e9-83f7-b9c5af676ad0")
 	)
 	(global_label "GNDPWR"
 		(shape input)
-		(at 391.16 171.45 0)
+		(at 391.16 74.93 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -12581,32 +10268,9 @@
 			)
 			(justify left)
 		)
-		(uuid "182b4005-e5b0-4898-bc72-d6025d2c8ad3")
+		(uuid "68c5c505-9403-436e-a930-b5588fe88acd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 391.16 171.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "V+"
-		(shape input)
-		(at 48.26 134.62 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "99f8009d-4eb3-4e86-85ed-fc6bb295565f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 48.26 134.62 0)
+			(at 391.16 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

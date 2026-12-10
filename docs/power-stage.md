@@ -44,9 +44,9 @@ Notes:
 | Item | Placement | Spec / guidance | Purpose |
 |---|---|---|---|
 | **TVS diode** | At the power input | Standoff 51–54 V (above 50.4 V), e.g. SMBJ51 / SMCJ54 class. **Check its clamping voltage at the expected surge current against the 80 V MOSFET rating** | Clamps hot-plug, load-dump and fault-clearing spikes |
-| **Inrush limiter + bus damper** (replaces the bulk capacitor, N46) | Between XT60 and the bus | LM5069 hot-swap (U13) + 100 V FET (Q8), dv/dt start-up ≈ 10 ms; RC damper 0.1 Ω + 8 × 10 µF. No tall capacitors | Stops hot-plug ringing by charging the ceramic bank slowly; damps the lead/bank resonance |
+| **Bus RC damper** (replaces the bulk capacitor, N46) | Next to the ceramic bank | 0.1 Ω + 8 × 10 µF 100 V in series, V+ to GNDPWR. No tall capacitors | Damps the battery-lead / ceramic-bank resonance |
 | **Ceramic DC-link bank** | Tight against each half-bridge | **100 V X7R**, e.g. moteus uses 36 × 4.7 µF (169 µF nominal) plus 0.1 µF, 100 V on each leg | Supplies switching current; keeps switching spikes small |
-| **Anti-spark connector / precharge** | Battery input | Not required since the on-board hot-swap (N46); the PDB precharge does no harm | Limits inrush at the source |
+| **Precharge (PDB)** | System level | **Mandatory** (N46, moteus approach): always power up through the PDB precharge, never hot-plug the XT60 | Limits inrush and prevents hot-plug ringing above 80 V |
 
 Also:
 - Firmware overvoltage limit around 52–54 V, with regen-current limiting.
@@ -150,7 +150,7 @@ Deliberately not changed yet: the 0.5 mΩ shunt (still TBD, see Sensing), and no
 - [ ] Motor continuous and peak phase current → shunt value and thermal design
 - [x] PWM frequency → 15–20 kHz for bring-up (N10, 10 Dec)
 - [ ] Final TVS part, checked against the MOSFET rating
-- [x] Bulk capacitor → none; hot-swap + RC damper instead (N46, 10 Dec)
+- [x] Bulk capacitor → none; RC damper + mandatory PDB precharge instead (N46, 10 Dec)
 - [ ] Brake chopper: yes or no
 
 ## Reference designs

@@ -148,7 +148,7 @@
 		)
 		(uuid "2f3a9bcd-cda6-43b6-b14f-eab66bc0cb52")
 	)
-	(text "Global nets +12V, +5V, +3V come from the Power Input sheet. GNDPWR = power ground, GND = logic ground (joined at NT8). VBAT_IN = XT60 side, V+ = board bus after hot-swap FET Q8."
+	(text "Global nets +12V, +5V, +3V come from the Power Input sheet. GNDPWR = power ground, GND = logic ground (joined at NT8). V+ = battery bus."
 		(exclude_from_sim no)
 		(at 25.4 194.31 0)
 		(effects
@@ -170,7 +170,7 @@
 		)
 		(uuid "81c41075-00bd-46d1-99e0-aeddadbfe9ef")
 	)
-	(text "DC-link: 36 x 4.7 uF ceramic bank (DC Link Bank sheet). No tall caps: hot-swap inrush limiter U13/Q8 + RC damper on the Power Input sheet (N46)."
+	(text "DC-link: 36 x 4.7 uF ceramic bank (DC Link Bank sheet). No tall caps (moteus x1 approach): RC damper on the Power Input sheet; power-up only through the PDB precharge (N46)."
 		(exclude_from_sim no)
 		(at 25.4 205.74 0)
 		(effects
@@ -247,7 +247,7 @@
 		)
 		(uuid "f997f2a8-f904-4296-9464-760c7abd2391")
 	)
-	(text "Input protection: TVS D10 at the XT60, LM5069 hot-swap U13 + Q8, bus RC damper, hardware OV trip (VBUS_FAST). See README N46."
+	(text "Input protection: TVS D10 at the XT60, bus RC damper, PDB precharge (never hot-plug), hardware OV trip (VBUS_FAST). See README N46."
 		(exclude_from_sim no)
 		(at 25.4 224.79 0)
 		(effects
