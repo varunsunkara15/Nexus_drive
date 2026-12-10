@@ -22,11 +22,12 @@ Nexus_drive/
 │   ├── current_sense.kicad_sch   RC filters on the current-sense amplifier outputs
 │   ├── stm32g474.kicad_sch       STM32G474METx MCU, SWD, status LEDs, BM78 Bluetooth
 │   ├── can_fd.kicad_sch          TCAN1042GV CAN-FD transceiver and pass-through connector J3
-│   ├── encoders.kicad_sch        On-board MA702GQ encoder and the external sensor connector J5
+│   ├── encoders.kicad_sch        J9 header to the stacked encoder board, and the external sensor connector J5
 │   ├── sensing.kicad_sch         Bus and phase voltage dividers, FET and motor temperature inputs
 │   ├── comms-mcu-review.md       Comms/MCU reference: pinouts, part choices, CAN bus load, firmware notes
 │   ├── nexus_drive.kicad_sym     Project symbols (TCAN1042GV, MA702GQ, EMI filter)
 │   ├── nexus_drive.kicad_pcb     PCB layout (being redesigned, see PCB plan)
+│   ├── encoder_board/            MA702GQ encoder board that bridges the shaft end (own KiCad project)
 │   ├── fp-lib-table, sym-lib-table   Project library tables
 │   └── lib/                      Project-local symbol and footprint libraries (moteus)
 ├── firmware/
@@ -64,7 +65,7 @@ These are the intended targets. Values still marked **TBD** will be filled in as
 | MOSFETs | 6 × onsemi FDMT80080DC (80 V, 1.35 mΩ) |
 | Current sensing | 3 × 0.5 mΩ low-side shunts, DRV8353 amplifiers |
 | Overvoltage protection | Input TVS, 100 V ceramic DC-link bank with RC damper, hardware OV comparator trip. Inrush handled by the PDB precharge; never hot-plug (N46). No tall capacitors. |
-| Encoder interface | 3 × SPI: on-board MA702GQ magnetic encoder, 2 external connectors |
+| Encoder interface | 3 × SPI: MA702GQ magnetic encoder on a small board bridging the shaft end (J9 + M2 standoff), 2 external connectors |
 | Communication | CAN-FD (TCAN1042GV), daisy chain through J3 (6-pin JST-PH: bus in + bus out), Bluetooth (BM78) |
 | Board dimensions | Ø90 mm round with a flat edge on the gearbox side, 4 × M3 mounting holes (see [PCB plan](#pcb-plan-new-board)) |
 
@@ -82,15 +83,16 @@ These are the intended targets. Values still marked **TBD** will be filled in as
 Older reviews and their closed items are in [docs/review-history.md](docs/review-history.md).
 
 **PCB (power owner)**
-- [ ] Run *Update PCB from Schematic*. Removed: C83, C84. Added: C91 (N44), damper R61 + C92–C99. Net changes: R50, C80, C81 → GNDPWR (N45); U5 pin 24 and C18 → +3VA (N47).
-- [ ] Place C91 next to U5 pin 3, and the damper next to the ceramic bank with a short V+/GNDPWR loop.
+- [x] Run *Update PCB from Schematic*. *Done 10 Dec: parity clean.* Removed: C83, C84. Added: C91 (N44), damper R61 + C92–C99. Net changes: R50, C80, C81 → GNDPWR (N45); U5 pin 24 and C18 → +3VA (N47).
+- [x] Place C91 next to U5 pin 3, and the damper next to the ceramic bank with a short V+/GNDPWR loop. *Done 10 Dec, both on the back: C91 under U5, 1.2 mm from pin 39 (GNDPWR) and 4.2 mm from pin 3 (VM). The damper (R61, C92–C99) is on the right edge beside U7, just above the right-hand DC-link group (C42–C46, C74); there was no room beside the main bank. Not routed yet.*
 - [ ] P3–P7 routing items (current-sense, gates, motor sensor lead, input path, silkscreen): see the [PCB placement review](#pcb-placement-review-4-dec-2026).
 - [ ] **N42:** route `BRAKE_PWM` over a solid ground plane from PB0 to U12; U12 stays next to Q7.
 - [ ] **N26:** confirm on the PCB that no switching current crosses NT8. U7 is now fully on GNDPWR (N45), so this should be closed after routing.
 
 **Team / system**
 - [ ] **Precharge rule (N46):** the lead confirms it, and the PDB owner makes sure the precharge is always used. See [Power-up rule](#power-up-rule-always-precharge-never-hot-plug).
-- [ ] **Mech:** confirm the encoder magnet (Ø8 × 3 mm N35, diametral; MA702 needs ≥ 30 mT at ≈ 4 mm), the spring envelope, and the external encoder cable lengths (P5).
+- [ ] **Mech:** confirm the encoder magnet (Ø8 × 3 mm N35, diametral; MA702 needs ≥ 30 mT at ≈ 4 mm), the spring envelope, and the external encoder cable lengths (P5). **Note:** the shaft model has a Ø6.1 × 1.5 mm pocket in its top face, which does not fit a Ø8 × 3 mm magnet. See S1.
+- [ ] **Shaft through-hole (S1–S5):** see [Shaft through-hole rework](#shaft-through-hole-rework-9-10-dec-2026).
 
 **Simulation (comms/MCU owner, next task, KiCad's built-in ngspice)**
 - [ ] (a) Normal power-up through the PDB precharge: bus voltage and U7 start-up.
@@ -111,6 +113,29 @@ Older reviews and their closed items are in [docs/review-history.md](docs/review
 
 **Docs**
 - [ ] **N19:** commit the literature review (moteus, ODrive, ODESC, ODRI, Tinymovr, VESC, GIM6010) to `docs/`.
+
+## Shaft through-hole rework (9–10 Dec 2026)
+
+The motor shaft (Ø20 mm) now passes through the board, and the rotor encoder sits on a small board that bridges the shaft end.
+
+- **Main board:**
+  - Ø22 mm hole on the motor axis. The outline, flat and H1–H4 are unchanged.
+  - The power stage moved 3 mm away from the axis, with its copper, vias and DC-link zones. X1/X3 moved 0.5 mm inward and 1 mm up to stay clear of the edge.
+  - The DRV8353 (U5) and its parts moved from the axis to the right of the hole, next to the leg C FETs. NT8 is under it. The In1 GND/GNDPWR split is redrawn so U5 sits on a GND island with the GNDPWR bridge area just below it.
+  - Five DC-link caps (C42–C46) no longer fit under the bridge. They are now right of it on the back, with C74, in two rows on extended V+ and GNDPWR pours. J7 (brake resistor, V+) is on the same pour.
+  - Parts that were inside the hole were re-placed nearby: MCU analog caps, the FET and motor temperature parts, the test points, the encoder SPI resistors, C78 and C82. Making room for H5 moved R17/R18 and R51/R52 a little.
+  - The heat-sink contact area moved with the power stage: it is now x ±17.6, y −30.2 to −11.4 mm from the motor axis.
+  - DRC: 0 errors. Parity: clean apart from the 4 board-only holes. 341 connections are unrouted (10 Dec); the fanout around the old centre was removed.
+- **Encoder:**
+  - U6 is gone from the main schematic. J9 (2 × 3 header, 2.54 mm) carries +3V, SCLK, MISO, MOSI, CS and GND, through the same 22 Ω series resistors as before.
+  - `hardware/encoder_board/` holds U1 (MA702GQ, bottom side, on the axis), C1/C2, J1 and the standoff hole H1. It is 38 × 13 mm, routed on 2 layers with GND pours. ERC 0 errors, DRC 0 errors, parity clean.
+  - **Bridged mounting:** the board spans the shaft end. The J1/J9 stacking header is at one end and an M2 standoff (main-board H5, board-only NPTH) at the other. The standoff sets the height and the magnet air gap; the header only carries signals. The board coordinates match the main board, so J1 sits exactly over J9 and H1 over H5.
+- **Still open:**
+  - [ ] **S1:** How far the shaft sticks out above the board, and the magnet. These set the M2 standoff length and the stacking-header height (the two must match), and so the air gap. The shaft model's pocket is Ø6.1 × 1.5 mm, but the planned magnet is Ø8 × 3 mm: confirm which with mech.
+  - [ ] **S2:** Hole clearance (Ø22 mm assumed) and the new heat-sink contact area. Confirm both with mech.
+  - [ ] **S3:** Gate traces now run up to about 35 mm, from U5 to leg A. Route them as tight gate/return pairs, with the GH/GL and SH/SL Kelvin pairs on an inner layer around the bottom of the hole.
+  - [ ] **S4:** C78 (+5 V) and C82 (+3.3 V) output caps are now 8–11 mm from U8/U9. Move them back when the left side is routed, or add a small cap at each buck output.
+  - [ ] **S5:** `sim/run_sims.py` has the TVS diode reversed: anode on V+, so it conducts all the time. Fix it before simulation item (b).
 
 ## Latest schematic review (9 Dec 2026)
 
@@ -218,7 +243,7 @@ The first layout was a Ø65 mm board that does not fit the actuator: its mountin
 - **Rules:** minimum track and gap 0.2 mm everywhere (JLCPCB's 2 oz limit). No pad-to-pad violations: the 0.5 mm-pitch parts (MCU, DRV8353, MA702) still fit.
 
 ### Placement rules
-- **U6 (MA702 encoder):** bottom side, exactly on the motor axis; the shaft magnet is about 5 mm below the board.
+- **Shaft hole and encoder:** Ø22 mm hole on the motor axis for the Ø20 mm shaft; nothing within 11.8 mm of the axis. The MA702 is on `hardware/encoder_board/`, which bridges the shaft end: J9 (signals) at axis + (−16.4, −1.0) mm and the M2 standoff H5 at axis + (15.0, −3.7) mm.
 - **Connectors:** J3 (CAN) and J5 (sensors) at the edge facing the cable exit; J4 (XT60) where the battery lead can reach; J2 (SWD, vertical plug) where a probe cable fits with the cover off.
 - **U10 (BM78):** antenna at the board edge, no copper on any layer under it, metal kept at least 15 mm away. Check the range with the actuator housing and cover fitted.
 - **Power stage:** half-bridges, shunts and phase pads close to the motor phase leads; DC-link capacitors spread along the bridges, with the RC damper (R61, C92–C99) next to the bank; XT60 and TVS D10 on a short, wide path to the bridges.
@@ -240,9 +265,9 @@ The first layout was a Ø65 mm board that does not fit the actuator: its mountin
      - the Ø90 outline and H1–H4;
      - the front heat-sink contact area (x ±17.6, y −27.2 to −8.4 mm from the motor axis), which holds only the FETs, NTCs and Kelvin ties;
      - the phase pads at the bottom edge, and all cables on the left edge;
-     - U6 on the axis;
+     - the Ø22 mm shaft hole, J9 and H5 (encoder board);
      - the antenna keep-out.
-   - **Pending in the power area (10 Dec):** run *Update PCB from Schematic*; place C91 next to U5 pin 3 (N44) and the damper next to the ceramic bank.
+   - **10 Dec:** *Update PCB from Schematic* done; C91 and the damper placed (see Open items).
 5. DRC, schematic parity and a review before ordering.
 
 ### Open questions for the mech team

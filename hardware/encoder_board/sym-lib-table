@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "nexus_drive")(type "KiCad")(uri "${KIPRJMOD}/../nexus_drive.kicad_sym")(options "")(descr "Nexus project symbols"))
+)
