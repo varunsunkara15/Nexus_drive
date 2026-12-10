@@ -1591,12 +1591,6 @@
 		(uuid "c0b08c6a-d9fc-40ed-9be9-f002ce97b70d")
 	)
 	(junction
-		(at 53.34 116.84)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c346e2a7-7ea3-4c0e-a09d-d09caf1127db")
-	)
-	(junction
 		(at 46.99 34.29)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2003,16 +1997,6 @@
 			(type default)
 		)
 		(uuid "80a6d1e8-fc51-41a4-84f4-0e80e3f43f99")
-	)
-	(wire
-		(pts
-			(xy 53.34 116.84) (xy 60.96 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8114b9dd-f544-47d0-a340-d18491b0703e")
 	)
 	(wire
 		(pts
@@ -3185,7 +3169,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Polarized")
+		(lib_id "Device:C")
 		(at 30.48 46.99 0)
 		(unit 1)
 		(body_style 1)
@@ -3229,7 +3213,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://industrial.panasonic.com/ww/products/pt/aluminum-cap-smd/models/EEEFK1E220AR"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM32ER71E226KE15L"
 			(at 30.48 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -3241,7 +3225,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "VM local bulk, polarized aluminum"
+		(property "Description" "VM local bulk 22uF X7R ceramic (TI Table 21 CVM2). Return to GNDPWR"
 			(at 30.48 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -3275,6 +3259,102 @@
 			(project "nexus_drive"
 				(path "/2d97709d-a8ce-4889-9b37-2fa808653238/b408431b-0e42-4242-b4c3-a4965027c029"
 					(reference "C38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 20.32 46.99 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9cce6b06-d252-4604-95b5-d3fa25424047")
+		(property "Reference" "C91"
+			(at 22.86 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "22uF 25V"
+			(at 22.86 46.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+			(at 20.32 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM32ER71E226KE15L"
+			(at 20.32 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "N44: 2nd VM bulk 22uF X7R. Place next to U5 pin 3 (VM), return to pin 39. TI Table 21 CVM2"
+			(at 20.32 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "GRM32ER71E226KE15L"
+			(at 20.32 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "d5e43749-3fb5-40a0-9840-7168b4d2c5d7")
+		)
+		(pin "2"
+			(uuid "3eb9826d-0677-4412-a683-5b7e6857b47d")
+		)
+		(instances
+			(project "nexus_drive"
+				(path "/2d97709d-a8ce-4889-9b37-2fa808653238/b408431b-0e42-4242-b4c3-a4965027c029"
+					(reference "C91")
 					(unit 1)
 				)
 			)
@@ -4230,6 +4310,72 @@
 					(reference "NT8")
 					(unit 1)
 				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 20.32 43.18) (xy 20.32 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0ee38bea-5419-4376-8f74-b1f76afd8008")
+	)
+	(wire
+		(pts
+			(xy 20.32 34.29) (xy 30.48 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fa3cdac0-062f-4e17-b9a3-255b92e6102f")
+	)
+	(wire
+		(pts
+			(xy 20.32 50.8) (xy 30.48 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "95d2f27f-fd74-4145-a25d-a9355b8f0049")
+	)
+	(junction
+		(at 30.48 34.29)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f8ec68cb-d312-426d-ad18-e6e7f4ec5dda")
+	)
+	(junction
+		(at 30.48 50.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ef00aa9c-73a2-4eab-8ff5-b1d957946493")
+	)
+	(global_label "+3VA"
+		(shape input)
+		(at 60.96 116.84 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "59927e31-4b69-4837-ba12-a16508acb25e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 60.96 109.22 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 	)

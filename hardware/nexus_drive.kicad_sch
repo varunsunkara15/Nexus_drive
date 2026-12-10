@@ -148,7 +148,7 @@
 		)
 		(uuid "2f3a9bcd-cda6-43b6-b14f-eab66bc0cb52")
 	)
-	(text "Global nets +12V, +3V, GND come from the logic power sheet (teammates). GNDPWR = power ground, V+ = battery bus."
+	(text "Global nets +12V, +5V, +3V come from the Power Input sheet. GNDPWR = power ground, GND = logic ground (joined at NT8). VBAT_IN = XT60 side, V+ = board bus after hot-swap FET Q8."
 		(exclude_from_sim no)
 		(at 25.4 194.31 0)
 		(effects
@@ -170,7 +170,7 @@
 		)
 		(uuid "81c41075-00bd-46d1-99e0-aeddadbfe9ef")
 	)
-	(text "DC-link / bulk capacitance is not in this section (owned by another team member); see README."
+	(text "DC-link: 36 x 4.7 uF ceramic bank (DC Link Bank sheet). No tall caps: hot-swap inrush limiter U13/Q8 + RC damper on the Power Input sheet (N46)."
 		(exclude_from_sim no)
 		(at 25.4 205.74 0)
 		(effects
@@ -214,7 +214,7 @@
 		)
 		(uuid "a3f4c77d-c668-4e1a-9aa5-2e5c1e7eda69")
 	)
-	(text "ERC PLACEHOLDERS: PWR_FLAGs mark rails supplied by the logic-power sheet / battery input that is not in this project yet. Delete each flag once its real source (regulator output, connector) is merged in."
+	(text "ERC: PWR_FLAGs mark rails whose source KiCad cannot see as a power output (XT60, regulator outputs). Keep them."
 		(exclude_from_sim no)
 		(at 25.4 238.76 0)
 		(effects
@@ -236,7 +236,7 @@
 		)
 		(uuid "f1d2ec74-7318-4485-8ce7-f7afa436fc6a")
 	)
-	(text "VPH_A/B/C, VBUS, TEMP_FET_HS/LS, TEMP_MOTOR: MCU ADC pins assigned, sensing circuits not yet added."
+	(text "VPH_A/B/C, VBUS, VBUS_FAST, TEMP_FET_HS/LS, TEMP_MOTOR: dividers and NTC circuits are on the Sensing sheet."
 		(exclude_from_sim no)
 		(at 25.4 217.17 0)
 		(effects
@@ -247,7 +247,7 @@
 		)
 		(uuid "f997f2a8-f904-4296-9464-760c7abd2391")
 	)
-	(text "Still to add (see docs/power-stage.md): input TVS, bulk electrolytic, anti-spark connector, voltage dividers."
+	(text "Input protection: TVS D10 at the XT60, LM5069 hot-swap U13 + Q8, bus RC damper, hardware OV trip (VBUS_FAST). See README N46."
 		(exclude_from_sim no)
 		(at 25.4 224.79 0)
 		(effects

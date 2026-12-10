@@ -15,7 +15,7 @@ Nexus_drive/
 ├── hardware/                     KiCad 10 project (open nexus_drive.kicad_pro)
 │   ├── nexus_drive.kicad_pro     Project file
 │   ├── nexus_drive.kicad_sch     Root schematic sheet
-│   ├── power_input.kicad_sch     XT60 input, TVS, bulk capacitors, +12 V / +5 V / +3.3 V supplies
+│   ├── power_input.kicad_sch     XT60 input, TVS, LM5069 hot-swap, bus damper, +12 V / +5 V / +3.3 V supplies
 │   ├── bulk_capacitance.kicad_sch  DC-link ceramic bank (36 × 4.7 µF 100 V)
 │   ├── gate_driver.kicad_sch     DRV8353S gate driver and support parts
 │   ├── h_bridge.kicad_sch        One half-bridge (MOSFETs, shunt, phase output), used 3× for phases A/B/C
@@ -62,20 +62,14 @@ These are the intended targets. Values still marked **TBD** will be filled in as
 | Gate driver | TI DRV8353S (SPI-configured, integrated current-sense amplifiers) |
 | MOSFETs | 6 × onsemi FDMT80080DC (80 V, 1.35 mΩ) |
 | Current sensing | 3 low-side shunts (value TBD) |
-| Overvoltage protection | Input TVS, bulk capacitor, 100 V ceramic DC-link bank, anti-spark connector |
+| Overvoltage protection | Input TVS, on-board hot-swap inrush limiter (LM5069 + 100 V FET), 100 V ceramic DC-link bank with RC damper, hardware OV comparator trip. No tall capacitors (N46). |
 | Encoder interface | 3 × SPI: on-board MA702GQ magnetic encoder, 2 external connectors |
 | Communication | CAN-FD (TCAN1042GV), daisy chain through J3 (6-pin JST-PH: bus in + bus out), Bluetooth (BM78) |
 | Board dimensions | Ø90 mm round with a flat edge on the gearbox side, 4 × M3 mounting holes (see [PCB plan](#pcb-plan-new-board)) |
 
 ### Note: bulk capacitance on the battery bus
 
-The power stage in this repo has **no bulk / DC-link capacitor bank yet**. It is owned by another team member and must be added before the board is built. The reference design (moteus x1) uses 36 × 4.7 µF 100 V ceramics. A **bulk electrolytic (or tantalum) capacitor** at the power input may also be needed. Reasons:
-
-- **Hot-plug ringing:** a bank of only ceramics has very low ESR. Together with the battery cable's inductance, it can ring up to ~2× the battery voltage when the battery is plugged in (~100 V on a 50.4 V pack), above the 80 V MOSFET rating. An electrolytic's higher ESR (≈ 0.05–0.1 Ω) damps this ringing.
-- **Ceramics lose capacitance under DC bias:** 100 V X7R ceramics keep only about 30–50 % of their rated value at 50 V, so the real bus capacitance is much lower than the printed value.
-- **Regen and load steps:** a larger capacitor absorbs some regenerative braking energy and supplies current during fast load changes, reducing bus voltage swings.
-
-Guidance: rated **80 V or higher** (63 V is the bare minimum), capacitance several times the effective ceramic bank (e.g. 330–470 µF total), ESR ≈ 0.05–0.1 Ω, placed between the input connector and the half-bridges. **Tantalum is not recommended at this voltage:** tantalums need ~2× voltage derating (a >100 V part is hard to find), and they tend to fail short-circuit, which is a fire risk on a stiff 12S3P pack. Aluminium electrolytic or hybrid polymer is the safer choice. See [docs/power-stage.md](docs/power-stage.md) for the full overvoltage-protection requirements.
+*Updated 10 Dec 2026 (N46).* The board has **no tall bulk capacitors**; the lead ruled them out for the housing. The bus is the 36 × 4.7 µF 100 V ceramic bank (as on moteus x1) plus an RC damper (R67 + 8 × 10 µF). The hot-plug ringing that bulk electrolytics used to damp is now prevented by an on-board **hot-swap inrush limiter** (U13 LM5069 + Q8), which charges the bus slowly. See N46 in the 9 Dec review for the design and the remaining steps. Ceramics lose 50–70 % of their capacitance at 50 V, so the real bus capacitance is only about 100 µF.
 
 ## Schematic review (23 Nov 2026)
 
@@ -117,7 +111,7 @@ This review covers the schematic at commit `200ccbd`. It was checked against the
 - [x] **N12 (rest):** accepted for the prototype (30 Nov): a hard short on an encoder cable may reset the MCU before F1/F2 trip. A separate encoder supply can be added in a later revision.
 - [x] **D7:** Nexperia PESD5V0S1BA,115 (SOD-323). See `hardware/comms-mcu-review.md`.
 - [x] **N9:** the DRV8353S gain is set over SPI, so it is a firmware setting: start at gain 20 (±140 A) for bring-up, gain 40 (±70 A) once the motor currents are known.
-- [ ] **N10 and N13 are carried over and still open:** gate-drive budget against PWM frequency; thermal design for the over-spec rating.
+- [x] **N10 and N13 are carried over and still open:** *N10 decided 10 Dec, see below.* gate-drive budget against PWM frequency; thermal design for the over-spec rating.
 
 ### 🟡 Housekeeping
 - [x] **N8:** superseded. J1 and the HC-05 are replaced by an on-board BM78 (U10).
@@ -217,7 +211,7 @@ This review covers `main` at commit `8c09fce`, which includes the merged `comms/
 - [x] **N31 (update):** Analog Devices lists the MAX17760 (U7) at **4.5–76 V, 300 mA**. The estimated load is about 60 mA of gate drive plus the +5 V rail (≈ 130–330 mA at 5 V, about 70–160 mA at 12 V), so roughly **130–220 mA of 300 mA**. That's OK. Change U8/U9 to TPS629206 (same footprint) for regulator headroom, but don't plan more than about 0.4 A on +5 V without upgrading U7. Measure the rail currents on the first board. *Done 2 Dec:* U8 (+5 V) → TPS629206DRLR. U9 (+3.3 V) stays TPS629203 (electrical lead, on a call on 2 Dec).
 - [x] **N37: part numbers.** 111 parts have no MPN field, including U1, U2, U6, FL1 (the value has it), J3, J5, D1, D7, F1/F2 and C83/C84 (N28). Fill them in before the BOM is made. C20's "MF-CAP-0402-1uF" also needs a real part rated at least 6.3 V. *Done 2 Dec:* every BOM part now has an MPN (only test pads, solder jumpers and wire pads have none). C20 → GRM155R61E105KA12D (25 V). Stock-check fixes: C38 → 22 µF 25 V 1210 ceramic (GRM32ER71E226KE15L, same part as C78/C81/C82), C24–C26 → KEMET C1812C104K1RACTU, L2 → Sunlord SWPA6028S101MT, U2 → TCAN1042GVDRQ1, C83/C84 → EEE-FK1K101P. Recheck stock for C24–C26, L2 and C83/C84 at LCSC.
 - [ ] **N38: rotor encoder resolution.** The MA702 is the entry-level MagAlpha part. For smooth low-speed torque on a humanoid joint, compare it with the higher-resolution MagAlpha parts in the same 3 × 3 mm QFN family (for example MA730), and check pin compatibility before changing. The decision can wait until bring-up, as long as the footprint stays the same.
-- [ ] **N10 and N13 (carried over):** the gate-drive budget against PWM frequency, and the thermal path. The FDMT80080DC is a Dual Cool part: give the FETs a top-side thermal pad to the actuator housing, as moteus x1 assumes a heatsink. Plan this in the mech CAD now. *2 Dec:* thermal path planned with mech (housing presses on the FET tops through a 0.5 mm insulating gap pad); loss estimate in `docs/power-stage.md`. The gate-drive budget is still open.
+- [x] **N10 and N13 (carried over):** *N10 decided 10 Dec, see below.* the gate-drive budget against PWM frequency, and the thermal path. The FDMT80080DC is a Dual Cool part: give the FETs a top-side thermal pad to the actuator housing, as moteus x1 assumes a heatsink. Plan this in the mech CAD now. *2 Dec:* thermal path planned with mech (housing presses on the FET tops through a 0.5 mm insulating gap pad); loss estimate in `docs/power-stage.md`. The gate-drive budget is still open.
 
 ### 🟡 Housekeeping
 - [x] **N34:** D11's value is still "US1B", but its MPN is STPS1H100A. *Done 2 Dec:* value set to STPS1H100A (a Schottky suits the 5 V bench-input OR diode).
@@ -243,7 +237,7 @@ This review covers `main` at commit `12392bc`. It checks the 2 Dec fixes against
 - **Heat estimate** in `docs/power-stage.md`: recalculated. Conduction 3 × 20² × 2.16 mΩ ≈ 2.6 W, and switching ≈ 4.3 W at 30 kHz, both match.
 
 ### 🟠 Fix before ordering parts
-- [ ] **N41: C83/C84 part numbers don't match.** The schematic MPN is KNSCHA **RVT100UF80V167RV0112**, but the 2 Dec note on N37 says Panasonic **EEE-FK1K101P**. Pick one, use it in both places, and check that its ESR is in the 0.2–0.4 Ω range from N28. That ESR is what damps hot-plug ringing.
+- [x] **N41: C83/C84 part numbers don't match.** *Closed 10 Dec: C83/C84 removed (N46).* The schematic MPN is KNSCHA **RVT100UF80V167RV0112**, but the 2 Dec note on N37 says Panasonic **EEE-FK1K101P**. Pick one, use it in both places, and check that its ESR is in the 0.2–0.4 Ω range from N28. That ESR is what damps hot-plug ringing.
 
 ### 🟡 During routing
 - [ ] **N26 (still open):** the GND–GNDPWR tie NT8 is still under U5, away from the power input. Decide it now that placement is fixed: move the tie, or route the U7 output-capacitor return so it doesn't pass through NT8.
@@ -252,7 +246,7 @@ This review covers `main` at commit `12392bc`. It checks the 2 Dec fixes against
 ### 🟡 Firmware and bring-up
 - [ ] **N43: break state.** U5 is wired for 6-input PWM (INHx/INLx on separate TIM1 outputs). "All low sides on" in a TIM1 break therefore needs OISxN = 1 and OISx = 0 with OSSI set. Test it on the bench with the motor shorted at low voltage.
 - [ ] **N29 (still open):** U9 stays 0.3 A. Measure the +3.3 V current with both external encoders connected.
-- [ ] **N10 (still open):** the gate-drive budget at the chosen PWM frequency (Qg × 6 × f against the DRV8353 charge-pump and VGLS limits).
+- [x] **N10:** *decided 10 Dec, see below.* The gate-drive budget at the chosen PWM frequency (Qg × 6 × f against the DRV8353 charge-pump and VGLS limits).
 - [ ] **N38 and N19:** unchanged.
 
 ## Schematic review (9 Dec 2026): full pass, moteus comparison, SMD-only bulk capacitors
@@ -284,7 +278,7 @@ This review covers the schematic on `main` at `c1c93da`. The schematic has not c
 - **Sensing:** the bus and phase dividers (÷22.2, 73 V full scale), VBUS_FAST (τ 4.5 µs), the FET and motor NTCs, and the brake-chopper input pull-down are correct.
 
 ### 🔴 Decide before the next PCB step
-- [ ] **N46: bulk capacitors, SMD only.** C83/C84 are already SMD parts (CP_Elec_10x10.5), but they stand **10.5 mm tall**. No 80 V electrolytic or hybrid-polymer capacitor is much lower. So "SMD only" in practice means **ceramics only**, as on moteus. The team's hot-plug model was re-run without C83/C84. It reproduces the team's ngspice results: case B gives 81.6 V / 86.4 V.
+- [x] **N46: bulk capacitors, SMD only.** *Decided 10 Dec: flat parts only, options 2 + 3 together. See "N46 decision" below.* C83/C84 are already SMD parts (CP_Elec_10x10.5), but they stand **10.5 mm tall**. No 80 V electrolytic or hybrid-polymer capacitor is much lower. So "SMD only" in practice means **ceramics only**, as on moteus. The team's hot-plug model was re-run without C83/C84. It reproduces the team's ngspice results: case B gives 81.6 V / 86.4 V.
 
   | Bus option (battery hot-plugged, no precharge) | Peak, 0.5 µH lead | Peak, 1 µH lead | Height |
   |---|---|---|---|
@@ -306,15 +300,43 @@ This review covers the schematic on `main` at `c1c93da`. The schematic has not c
   3. **Ceramics only, with an on-board inrush limiter.** Add a hot-swap controller and a series FET. This makes hot-plug safe, but it costs board area and adds about 1.4 mΩ in the 62 A path. Only worth it if hot-plugging can't be ruled out.
 
 ### 🟠 Fix before ordering parts
-- [ ] **N44: no bulk capacitor on VM.** TI asks for 0.1 µF **plus ≥ 10 µF local** between VM (pin 3) and GND (Table 21: CVM1, CVM2). U5 has only C19 (0.1 µF). The nearest bulk capacitor on +12 V is C38, next to U7, about 33 mm away. Gate-drive current (≈ 35 mA average at 30 kHz, with ampere-level edges) comes from VM. Add a second 22 µF 25 V 1210 next to pin 3, the same part as C38 (GRM32ER71E226KE15L), returned to pin 39.
-- [ ] **N45: U7's feedback and EXTVCC return to the wrong ground.** U7 (MAX17760) grounds to GNDPWR (pins 2, 10, 11, EP), but R50 (FB divider bottom) and C80 (EXTVCC) go to **GND**. U7 then regulates against a ground on the other side of NT8, and every GND–GNDPWR voltage difference appears at FB. Move R50 pin 2 and C80 pin 2 to GNDPWR. N26 named C80 in its original text; this closes that part.
-- [ ] **N41 (still open):** C83/C84 MPNs. It becomes moot if N46 removes them.
+- [x] **N44: no bulk capacitor on VM.** TI asks for 0.1 µF **plus ≥ 10 µF local** between VM (pin 3) and GND (Table 21: CVM1, CVM2). U5 has only C19 (0.1 µF). The nearest bulk capacitor on +12 V is C38, next to U7, about 33 mm away. Gate-drive current (≈ 35 mA average at 30 kHz, with ampere-level edges) comes from VM. Add a second 22 µF 25 V 1210 next to pin 3, the same part as C38 (GRM32ER71E226KE15L), returned to pin 39. *Done 9 Dec (schematic):* added **C91** (22 µF 25 V 1210, GRM32ER71E226KE15L) on +12V/GNDPWR beside C19. C38 changed from the old polarised symbol to a plain ceramic one, to match its MPN. **PCB:** run *Update PCB from Schematic* and place C91 next to U5 pin 3.
+- [x] **N45: U7's feedback and EXTVCC return to the wrong ground.** U7 (MAX17760) grounds to GNDPWR (pins 2, 10, 11, EP), but R50 (FB divider bottom) and C80 (EXTVCC) go to **GND**. U7 then regulates against a ground on the other side of NT8, and every GND–GNDPWR voltage difference appears at FB. Move R50 pin 2 and C80 pin 2 to GNDPWR. N26 named C80 in its original text; this closes that part. *Done 9 Dec (schematic):* R50 pin 2 and C80 pin 2 are now on GNDPWR. C81 (U7 output cap) shared the same ground symbol and moved with them. That is also correct, because a buck's output cap belongs in U7's own power-ground loop. **PCB:** update from schematic; these three pads now go to the GNDPWR side of NT8.
+- [x] **N41:** moot, C83/C84 removed (N46).
 
 ### 🟡 Worth doing
-- [ ] **N47: VREF from the clean rail.** VREF (pin 24) is on `+3V`, but the ADC reference is `+3VA` (after FB1). The CSA zero sits at VREF/2, so +3V noise appears on all three current readings. Moving VREF and C18 to `+3VA` makes them ratiometric with the ADC. Firmware offset calibration covers the DC part either way.
-- [ ] **N48: optional gate footprints.** `docs/power-stage.md` lists optional 0 Ω series gate resistors and 10–100 kΩ gate pull-downs, but neither is in the schematic. With IDRIVE they aren't required. Six 0402 0 Ω footprints are cheap insurance if ringing needs slowing on the first board. Decide now, before the gates are routed.
-- [ ] **N10 (still open), PWM frequency:** the FDMT80080DC has Qg 195 nC, so 30 kHz means ≈ 35 mA of gate drive and 4.3 W of switching loss, the largest loss in the stage. mjbots' hardware table lists the moteus x1's default PWM as **15 kHz**. Plan bring-up at 15–20 kHz and raise it only if current ripple or noise needs it.
-- [ ] **N49: README spec table.** It lists an "anti-spark connector", but XT60PW-M is not anti-spark. Replace it with "inrush handled by PDB precharge" (and the N46 rules).
+- [x] **N47: VREF from the clean rail.** VREF (pin 24) is on `+3V`, but the ADC reference is `+3VA` (after FB1). The CSA zero sits at VREF/2, so +3V noise appears on all three current readings. Moving VREF and C18 to `+3VA` makes them ratiometric with the ADC. Firmware offset calibration covers the DC part either way. *Done 9 Dec (schematic):* U5 pin 24 and C18 are on +3VA. The nFAULT/SDO pull-ups stay on +3V. **PCB:** update from schematic.
+- [x] **N48: optional gate footprints.** *Not needed (team, 10 Dec): IDRIVE sets the edges.* `docs/power-stage.md` lists optional 0 Ω series gate resistors and 10–100 kΩ gate pull-downs, but neither is in the schematic. With IDRIVE they aren't required. Six 0402 0 Ω footprints are cheap insurance if ringing needs slowing on the first board. Decide now, before the gates are routed.
+- [x] **N10, PWM frequency: decided 10 Dec: bring-up at 15–20 kHz**, raise only if ripple or noise needs it (≈ 18–23 mA gate drive, about half the 30 kHz switching loss). the FDMT80080DC has Qg 195 nC, so 30 kHz means ≈ 35 mA of gate drive and 4.3 W of switching loss, the largest loss in the stage. mjbots' hardware table lists the moteus x1's default PWM as **15 kHz**. Plan bring-up at 15–20 kHz and raise it only if current ripple or noise needs it.
+- [x] **N49: README spec table.** It lists an "anti-spark connector", but XT60PW-M is not anti-spark. Replace it with "inrush handled by PDB precharge" (and the N46 rules). *Done 9 Dec.*
+
+### N46 decision (10 Dec 2026): flat parts only + on-board hot-swap
+
+The lead wants no tall capacitors. C83/C84 are **removed**. Two things replace them on the `Power Input` sheet (A3 now, new block on the right half):
+
+1. **Hot-swap inrush limiter.** U13 **LM5069MM-2** (TI, 9–80 V, 100 V abs max, auto-retry, LCSC C111822) driving Q8 **PSMN2R3-100SSE** (Nexperia, 100 V, 2.3 mΩ, LFPAK88, made for hot-swap: 33 A at 50 V for 1 ms). The XT60 (J4) and TVS D10 are now on a new net **VBAT_IN**; the board bus **V+** only connects through Q8. When the battery is plugged in, Q8 is off, so the ceramic bank never sees the step and can't ring. Q8 then charges V+ slowly.
+   | Setting | Part | Value |
+   |---|---|---|
+   | Start-up slew (dv/dt method) | C94 3.3 nF 100 V C0G + R63 1 k | 16 µA / 3.3 nF ≈ 4.8 V/ms → 0 to 50 V in ≈ 10 ms, ≈ 1.2 A inrush, ≈ 0.3 J in Q8 |
+   | Current limit | R61 1 mΩ 2512 (Kelvin) | 55 mV → 55 A (48.5–61.5 A) |
+   | Circuit breaker (fast short trip) | same | 105 mV → 105 A, ≈ 1 µs |
+   | Power limit (during faults) | R62 24.9 k | ≈ 250 W at Vds 50 V |
+   | Fault timer | C93 22 nF | ≈ 1 ms, then retry at 0.5 % duty |
+   | UVLO / OVLO | R64 191 k / R65 10.7 k / R66 8.06 k | on > 32 V, off < 28 V; off > 65 V |
+   | VIN bypass | C92 0.1 µF 100 V | placed at R61's input, not at U13 (TI layout note) |
+
+   PGD (U13 pin 8) is left unconnected. Regen still flows back to the battery: through Q8 when on, through its body diode when off. Cost: ≈ 3.3 mΩ more in the battery path (≈ 1.3 W at 20 A, ≈ 5 W at 40 A).
+2. **Bus RC damper.** R67 0.1 Ω 2512 in series with C95–C102 (8 × 10 µF 100 V X7S 1210) from V+ to GNDPWR. It damps the battery-lead / ceramic-bank resonance (≈ 1 µH with ≈ 100 µF gives ≈ 15–20 kHz, right at the PWM frequency).
+
+Everything is ≤ 2.5 mm tall. The PDB precharge is no longer required for safety, but it does no harm.
+
+**Still to do:**
+- [ ] **PCB (power owner): Update PCB from Schematic.** Removed: C83, C84. Added: U13, Q8, R61–R67, C91–C102. Net changes: J4 +, D10, C92, R61, R64 and U13 pin 2 → `VBAT_IN`; R50, C80, C81 → `GNDPWR` (N45); U5 pin 24 and C18 → `+3VA` (N47).
+- [ ] **PCB placement:** J4 → D10 → R61 → Q8 → bus, in a short straight line. C92 at R61's input pad. U13 within about 10 mm of R61 and Q8. R61 sensed with **Kelvin traces** to U13 pins 2 (VIN) and 1 (SENSE). The small grounds of U13 (R62, C93, C94, R66) join at U13 pin 5, then one via to GNDPWR. C91 next to U5 pin 3 (N44). The damper next to the ceramic bank, with a short V+/GNDPWR loop.
+- [ ] **PCB copper:** VBAT_IN and the R61/Q8 path need the same width as the main bus (outer layers plus inner planes, via strips). Give the Q8 drain tab at least about 1.5 cm² of copper with thermal vias. R61 dissipates about 1.6 W at 40 A.
+- [ ] **Simulation (comms/MCU owner, next task):** (a) hot-plug: VBAT_IN peak with a 0.5 and a 1 µH lead, with only C92 + D10 at the input; it must stay well under 100 V. (b) Start-up: the V+ ramp, Q8 power and energy against its SOA. (c) A short on V+: breaker trip, TVS clamp when Q8 opens, Q8 SOA during retries. (d) Damper: bus impedance (AC sweep) and R67 ripple power at 15–20 kHz PWM. (e) Regen with the battery disconnected and only ≈ 100 µF on the bus: VBUS_FAST trip timing (N36). TI publishes a PSpice model of the LM5069; ngspice may need a simple behavioural version.
+- [ ] **BOM:** confirm LCSC stock for PSMN2R3-100SSEJ (fallback: PSMN4R8-100BSE, D2PAK, LCSC C478006, 4.8 mΩ, ≈ 4.5 mm tall), CRF2512-FZ-R001ELF and GRM32EC72A106KE05L.
+- [ ] **Firmware:** limit the battery current to about 40 A, so U13's 48.5 A minimum current limit never trips during normal driving.
 
 ### Compared with moteus x1
 
@@ -326,7 +348,7 @@ This review covers the schematic on `main` at `c1c93da`. The schematic has not c
 | Bus protection | low-ESR ceramics, external precharge, firmware OV fault and flux braking | same, plus a **hardware** OV comparator trip (VBUS_FAST → TIM1 break) and a brake-chopper footprint |
 | Encoders | on-board AS5047P; aux ports with SPI, I²C, UART, quadrature, Hall, sin/cos, BiSS-C, RS422 | on-board MA702, 2 × external SPI only |
 | Extras | none of these | Bluetooth (BM78), FET HS/LS NTCs, phase-voltage sense |
-| Default PWM | 15 kHz | 30 kHz planned (N10) |
+| Default PWM | 15 kHz | 15–20 kHz (N10, decided 10 Dec) |
 
 On paper, the electrical design matches moteus x1 and adds protection. Whether it performs at that level depends on the parts that aren't proven yet: the PCB copper (phase and source paths, see the PCB review), the thermal path through the housing, and the firmware (FOC tuning, flux braking, fault handling), which is the most mature part of moteus.
 
@@ -348,15 +370,15 @@ This review covers the placement on `main` at commit `12392bc`. It was checked a
 - [x] **P1: cable exit side.** *Decided 7 Dec: the connectors stay on the left edge and the mech team builds the housing's cable exit around the board. J3, J4 and J5 can be routed as placed.* The guide drawing ("Ø15 cable notch in housing", at about x = +46) and the PCB plan put the housing's cable notch on the **gearbox side (+X, the flat)**. J4 (XT60), J3 (CAN) and J5 (encoders/NTC) are all on the **left edge (x ≈ −22 to −37)**, about 80 mm away. The 3 Dec notes say "all cables on the left edge", but no mech decision moving the notch is recorded. "Lessons from the first layout" says not to place edge connectors until the cable exits are confirmed. Confirm the exit side with mech. If the notch stays at +X, the connectors have to move before routing.
 
 ### 🟠 Fix during placement and routing
-- [ ] **P2: U5 decoupling.** C18–C23 are 5–8 mm from U5's centre, about 4–6 mm from the pins. Move the VM, VCP, CPH/CPL, VGLS and DVDD capacitors to within about 1–2 mm of their pins. There's free space either side of U5.
+- [x] **P2: U5 decoupling.** C18–C23 are 5–8 mm from U5's centre, about 4–6 mm from the pins. Move the VM, VCP, CPH/CPL, VGLS and DVDD capacitors to within about 1–2 mm of their pins. There's free space either side of U5. *Done 6 Dec* (commit a9606f5). The new C91 (N44) also goes beside pin 3.
 - [ ] **P3: current-sense routing.** The Kelvin traces run about 32 mm from the shunts (y = +29.5) to U5 (y = −3). Route each SNx/SPx pair together on an inner layer next to the GND plane, away from the SHx switch nodes and the gate traces.
 - [ ] **P4: gate routing.** The gate traces run about 12–25 mm from U5 to Q1–Q6. Run each gate trace next to its return (SHx for the high side, GNDPWR for the low side), with the gate resistors at the FETs.
 - [ ] **P5: motor sensor lead.** The guide drawing shows the motor's sensor header at about (+21, +20), but J5 is at about (−34, −20). The Hall/NTC lead has to cross the whole board. Check its length and routing with mech, and keep it away from the phase leads.
-- [ ] **P6: input to bridges.** C83/C84 are 12–22 mm from the bridges. That's acceptable because C39–C74 carry the ripple, but give the J4 → C83/C84 → bridge path wide copper on both outer layers, plus via strips into the inner planes.
+- [ ] **P6: input to bridges.** *10 Dec: C83/C84 are gone; the path is now J4 → R61 → Q8 (hot-swap, N46) → bus.* Give the J4 → R61/Q8 → bridge path wide copper on both outer layers, plus via strips into the inner planes.
 
 ### 🟡 Before ordering the board
 - [ ] **P7: silkscreen.** DRC shows 245 silkscreen warnings. The "J5 ENC / NTC" label sits on top of U10, and the shunt and phase-pad labels overlap (they read "R1X4").
-- [ ] **P8: antenna inside the housing.** The housing flange is Ø93 mm around the Ø90 mm board, so the BM78 antenna sits inside metal. This is linked to the open question on the cover material. Test the range on the first board with the housing closed.
+- [ ] **P8: antenna inside the housing.** The housing flange is Ø93 mm around the Ø90 mm board, so the BM78 antenna sits inside metal. The cover is plastic (lead, 2 Dec), so only the flange is metal. Test the range on the first board with the housing closed.
 
 ## PCB plan (new board)
 
@@ -414,7 +436,7 @@ Good decisions worth reusing, but only after checking them against the new outli
      - **U8:** its input cap is at VIN.
 4. Route power and ground planes first, then the gate drive and current sense, then the signals.
    - **Layout split (3 Dec):** only one person edits `nexus_drive.kicad_pcb` at a time, because it can't be merged.
-     - **Power owner:** FETs, shunts and Kelvin ties, the DC-link caps (C83/C84 and C39–C74), C24–C26, gate resistors and diodes, the DRV8353 and its caps, U7 12 V buck, brake chopper, XT60.
+     - **Power owner:** FETs, shunts and Kelvin ties, the DC-link caps (C39–C74), the hot-swap U13/Q8/R61 and the damper R67/C95–C102, C24–C26, gate resistors and diodes, the DRV8353 and its caps, U7 12 V buck, brake chopper, XT60.
      - **Comms/MCU owner:** MCU, CAN, encoders, BM78, U8/U9 bucks, sensing, LEDs.
    - **Fixed for everyone:**
      - the Ø90 outline and H1–H4;
@@ -429,7 +451,7 @@ Good decisions worth reusing, but only after checking them against the new outli
 5. DRC, schematic parity and a review before ordering.
 
 ### Open questions for the mech team
-- The final spring envelope, the cover material over the antenna, and the external encoder positions and cable lengths.
+- The final spring envelope and the external encoder positions and cable lengths.
 
 ## Getting started
 

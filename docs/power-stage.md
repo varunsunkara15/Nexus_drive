@@ -44,9 +44,9 @@ Notes:
 | Item | Placement | Spec / guidance | Purpose |
 |---|---|---|---|
 | **TVS diode** | At the power input | Standoff 51–54 V (above 50.4 V), e.g. SMBJ51 / SMCJ54 class. **Check its clamping voltage at the expected surge current against the 80 V MOSFET rating** | Clamps hot-plug, load-dump and fault-clearing spikes |
-| **Bulk (buffer) capacitor** | At the power input, between connector and bridge | Electrolytic or polymer, **63 V minimum, 80 V preferred**, capacitance several times the ceramic bank, ESR ≈ 0.05–0.1 Ω | Damps hot-plug LC ringing (all-ceramic banks ring to ~2× the battery voltage); absorbs some regen |
+| **Inrush limiter + bus damper** (replaces the bulk capacitor, N46) | Between XT60 and the bus | LM5069 hot-swap (U13) + 100 V FET (Q8), dv/dt start-up ≈ 10 ms; RC damper 0.1 Ω + 8 × 10 µF. No tall capacitors | Stops hot-plug ringing by charging the ceramic bank slowly; damps the lead/bank resonance |
 | **Ceramic DC-link bank** | Tight against each half-bridge | **100 V X7R**, e.g. moteus uses 36 × 4.7 µF (169 µF nominal) plus 0.1 µF, 100 V on each leg | Supplies switching current; keeps switching spikes small |
-| **Anti-spark connector** | Battery input | XT90-S / AS150 or a precharge circuit | Limits inrush and hot-plug ringing at the source |
+| **Anti-spark connector / precharge** | Battery input | Not required since the on-board hot-swap (N46); the PDB precharge does no harm | Limits inrush at the source |
 
 Also:
 - Firmware overvoltage limit around 52–54 V, with regen-current limiting.
@@ -148,9 +148,9 @@ Deliberately not changed yet: the 0.5 mΩ shunt (still TBD, see Sensing), and no
 ## Open items
 
 - [ ] Motor continuous and peak phase current → shunt value and thermal design
-- [ ] PWM frequency → check gate-driver supply current and switching loss
+- [x] PWM frequency → 15–20 kHz for bring-up (N10, 10 Dec)
 - [ ] Final TVS part, checked against the MOSFET rating
-- [ ] Bulk capacitor part (value, voltage, ESR, ripple-current rating)
+- [x] Bulk capacitor → none; hot-swap + RC damper instead (N46, 10 Dec)
 - [ ] Brake chopper: yes or no
 
 ## Reference designs
