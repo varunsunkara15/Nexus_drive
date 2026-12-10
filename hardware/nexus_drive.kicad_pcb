@@ -10118,6 +10118,120 @@
 			)
 		)
 	)
+	(footprint "nexus_drive:EncoderBoard_Stacked_View"
+		(layer "F.Cu")
+		(uuid "7ab193f3-8747-4ed8-9979-63445520c949")
+		(at 215 100)
+		(property "Reference" "ENC1"
+			(at 0 0 0)
+			(layer "Dwgs.User")
+			(hide yes)
+			(uuid "e439d59d-e54d-423b-803f-534d1957f7ba")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Encoder board (separate PCB, view only)"
+			(at 0 0 0)
+			(layer "Dwgs.User")
+			(hide yes)
+			(uuid "7f8db326-dedb-46c6-b0e1-970fa3e9e78f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "82598dca-e3a5-4c0a-bd6a-9125e32ace39")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "64363a08-8bc8-44d8-aba1-196426c022d6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -19.4 -7)
+			(end 18.6 -7)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(layer "Dwgs.User")
+			(uuid "ef88f359-52cd-47d7-9867-78795e1262a7")
+		)
+		(fp_line
+			(start -19.4 6)
+			(end -19.4 -7)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(layer "Dwgs.User")
+			(uuid "656307f0-a860-4424-b5b6-28666be81c15")
+		)
+		(fp_line
+			(start 18.6 -7)
+			(end 18.6 6)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(layer "Dwgs.User")
+			(uuid "a1744e4b-3d1f-4dcb-b7e4-74811385481a")
+		)
+		(fp_line
+			(start 18.6 6)
+			(end -19.4 6)
+			(stroke
+				(width 0.3)
+				(type default)
+			)
+			(layer "Dwgs.User")
+			(uuid "ad2c24ce-49a3-4fb7-b9bf-931f215913a0")
+		)
+		(fp_text user "ENCODER BOARD above (gap 10 mm, placeholder)"
+			(at 0 -8.5 0)
+			(layer "Dwgs.User")
+			(uuid "35affb77-4fb3-4fec-b215-2bec9a7e1df7")
+			(effects
+				(font
+					(size 1.2 1.2)
+					(thickness 0.18)
+				)
+			)
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/encoder_board/encoder_board.step"
+			(offset
+				(xyz 0 0 10)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "7c3ab968-be77-4f16-8bc9-3220a7cce9ba")
@@ -23002,6 +23116,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -24133,6 +24248,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -26672,6 +26788,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -27581,6 +27698,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -27761,6 +27879,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -32523,6 +32642,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -34623,6 +34743,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -39842,6 +39963,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -46777,6 +46899,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
