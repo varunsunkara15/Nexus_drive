@@ -89,6 +89,7 @@ Older reviews and their closed items are in [docs/review-history.md](docs/review
 - [ ] **N42:** route `BRAKE_PWM` over a solid ground plane from PB0 to U12; U12 stays next to Q7.
 - [ ] **N26:** confirm on the PCB that no switching current crosses NT8. U7 is now fully on GNDPWR (N45), so this should be closed after routing.
 - [ ] **P9–P11** (leftover vias at X1/X3, D6 height, damper sizing): see the [PCB review](#pcb-review-12-dec-2026). P9 must be done before ordering.
+- [ ] **N50, N51, P12** (two CAN connectors like ODrive S1, termination switch, back-side clearance with mech): see [Requests from the lead](#requests-from-the-lead-12-dec-2026).
 
 **Team / system**
 - [ ] **Precharge rule (N46):** the lead confirms it, and the PDB owner makes sure the precharge is always used. See [Power-up rule](#power-up-rule-always-precharge-never-hot-plug).
@@ -137,6 +138,27 @@ The motor shaft (Ø20 mm) now passes through the board, and the rotor encoder si
   - [ ] **S3:** Gate traces now run up to about 35 mm, from U5 to leg A. Route them as tight gate/return pairs, with the GH/GL and SH/SL Kelvin pairs on an inner layer around the bottom of the hole.
   - [ ] **S4:** C78 (+5 V) and C82 (+3.3 V) output caps are now 8–11 mm from U8/U9. Move them back when the left side is routed, or add a small cap at each buck output.
   - [ ] **S5:** `sim/run_sims.py` has the TVS diode reversed: anode on V+, so it conducts all the time. Fix it before simulation item (b).
+
+## Requests from the lead (12 Dec 2026)
+
+These come from the project lead after the 12 Dec review. Item numbers continue from N49 and P11.
+
+- [ ] **N50: CAN on two connectors, like ODrive S1.**
+  - **Now:** J3 is one JST PH 6-pin (2.0 mm) carrying CAN in and out. Pins 1–3 and 4–6 are the same CANH, CANL and GND, so both cables crimp into one housing.
+  - **Wanted:** **two JST GH 4-pin connectors (SM04B-GHS-TB), one for CAN in and one for CAN out**, the same as the two CAN headers on the ODrive S1. Wire them 1:1 on the board with the same pinout, so every cable in the chain is identical. GH also has a locking latch, which suits a vibrating robot.
+  - Use the ODrive S1 CAN pinout (from the drawing in the S1 datasheet), so the existing ODrive CAN harness can be reused when the drivers replace the S1s.
+  - ODrive's documentation describes the S1's CAN GND pin as not connected inside the drive. Ours ties it to board GND. Check the S1 datasheet, decide which you want, and note why.
+- [ ] **N51: CAN termination on a switch, not a solder jumper.**
+  - **Now:** R3 (120 Ω) is switched by JP2, a solder jumper that is open by default, on the back next to J3. The two drivers at the ends of the bus need it bridged with solder.
+  - **Wanted:** a small SMD DIP or slide switch in place of JP2, in series with R3, like the "CAN 120R" DIP switch in ODrive's CAN guide.
+  - Put it where it can be reached with the driver mounted in the actuator, for example at the edge next to the CAN connectors. Confirm access with mech.
+- [ ] **P12: back-side parts, check with mech before routing further.**
+  - **142 of the 236 parts are on the back**, up to about 2.5 mm tall. The tallest are the 1210/1812 capacitors (C24–C26, C78, C81, C82, C91–C99), D10 and FL1. The rest include U1 (MCU), C39–C74 under the FETs, U8/U9 with L1/L3, U2, R61 and the test points.
+  - **Ask mech:**
+    - Which side faces the motor? How much clearance is there under the board between the bosses, including near the shaft and anything that rotates?
+    - Can the board be fitted and removed without back-side parts touching the housing, the bosses or the phase leads?
+    - After assembly, can J2 (SWD), the test points and the termination switch (N51) still be reached?
+  - **If clearance is short:** move the tallest parts to the front, use lower-profile packages, or raise the bosses.
 
 ## PCB review (12 Dec 2026)
 
