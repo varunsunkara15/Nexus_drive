@@ -88,6 +88,7 @@ Older reviews and their closed items are in [docs/review-history.md](docs/review
 - [ ] P3–P7 routing items (current-sense, gates, motor sensor lead, input path, silkscreen): see the [PCB placement review](#pcb-placement-review-4-dec-2026).
 - [ ] **N42:** route `BRAKE_PWM` over a solid ground plane from PB0 to U12; U12 stays next to Q7.
 - [ ] **N26:** confirm on the PCB that no switching current crosses NT8. U7 is now fully on GNDPWR (N45), so this should be closed after routing.
+- [ ] **P9–P11** (leftover vias at X1/X3, D6 height, damper sizing): see the [PCB review](#pcb-review-12-dec-2026). P9 must be done before ordering.
 
 **Team / system**
 - [ ] **Precharge rule (N46):** the lead confirms it, and the PDB owner makes sure the precharge is always used. See [Power-up rule](#power-up-rule-always-precharge-never-hot-plug).
@@ -136,6 +137,34 @@ The motor shaft (Ø20 mm) now passes through the board, and the rotor encoder si
   - [ ] **S3:** Gate traces now run up to about 35 mm, from U5 to leg A. Route them as tight gate/return pairs, with the GH/GL and SH/SL Kelvin pairs on an inner layer around the bottom of the hole.
   - [ ] **S4:** C78 (+5 V) and C82 (+3.3 V) output caps are now 8–11 mm from U8/U9. Move them back when the left side is routed, or add a small cap at each buck output.
   - [ ] **S5:** `sim/run_sims.py` has the TVS diode reversed: anode on V+, so it conducts all the time. Fix it before simulation item (b).
+
+## PCB review (12 Dec 2026)
+
+This review covers `main` at `35f48bb`: the 6–11 Dec work (P2 decoupling, TVS at the XT60, ground planes and power copper, the N46 damper, the shaft through-hole and the stacked encoder board). It was checked with ERC, DRC with schematic parity (`--severity-all`), 3D renders of both sides and the part positions in `nexus_drive.kicad_pcb`. Coordinates are in mm from the motor axis (215, 100), with +Y downward as in KiCad.
+
+**Checks:**
+- **ERC:** 0 errors.
+- **DRC:** 0 errors. Parity is clean apart from the 4 board-only holes. 341 connections are unrouted.
+- **Encoder board:** DRC 0 errors and fully routed. The only warnings are silkscreen.
+
+**Verdict:** good progress, and the rework around the shaft hole is clean. One cleanup (P9) must be done before ordering. The rest is checks.
+
+### ✅ Good
+- **P2 is closed:** C19 and C18 are now 0.9–1.1 mm from their pins, C20 1.3 mm and C23 2.6 mm.
+- **D10 at the XT60:** the clamp loop dropped from 11–16 mm to about 4–5 mm.
+- **In1 ground planes:** GND, plus GNDPWR under the power stage, with a single link at NT8. About 125 pads are fanned out.
+- **P1 is closed:** the connectors stay on the left edge, and mech builds the housing exit around them.
+- **Heat-sink contact area:** it moved with the power stage. Q1–Q6 sit at y +16 / +25.5, clear of the Ø22 mm hole.
+- **Shaft and encoder:** the bridged encoder board puts the MA702 on the axis, with the standoff setting the air gap. The team has already flagged S1–S5.
+
+### 🟠 Fix before ordering
+- [ ] **P9: leftover vias at the phase pads.** When X1 and X3 moved for the shaft hole, 7 stitching vias at y ≈ +36 stayed behind. They now overlap the phase pads' own PTH holes: **0.0 mm hole-to-hole at X3**, and 0.10–0.20 mm at X1. A fab will reject or mis-drill these. KiCad lists them as warnings (local override), so "DRC 0 errors" did not show them. Delete them. They are also unconnected on one layer, so the phase pads' own vias already do the job.
+
+  At the same time, delete the other dangling copper: 5 one-layer vias, (−10.9, −6.5), (−18.0, −5.2), (−17.1, −5.3), (+4.1, −12.2) on GND and (−6.7, +11.1) on GNDPWR, plus a 0.8 mm GNDPWR track stub at (+24.8, +7.4). Run DRC with `--severity-all` before ordering.
+
+### 🟡 Check
+- [ ] **P10: D6 is inside the heat-sink contact area.** It moved between Q4 and Q6, at (+6.3, +25.6). SOD-523 is about 0.6–0.8 mm tall, close to the FET height. Confirm it sits below the FET tops with the gap pad compressed, or cut the gap pad around it.
+- [ ] **P11: damper sizing in simulation (b)/(c).** The damper capacitor (8 × 10 µF) is about half the DC-link bank (36 × 4.7 µF). A parallel RC damper works best when its capacitor is at least as large as the bank's. Use the real capacitance at 50 V from the Murata DC-bias curves, which is often well under half of nominal for 100 V X7R. If the hot-plug peak is still high, add damper capacitors before routing that corner.
 
 ## Latest schematic review (9 Dec 2026)
 
