@@ -1,0 +1,18 @@
+* F1_divider_dc
+Vin vp 0 DC 0
+V33 r33 0 3.3
+R24 vp m 49.9k
+R25 m pin 49.9k
+R26 pin 0 4.7k
+Dhi pin r33 DCL
+Dlo 0 pin DCL
+.model DCL D(IS=1e-12 N=1.5)
+
+.control
+set wr_singlescale
+set wr_vecnames
+dc Vin 0 100 0.1
+let iinj = i(v33)
+wrdata F1_divider_dc.txt v(pin) iinj
+.endc
+.end

@@ -82,6 +82,26 @@ These are the intended targets. Values still marked **TBD** will be filled in as
 
 Older reviews and their closed items are in [docs/review-history.md](docs/review-history.md).
 
+### Open questions for other teams (13 Dec 2026)
+
+**Read this if you are on the mech team or the power side (or their AI assistant).** These questions are not being sent by message; please answer them in the repo or to the comms/MCU owner. Each one says what it blocks.
+
+**For the mech team**
+- [ ] **M1 (S1): shaft-end height and magnet. Blocks the encoder board order.**
+  - **Need:** (1) how far the shaft end sticks out above the main board's top surface, nominal ± tolerance and axial play; (2) confirm a **Ø6 × 1.5 mm, diametrically magnetised N35 or N52** magnet in the shaft's Ø6.1 × 1.5 mm top pocket. The earlier Ø8 × 3 mm magnet does not fit that pocket.
+  - **Why:** the MA702 needs 45–100 mT (30 mT minimum). With the small magnet, that means a magnet-to-chip gap of **≈ 1.5–2.5 mm, best ≈ 2 mm** (estimate: ≈ 61 mT at 2 mm, ≈ 37 mT at 3 mm, ≈ 23 mT at 4 mm, too weak). The gap is set by the M2 standoff under the encoder board, and the J1/J9 stacking header must be the same height, so neither part can be chosen without the shaft height.
+- [ ] **M2 (S2): shaft hole and heat-sink area.** Is a **Ø22 mm hole** enough for the Ø20 mm shaft (runout, bearing, anything rotating near the board)? The heat-sink contact area moved 3 mm with the power stage: it is now **x ±17.6, y −30.2 to −11.4 mm** from the motor axis (front). Can the housing pad match? If the hole must grow, the power stage moves again.
+- [ ] **M3 (P12):** back-side clearance and access. See [Requests from the lead](#requests-from-the-lead-12-dec-2026).
+
+**For the power owner (and the lead)**
+- [ ] **E1: R61 (damper resistor) overheats. Needs a decision before routing the damper corner.** R61 sits across the ceramic bank, so it carries part of the PWM ripple all the time, not only during transients. With the real 3-phase SVPWM current (sim C2), the 0.1 Ω 1 W 2512 dissipates **≈ 0.9–1.1 W at 20 A** and **≈ 8–11 W at 62 A peak** (15–20 kHz), and ≈ 5 W at 62 A with 30 kHz.
+  - **Options:** several 2512s in parallel (e.g. 4 × 0.39 Ω) or a higher-power part; a higher PWM frequency; a limit on continuous current.
+  - **Question:** how long does the joint run at high current (continuous current, and how long the 62 A peaks last)? That sets how much power R61 needs.
+  - Damping is best at R ≈ 0.3 Ω (sim C1), but that does not reduce the heat.
+- [ ] **E2 (P11): damper size, answered by sim C3.** More damper capacitors lower the hot-plug peak (1 µH lead: 79.4 V with 8 caps, 73.1 V with 16, 68.5 V with 24) but **make R61 hotter** (20 A: 0.86 → 1.46 → 1.77 W). The precharge rule already covers hot-plug, so the suggestion is to keep 8 caps and fix R61's power (E1). Capacitance at 50 V is an *assumption* (≈ 40 % of nominal); swap in the Murata DC-bias values if you have them.
+- [ ] **E3: precharge design rules from sim A** (for whoever designs the PDB precharge): see *Precharge* under Team / system below.
+- [ ] **E4 (S5):** `sim/run_sims.py` has the TVS reversed, so its hot-plug numbers are wrong. Use `sim/run_sims_dec.py` (TVS correct) for hot-plug results; fix or retire the old case.
+
 **PCB (power owner)**
 - [x] Run *Update PCB from Schematic*. *Done 10 Dec: parity clean.* Removed: C83, C84. Added: C91 (N44), damper R61 + C92–C99. Net changes: R50, C80, C81 → GNDPWR (N45); U5 pin 24 and C18 → +3VA (N47).
 - [x] Place C91 next to U5 pin 3, and the damper next to the ceramic bank with a short V+/GNDPWR loop. *Done 10 Dec, both on the back: C91 under U5, 1.2 mm from pin 39 (GNDPWR) and 4.2 mm from pin 3 (VM). The damper (R61, C92–C99) is on the right edge beside U7, just above the right-hand DC-link group (C42–C46, C74); there was no room beside the main bank. Not routed yet.*
@@ -90,25 +110,32 @@ Older reviews and their closed items are in [docs/review-history.md](docs/review
 - [ ] **N26:** confirm on the PCB that no switching current crosses NT8. U7 is now fully on GNDPWR (N45), so this should be closed after routing.
 - [ ] **P9–P11** (leftover vias at X1/X3, D6 height, damper sizing): see the [PCB review](#pcb-review-12-dec-2026). P9 must be done before ordering.
 - [ ] **N50, N51, P12** (two CAN connectors like ODrive S1, termination switch, back-side clearance with mech): see [Requests from the lead](#requests-from-the-lead-12-dec-2026).
+- [ ] **R61 damper overheats:** see E1 and E2 in [Open questions for other teams](#open-questions-for-other-teams-13-dec-2026).
 
 **Team / system**
-- [ ] **Precharge rule (N46):** the lead confirms it, and the PDB owner makes sure the precharge is always used. See [Power-up rule](#power-up-rule-always-precharge-never-hot-plug).
-- [ ] **Mech:** confirm the encoder magnet (Ø8 × 3 mm N35, diametral; MA702 needs ≥ 30 mT at ≈ 4 mm), the spring envelope, and the external encoder cable lengths (P5). **Note:** the shaft model has a Ø6.1 × 1.5 mm pocket in its top face, which does not fit a Ø8 × 3 mm magnet. See S1.
+- [ ] **Precharge (N46):** the lead is sorting out the system precharge (10 Dec). Whatever is used, the plug-in order is: drives into the PDB first, battery last; battery off before unplugging a drive. See [Power-up rule](#power-up-rule-always-precharge-never-hot-plug).
+  - Results from sim A (13 Dec) for the precharge design:
+    - Close the main contact **on voltage (V+ above ≈ 45 V), not after a fixed time**. Closing at ≈ 32 V spikes the bus to ≈ 61 V.
+    - Each drive's logic turns on at ≈ 30 V and draws current through the precharge resistor. With 8 drives on one precharge, 22 Ω stalls at ≈ 35 V, so keep it at **≤ 5 Ω** for 8 drives.
+    - Resistor duty: ≈ 0.13 J per drive (≈ 1 J for 8), and ≈ 500 W for a moment at 5 Ω. It needs a pulse-rated part.
+- [ ] **Mech:** the magnet and shaft height (M1), the hole and heat-sink area (M2), the spring envelope, and the external encoder cable lengths (P5). See [Open questions for other teams](#open-questions-for-other-teams-13-dec-2026).
 - [ ] **Shaft through-hole (S1–S5):** see [Shaft through-hole rework](#shaft-through-hole-rework-9-10-dec-2026).
 
-**Simulation (comms/MCU owner, next task, KiCad's built-in ngspice)**
-- [ ] (a) Normal power-up through the PDB precharge: bus voltage and U7 start-up.
-- [ ] (b) Accidental hot-plug: confirm the ≈ 81–86 V peak, and how much the damper and D10 help.
-- [ ] (c) Damper: bus impedance (AC sweep) with and without it, and R61 ripple power at 15–20 kHz PWM.
-- [ ] (d) Regen with the battery disconnected, ≈ 100 µF bus: VBUS_FAST trip timing (N36).
-- [ ] (e) Load steps: bus dip and ringing. Use the real ceramic capacitance at 50 V from the Murata DC-bias curves.
+**Simulation (comms/MCU owner, KiCad's built-in ngspice, `python sim/run_sims_dec.py` → [sim/results_dec.md](sim/results_dec.md))**
+- [x] (a) Normal power-up through the PDB precharge: ✅ no overshoot when the contact closes late enough. Design rules are under *Precharge* above.
+- [x] (b) Accidental hot-plug: bank only 81.5 / 86.3 V (matches the earlier 81.6 / 86.4 V). Board as drawn: 73.8 / 79.4 / 84.0 V at 0.5 / 1 / 2 µH lead, so the precharge rule is needed. The TVS here is modelled the right way round (S5).
+- [x] (c) Damper: halves the lead/bank resonance peak at ≈ 16–19 kHz, and cuts V+ ripple by ≈ 30 %. ❌ R61 overheats; see the PCB item above.
+- [x] (d) Regen with the battery disconnected: ✅ with the VBUS_FAST trip at 53 V, braking at 10–62 A peaks at 53.5–56 V (≈ 4–5.5 µs from 53 V to bridge off, mostly the C89 filter). Without the trip, V+ passes 76 V in 44–94 µs at 30–62 A, so the hardware trip (N36/N43) is mandatory. False trips: at full battery, 62 A at 15 kHz leaves only 0.7 V margin to 53 V (20 kHz: 1.7 V). Use 20 kHz PWM, or set the trip at 54 V.
+- [x] (e) Load steps: ✅ with a realistic ≈ 100 µs current ramp, V+ stays above U7's turn-off at 36 V and below the trip at 50.4 V. Instant (1 µs) steps are worse: 62 A drawn from a cold, empty battery dips to ≈ 26 V (U7 off ≈ 26.9 V, *assumed* from the MAX1776x EN threshold, check the MAX17760 datasheet), and dropping 30 A at full battery reaches 53.8 V (false OV trip). Firmware: limit the current slew rate, and reduce the current limit at low battery.
+- [x] (f) Sensing at the extremes: ✅ VBUS/phase dividers cover 0–73.4 V (17.9 mV/step); at 90 V the pin clamp takes only ≈ 21 µA. Gain 40 saturates at exactly ±70 A (8 A headroom over the 62 A peak). NTC inputs are fine from −40 to 150 °C; the motor channel reads 120 °C as 81 °C unless R39 is subtracted (N7, mandatory).
 
 **Before ordering**
-- [ ] Add LCSC numbers to the remaining parts (most have only an MPN), and recheck stock for C24–C26 and L2.
+- [ ] **Add LCSC numbers on BOTH boards** (main board and `hardware/encoder_board/`): most parts have only an MPN. JLCPCB assembly needs the LCSC C-number for every part. Recheck stock for C24–C26 and L2.
 
 **Firmware and bring-up**
 - [ ] **N43:** TIM1 break = all low sides on needs OISxN = 1, OISx = 0 and OSSI set; bench-test with the motor shorted at low voltage.
-- [ ] **N10:** start PWM at 15–20 kHz (decided 10 Dec).
+- [ ] **N10:** start PWM at 15–20 kHz (decided 10 Dec). Sims D2 and C2 favour **20 kHz**: more margin against false OV trips at full battery, and less R61 heating than 15 kHz.
+- [ ] **From sims D/E:** configure the VBUS_FAST hardware trip (≈ 53–54 V) before the first motor spin; limit the current slew rate (≈ 100 µs ramps); reduce the current limit at low battery.
 - [ ] **N29:** measure the +3.3 V current with both external encoders connected (U9 is a 300 mA part).
 - [ ] **N38:** MA702 for the prototype; consider MA730 (same footprint) at bring-up if low-speed smoothness needs it.
 - [ ] **P8:** test the BM78 range with the housing closed.
@@ -186,7 +213,7 @@ This review covers `main` at `35f48bb`: the 6–11 Dec work (P2 decoupling, TVS 
 
 ### 🟡 Check
 - [ ] **P10: D6 is inside the heat-sink contact area.** It moved between Q4 and Q6, at (+6.3, +25.6). SOD-523 is about 0.6–0.8 mm tall, close to the FET height. Confirm it sits below the FET tops with the gap pad compressed, or cut the gap pad around it.
-- [ ] **P11: damper sizing in simulation (b)/(c).** The damper capacitor (8 × 10 µF) is about half the DC-link bank (36 × 4.7 µF). A parallel RC damper works best when its capacitor is at least as large as the bank's. Use the real capacitance at 50 V from the Murata DC-bias curves, which is often well under half of nominal for 100 V X7R. If the hot-plug peak is still high, add damper capacitors before routing that corner.
+- [ ] **P11: damper sizing in simulation (b)/(c).** The damper capacitor (8 × 10 µF) is about half the DC-link bank (36 × 4.7 µF). A parallel RC damper works best when its capacitor is at least as large as the bank's. Use the real capacitance at 50 V from the Murata DC-bias curves, which is often well under half of nominal for 100 V X7R. If the hot-plug peak is still high, add damper capacitors before routing that corner. *Answered 13 Dec by sim C3: more capacitors lower the hot-plug peak but make R61 hotter; see E2 in [Open questions for other teams](#open-questions-for-other-teams-13-dec-2026).*
 
 ## Latest schematic review (9 Dec 2026)
 
@@ -311,10 +338,10 @@ The first layout was a Ø65 mm board that does not fit the actuator: its mountin
 4. Route power and ground planes first, then the gate drive and current sense, then the signals.
    - **Layout split (3 Dec):** only one person edits `nexus_drive.kicad_pcb` at a time, because it can't be merged.
      - **Power owner:** FETs, shunts and Kelvin ties, the DC-link caps (C39–C74), the damper R61/C92–C99, C24–C26, gate resistors and diodes, the DRV8353 and its caps, U7 12 V buck, brake chopper, XT60.
-     - **Comms/MCU owner:** MCU, CAN, encoders, BM78, U8/U9 bucks, sensing, LEDs.
+     - **Comms/MCU owner:** MCU, CAN, encoders/J9, BM78, U8/U9 bucks, sensing, LEDs. *Confirmed 12 Dec: the comms/MCU owner routes this area (the power owner did the shaft-hole rework).*
    - **Fixed for everyone:**
      - the Ø90 outline and H1–H4;
-     - the front heat-sink contact area (x ±17.6, y −27.2 to −8.4 mm from the motor axis), which holds only the FETs, NTCs and Kelvin ties;
+     - the front heat-sink contact area (x ±17.6, y −30.2 to −11.4 mm from the motor axis since the shaft rework), which holds only the FETs, NTCs and Kelvin ties;
      - the phase pads at the bottom edge, and all cables on the left edge;
      - the Ø22 mm shaft hole, J9 and H5 (encoder board);
      - the antenna keep-out.

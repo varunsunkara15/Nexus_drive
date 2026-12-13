@@ -1,0 +1,15 @@
+* F2_csa_dc
+Iph 0 x DC 0
+Rsh x 0 0.5m
+B20 o20 0 V = max(0.25, min(3.05, 1.65 + 20*V(x)))
+B40 o40 0 V = max(0.25, min(3.05, 1.65 + 40*V(x)))
+Ro20 o20 0 1Meg
+Ro40 o40 0 1Meg
+
+.control
+set wr_singlescale
+set wr_vecnames
+dc Iph -100 100 0.5
+wrdata F2_csa_dc.txt v(o20) v(o40)
+.endc
+.end

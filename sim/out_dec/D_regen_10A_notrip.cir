@@ -1,0 +1,50 @@
+* D_regen_10A_notrip
+Vbat bat 0 DC 50.4
+Rbat bat n1 25m
+Lcab n1 n2 1u
+Sbat n2 vp cbat 0 SWB
+.model SWB SW(VT=0.5 VH=0.1 RON=1m ROFF=10Meg)
+Vcb cbat 0 PWL(0 1 10u 1 10.1u 0)
+C24 vp c24 0.1u
+R24 c24 0 0.015
+C25 vp c25 0.1u
+R25 c25 0 0.015
+C26 vp c26 0.1u
+R26 c26 0 0.015
+C75 vp c75 1u
+R75 c75 0 0.01
+C76 vp c76 0.1u
+R76 c76 0 0.02
+Coss vp 0 0.0045u
+Cbank vp cb 70u
+Rbank cb 0 0.0005
+Vdmp vp dm 0
+R61 dm dn 0.1
+Cdmp dn 0 32u
+Vtvs vp tv 0
+D10 0 tv TVS m=1
+.model TVS D(BV=59.7 IBV=1m RS=3.0 CJO=400p)
+Bu7 vp 0 I = 3.0/max(V(vp),1) * (1/(1+exp(-(V(vp)-30)*5)))
+R55 vp f1 49.9k
+R56 f1 vf 49.9k
+R57 vf 0 4.7k
+C89 vf 0 1n
+Bcmp cs 0 V = 0/(1+exp(-(V(vf)-2.38373)*500))
+Dlat cs lt DLAT
+.model DLAT D(IS=1e-14)
+Clt lt 0 10p
+Rlt lt 0 1G
+Bbuf lb 0 V = V(lt)
+Rsd lb cs1 50
+Tdly cs1 0 cd 0 Z0=50 TD=1e-06
+Rld cd 0 50
+Vst st 0 PWL(0 0 20u 0 21u 1)
+Breg 0 vp I = 10*V(st)*(1-1/(1+exp(-(V(cd)-0.25)*200)))
+
+.control
+set wr_singlescale
+set wr_vecnames
+tran 10n 0.0003 0 20n
+wrdata D_regen_10A_notrip.txt v(vp) v(cd) i(vtvs)
+.endc
+.end

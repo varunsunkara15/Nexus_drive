@@ -1,0 +1,29 @@
+* B_hotplug_B2_2000nH
+Vbat bat 0 PWL(0 0 2n 50.4)
+Rbat bat n1 25m
+Lcab n1 n2 2e-06
+Vi n2 vp 0
+C24 vp c24 0.1u
+R24 c24 0 0.015
+C25 vp c25 0.1u
+R25 c25 0 0.015
+C26 vp c26 0.1u
+R26 c26 0 0.015
+C75 vp c75 1u
+R75 c75 0 0.01
+C76 vp c76 0.1u
+R76 c76 0 0.02
+Coss vp 0 0.0045u
+Cbank vp cb 70u
+Rbank cb 0 0.0005
+Vdmp vp dm 0
+R61 dm dn 0.1
+Cdmp dn 0 32u
+
+.control
+set wr_singlescale
+set wr_vecnames
+tran 5n 600u 0 20n
+wrdata B_hotplug_B2_2000nH.txt v(vp) i(vi) i(vdmp)
+.endc
+.end

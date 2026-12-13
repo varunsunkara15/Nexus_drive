@@ -1,0 +1,38 @@
+* A_precharge_10ohm_1drv_5tau
+Vbat bat 0 PWL(0 0 2n 50.4)
+Rbat bat n1 25m
+Lcab n1 n2 1e-06
+Vi n2 pa 0
+Rpre pa vp 10
+Smain pa vp ctl 0 SWMAIN
+.model SWMAIN SW(VT=0.5 VH=0.1 RON=2m ROFF=10Meg)
+Vctl ctl 0 PWL(0 0 0.00518 0 0.005181 1)
+C24 vp c24 0.1u
+R24 c24 0 0.015
+C25 vp c25 0.1u
+R25 c25 0 0.015
+C26 vp c26 0.1u
+R26 c26 0 0.015
+C75 vp c75 1u
+R75 c75 0 0.01
+C76 vp c76 0.1u
+R76 c76 0 0.02
+Coss vp 0 0.0045u
+Cbank vp cb 70u
+Rbank cb 0 0.0005
+Vdmp vp dm 0
+R61 dm dn 0.1
+Cdmp dn 0 32u
+Vtvs vp tv 0
+D10 0 tv TVS m=1
+.model TVS D(BV=59.7 IBV=1m RS=3.0 CJO=400p)
+Bu7 vp 0 I = 3.0/max(V(vp),1) * (1/(1+exp(-(V(vp)-30)*5)))
+
+.control
+set wr_singlescale
+set wr_vecnames
+tran 0.5u 0.00618 0 0.25u
+linearize
+wrdata A_precharge_10ohm_1drv_5tau.txt v(vp) v(pa) i(vi)
+.endc
+.end
