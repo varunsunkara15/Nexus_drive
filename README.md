@@ -103,6 +103,11 @@ Older reviews and their closed items are in [docs/review-history.md](docs/review
 - [ ] **E4 (S5):** `sim/run_sims.py` has the TVS reversed, so its hot-plug numbers are wrong. Use `sim/run_sims_dec.py` (TVS correct) for hot-plug results; fix or retire the old case.
 
 **PCB (power owner)**
+- [x] **Inner planes (17 Dec), agreed with the comms/MCU owner:**
+  - **In1:** the GNDPWR plane's top edge is 4 mm lower at the far left (x < −28 mm, y +9.5 mm instead of +5.5 mm), so the CAN connectors sit over GND. J4's GNDPWR pin is still on GNDPWR.
+  - **In2:** a GND plane under the logic half only, the same outline as In1 GND (nothing over In1 GNDPWR).
+  - **In2 sense channel:** a 3.5 mm keep-out for pours, for the comms owner's VPH_A/B/C, TEMP_FET_HS/LS and BRAKE_PWM traces. It crosses the ground split next to NT8 (x +12.5 to +16 mm, from y −1 to +34.5 mm), then runs left along y +31 to +34.5 mm to x −10 mm, just above the phase dividers. Tracks and vias are allowed inside.
+  - The rest of In2 under the power stage is free for the power owner.
 - [x] Run *Update PCB from Schematic*. *Done 10 Dec: parity clean.* Removed: C83, C84. Added: C91 (N44), damper R61 + C92–C99. Net changes: R50, C80, C81 → GNDPWR (N45); U5 pin 24 and C18 → +3VA (N47).
 - [x] Place C91 next to U5 pin 3, and the damper next to the ceramic bank with a short V+/GNDPWR loop. *Done 10 Dec, both on the back: C91 under U5, 1.2 mm from pin 39 (GNDPWR) and 4.2 mm from pin 3 (VM). The damper (R61, C92–C99) is on the right edge beside U7, just above the right-hand DC-link group (C42–C46, C74); there was no room beside the main bank. Not routed yet.*
 - [ ] P3–P7 routing items (current-sense, gates, motor sensor lead, input path, silkscreen): see the [PCB placement review](#pcb-placement-review-4-dec-2026).
