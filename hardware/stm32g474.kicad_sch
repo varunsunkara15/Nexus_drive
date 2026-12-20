@@ -8010,7 +8010,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10pF"
+		(property "Value" "12pF"
 			(at 108.458 171.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8021,7 +8021,7 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "CL10C100JB8NNNC"
+		(property "MPN" "CL10C120JB8NNNC"
 			(at 106.68 170.18 0)
 			(effects
 				(font
@@ -9416,7 +9416,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://abracon.com/Resonators/abm8.pdf"
+		(property "Datasheet" "~"
 			(at 101.6 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -9428,7 +9428,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Four pin crystal, GND on pins 2 and 4, small symbol"
+		(property "Description" "16 MHz 3225 crystal, CL 9 pF, JLC basic C13738 (same as the USB-CAN adapter). Load caps C1/C3 = 12 pF. Drop-in alternative: Abracon ABM8-16.000MHZ-9-D1G-T"
 			(at 101.6 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -9440,7 +9440,7 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "ABM8-16.000MHZ-9-D1G-T"
+		(property "MPN" "X322516MLB4SI"
 			(at 101.6 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -9495,7 +9495,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10pF"
+		(property "Value" "12pF"
 			(at 94.742 171.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9506,7 +9506,7 @@
 				(justify right)
 			)
 		)
-		(property "MPN" "CL10C100JB8NNNC"
+		(property "MPN" "CL10C120JB8NNNC"
 			(at 96.52 170.18 0)
 			(effects
 				(font

@@ -4,7 +4,7 @@
 
 The goal is a compact board that can sit near each joint actuator and drive its motor accurately and efficiently. It should also report back to the robot's main controller.
 
-> **Status:** 🚧 Schematic complete and reviewed (9 Dec 2026, ERC 0 errors); PCB placement done, routing in progress. See [Open items](#open-items-10-dec-2026).
+> **Status:** 🚧 Schematic complete and reviewed (9 Dec 2026, ERC 0 errors); PCB placement done. Logic-side routing done up to the MCU ↔ DRV8353 bus (20 Dec); the power owner routes the rest. See [docs/pcb-routing-handoff.md](docs/pcb-routing-handoff.md) and [Open items](#open-items-10-dec-2026).
 
 ---
 
@@ -21,7 +21,7 @@ Nexus_drive/
 │   ├── h_bridge.kicad_sch        One half-bridge (MOSFETs, shunt, phase output), used 3× for phases A/B/C
 │   ├── current_sense.kicad_sch   RC filters on the current-sense amplifier outputs
 │   ├── stm32g474.kicad_sch       STM32G474METx MCU, SWD, status LEDs, BM78 Bluetooth
-│   ├── can_fd.kicad_sch          TCAN1042GV CAN-FD transceiver and pass-through connector J3
+│   ├── can_fd.kicad_sch          TCAN1042GV CAN-FD transceiver, CAN IN J3 + CAN OUT J10, termination switch SW1
 │   ├── encoders.kicad_sch        J9 header to the stacked encoder board, and the external sensor connector J5
 │   ├── sensing.kicad_sch         Bus and phase voltage dividers, FET and motor temperature inputs
 │   ├── comms-mcu-review.md       Comms/MCU reference: pinouts, part choices, CAN bus load, firmware notes
@@ -36,6 +36,8 @@ Nexus_drive/
 ├── sim/                          ngspice hot-plug simulations and results
 ├── docs/
 │   ├── power-stage.md            Power stage design notes
+│   ├── pcb-routing-handoff.md    PCB routing state, fixed items, plan and open problems (20 Dec)
+│   ├── usb-adapter-notes.md      Drive-side items from the USB-CAN adapter work
 │   └── review-history.md         Older schematic reviews and layout history (closed items)
 ├── LICENSES/, NOTICE.md          Attribution for files derived from mjbots moteus (Apache-2.0)
 └── README.md
@@ -66,7 +68,7 @@ These are the intended targets. Values still marked **TBD** will be filled in as
 | Current sensing | 3 × 0.5 mΩ low-side shunts, DRV8353 amplifiers |
 | Overvoltage protection | Input TVS, 100 V ceramic DC-link bank with RC damper, hardware OV comparator trip. Inrush handled by the PDB precharge; never hot-plug (N46). No tall capacitors. |
 | Encoder interface | 3 × SPI: MA702GQ magnetic encoder on a small board bridging the shaft end (J9 + M2 standoff), 2 external connectors |
-| Communication | CAN-FD (TCAN1042GV), daisy chain through J3 (6-pin JST-PH: bus in + bus out), Bluetooth (BM78) |
+| Communication | CAN-FD (TCAN1042GV), daisy chain through J3 (in) and J10 (out), JST GH 4-pin, ODrive S1 pinout, Bluetooth (BM78) |
 | Board dimensions | Ø90 mm round with a flat edge on the gearbox side, 4 × M3 mounting holes (see [PCB plan](#pcb-plan-new-board)) |
 
 ### Power-up rule: always precharge, never hot-plug
@@ -92,13 +94,14 @@ Older reviews and their closed items are in [docs/review-history.md](docs/review
   - **Why:** the MA702 needs 45–100 mT (30 mT minimum). With the small magnet, that means a magnet-to-chip gap of **≈ 1.5–2.5 mm, best ≈ 2 mm** (estimate: ≈ 61 mT at 2 mm, ≈ 37 mT at 3 mm, ≈ 23 mT at 4 mm, too weak). The gap is set by the M2 standoff under the encoder board, and the J1/J9 stacking header must be the same height, so neither part can be chosen without the shaft height.
 - [ ] **M2 (S2): shaft hole and heat-sink area.** Is a **Ø22 mm hole** enough for the Ø20 mm shaft (runout, bearing, anything rotating near the board)? The heat-sink contact area moved 3 mm with the power stage: it is now **x ±17.6, y −30.2 to −11.4 mm** from the motor axis (front). Can the housing pad match? If the hole must grow, the power stage moves again.
 - [ ] **M3 (P12):** back-side clearance and access. See [Requests from the lead](#requests-from-the-lead-12-dec-2026).
+- [ ] **M4 (14 Dec): cable access on the left board edge (not blocking).** J5 and the CAN connectors J3/J10 (JST GH, side-entry) face outward at the left edge, at CAD angles about 134–194°. The GH plugs stick out about 6 mm past the connector face, but the Ø93 flange leaves only about 1.5 mm around the Ø90 board. The housing needs an opening or pocket in the wall there, or the actuator layout shifts to give that clearance. The only cable notch drawn so far (Ø15) is on the flat +x side. The PCB stays as it is; mech adapts.
 
 **For the power owner (and the lead)**
-- [ ] **E1: R61 (damper resistor) overheats. Needs a decision before routing the damper corner.** R61 sits across the ceramic bank, so it carries part of the PWM ripple all the time, not only during transients. With the real 3-phase SVPWM current (sim C2), the 0.1 Ω 1 W 2512 dissipates **≈ 0.9–1.1 W at 20 A** and **≈ 8–11 W at 62 A peak** (15–20 kHz), and ≈ 5 W at 62 A with 30 kHz.
+- [x] **E1: R61 (damper resistor) overheats.** *Done 14 Dec (comms/MCU owner, schematic): R61 is now R61–R64, 4 × 0.39 Ω 1 W 2512 in parallel = 0.0975 Ω, 4 W. Same resistance, so all sim results still hold; ≈ 0.25 W each at 20 A. Place all four in the damper corner when routing. Check LCSC stock for RL2512FK-070R39L.* R61 sits across the ceramic bank, so it carries part of the PWM ripple all the time, not only during transients. With the real 3-phase SVPWM current (sim C2), the 0.1 Ω 1 W 2512 dissipates **≈ 0.9–1.1 W at 20 A** and **≈ 8–11 W at 62 A peak** (15–20 kHz), and ≈ 5 W at 62 A with 30 kHz.
   - **Options:** several 2512s in parallel (e.g. 4 × 0.39 Ω) or a higher-power part; a higher PWM frequency; a limit on continuous current.
   - **Question:** how long does the joint run at high current (continuous current, and how long the 62 A peaks last)? That sets how much power R61 needs.
   - Damping is best at R ≈ 0.3 Ω (sim C1), but that does not reduce the heat.
-- [ ] **E2 (P11): damper size, answered by sim C3.** More damper capacitors lower the hot-plug peak (1 µH lead: 79.4 V with 8 caps, 73.1 V with 16, 68.5 V with 24) but **make R61 hotter** (20 A: 0.86 → 1.46 → 1.77 W). The precharge rule already covers hot-plug, so the suggestion is to keep 8 caps and fix R61's power (E1). Capacitance at 50 V is an *assumption* (≈ 40 % of nominal); swap in the Murata DC-bias values if you have them.
+- [x] **E2 (P11): damper size, answered by sim C3. Kept at 8 caps (14 Dec).** More damper capacitors lower the hot-plug peak (1 µH lead: 79.4 V with 8 caps, 73.1 V with 16, 68.5 V with 24) but **make R61 hotter** (20 A: 0.86 → 1.46 → 1.77 W). The precharge rule already covers hot-plug, so the suggestion is to keep 8 caps and fix R61's power (E1). Capacitance at 50 V is an *assumption* (≈ 40 % of nominal); swap in the Murata DC-bias values if you have them.
 - [ ] **E3: precharge design rules from sim A** (for whoever designs the PDB precharge): see *Precharge* under Team / system below.
 - [ ] **E4 (S5):** `sim/run_sims.py` has the TVS reversed, so its hot-plug numbers are wrong. Use `sim/run_sims_dec.py` (TVS correct) for hot-plug results; fix or retire the old case.
 
@@ -107,11 +110,35 @@ Older reviews and their closed items are in [docs/review-history.md](docs/review
   - **In1:** the GNDPWR plane's top edge is 4 mm lower at the far left (x < −28 mm, y +9.5 mm instead of +5.5 mm), so the CAN connectors sit over GND. J4's GNDPWR pin is still on GNDPWR.
   - **In2:** a GND plane under the logic half only, the same outline as In1 GND (nothing over In1 GNDPWR).
   - **In2 sense channel:** a 3.5 mm keep-out for pours, for the comms owner's VPH_A/B/C, TEMP_FET_HS/LS and BRAKE_PWM traces. It crosses the ground split next to NT8 (x +12.5 to +16 mm, from y −1 to +34.5 mm), then runs left along y +31 to +34.5 mm to x −10 mm, just above the phase dividers. Tracks and vias are allowed inside.
+  - **20 Dec: both In2 sense-channel keep-outs were removed** (comms owner). BRAKE_PWM now runs in the MCU ↔ U5 bus. VPH/TEMP/GNDA still need a path; see RT2 below and the handoff file.
+  - **Leg added 18 Dec (comms owner):** TH1/TH2 (y +16 and +25.5) were outside the channel. A second 3.5 mm In2 keep-out now runs from them down to the channel, at x −8 to −4.5 mm, y +14 to +31 mm, with the same settings. TEMP_FET_HS/LS and their GNDA return reach the channel there, and cross the ground split only beside NT8. GNDA also runs inside the main channel, next to the VPH lines.
   - The rest of In2 under the power stage is free for the power owner.
 - [x] Run *Update PCB from Schematic*. *Done 10 Dec: parity clean.* Removed: C83, C84. Added: C91 (N44), damper R61 + C92–C99. Net changes: R50, C80, C81 → GNDPWR (N45); U5 pin 24 and C18 → +3VA (N47).
+- [x] **Run *Update PCB from Schematic* again for the 14 Dec schematic changes.** *Done 14 Dec.* Old 6-pin PH J3 deleted. J3/J10 (GH) placed on the left edge between J5 and J4 (XT60), r = 41 mm, at 173° and 187°. SW1 is on the back, 4 mm from R3 (short termination stub). R65 is on the front, between the J3/J10 pin-4 pads. R62 and R63 are on the back, next to C92–C99. DRC: no shorts, courtyard, clearance or parity errors from these parts.
+- [ ] **R64 is 19 mm from R61, at (28.75, 23) on the back.** The P9 vias leave no closer free 2512 spot. It works electrically (all four resistors are in parallel), but it needs a V+ track and a C92-node track. Power owner: move it closer if the P9 via cleanup frees space.
+- [ ] **J10 shows `lib_footprint_mismatch` in DRC.** Only a rounding effect of the −83° placement; the copper matches the library. Clear it with *Update Footprints from Library* on J10 (keep its position).
+- [ ] Silkscreen tidy-up for the new parts: the R65 reference overlaps J3/J10 silk; the SW1 reference overlaps R3; the R62/R63 references sit on C94/C96/C98 pads.
 - [x] Place C91 next to U5 pin 3, and the damper next to the ceramic bank with a short V+/GNDPWR loop. *Done 10 Dec, both on the back: C91 under U5, 1.2 mm from pin 39 (GNDPWR) and 4.2 mm from pin 3 (VM). The damper (R61, C92–C99) is on the right edge beside U7, just above the right-hand DC-link group (C42–C46, C74); there was no room beside the main bank. Not routed yet.*
 - [ ] P3–P7 routing items (current-sense, gates, motor sensor lead, input path, silkscreen): see the [PCB placement review](#pcb-placement-review-4-dec-2026).
-- [ ] **N42:** route `BRAKE_PWM` over a solid ground plane from PB0 to U12; U12 stays next to Q7.
+- [x] **N42:** route `BRAKE_PWM` over a solid ground plane from PB0 to U12; U12 stays next to Q7. *Done 20 Dec: on In2 in the MCU ↔ U5 bus, then south (between In1 GNDPWR and the B DC-link pours) to R60.1 and U12.6.*
+- [x] **Logic-side routing, 18–20 Dec (comms/MCU owner).** It covers:
+  - MCU decoupling, the crystal, and the U8/U9 encoder buffers.
+  - The rails band (+12V/+5V lanes over the shaft hole on F); +3V comes from the In1 island.
+  - CAN.
+  - The MCU right column and sense cap row.
+  - The U5 fan-out.
+  - The 10-line MCU ↔ U5 bus on In2: SPI, CURR_A/B/C, +3VA, BRAKE. R17–R19 sit next to U5.
+
+  Main board DRC (`kicad-cli pcb drc --refill-zones`): 1 violation (RT1), 251 unconnected. Details, fixed items and the plan for the rest are in [docs/pcb-routing-handoff.md](docs/pcb-routing-handoff.md).
+- [ ] **Rest of the routing: power owner (from 20 Dec).** Follow the plan in the handoff file. The comms/MCU owner moves to firmware.
+- [ ] **Changes made in the power area while routing; please check:**
+  - 19 Dec: C91 → (17.7, 3.4), C23 → (13.25, 0.6), R45 → (19.25, −2.05). The C77 GND via was removed (C77.2 → U7.2 on F). U7's EP via moved into the EP. The +12V tail was rerouted outside the H5 standoff keep-out.
+  - 20 Dec: a dead GNDPWR F stub at (24.81, 6.62–7.42) was deleted (its via is kept). The U5 pin-39 track is now 0.2 mm wide from the pad tip.
+  - Courtyard fixes: R53 → (−2.9, −19.85), C13 → (1.5, −12.0), TP13 → (6.6, −11.65).
+- [ ] **RT1 (DRC):** the C77.2 → U7.2 GNDPWR track is 0.284 mm from U7.3 (rule "HV copper spacing" wants 0.3). A Power-class track cannot enter a 0.5 mm-pitch pin and keep 0.3 mm from both neighbours. Choose one: a rule exception for pin entry, another C77 ground tie, or a DRC exclusion.
+- [ ] **RT2:** decide the VPH/TEMP/GNDA path before pouring In2 under the power stage. In2 near the bus is full; constraints are in the handoff file.
+- [ ] **RT3:** R12, R13, FB1, C11, C12, NT1 and JP3 are still parked outside the board, and C18 and U5.25 (GND) are not connected. Place them before ordering.
+- [ ] **RT4:** if MCU pins are swapped to ease routing, update `firmware/STM32G474 Pinout.ioc` and tell the comms/MCU owner (firmware uses the current pinout).
 - [ ] **N26:** confirm on the PCB that no switching current crosses NT8. U7 is now fully on GNDPWR (N45), so this should be closed after routing.
 - [ ] **P9–P11** (leftover vias at X1/X3, D6 height, damper sizing): see the [PCB review](#pcb-review-12-dec-2026). P9 must be done before ordering.
 - [ ] **N50, N51, P12** (two CAN connectors like ODrive S1, termination switch, back-side clearance with mech): see [Requests from the lead](#requests-from-the-lead-12-dec-2026).
@@ -175,15 +202,16 @@ The motor shaft (Ø20 mm) now passes through the board, and the rotor encoder si
 
 These come from the project lead after the 12 Dec review. Item numbers continue from N49 and P11.
 
-- [ ] **N50: CAN on two connectors, like ODrive S1.**
+- [x] **N50: CAN on two connectors, like ODrive S1.** *Done 14 Dec (schematic): J3 = CAN IN, J10 = CAN OUT, both SM04B-GHS-TB, wired 1:1. Pinout 1 = 12 V pass-through (not used on our board), 2 = CANH, 3 = CANL, 4 = CAN_GND pass-through. CAN_GND is not tied to board GND, as on the S1; R65 (0 Ω, DNP) can tie it if bench tests need it. Then tie the bus ground to DC− at one point in the system (ODrive's rule). The pin order is from ODrive's USB-CAN datasheet (CANH/CANL on pins 2/3), the S1 datasheet notes (12 V in optional, GND NC) and a third-party copy of the S1 table: **confirm against a real S1 or the S1 pinout figure before ordering.***
   - **Now:** J3 is one JST PH 6-pin (2.0 mm) carrying CAN in and out. Pins 1–3 and 4–6 are the same CANH, CANL and GND, so both cables crimp into one housing.
   - **Wanted:** **two JST GH 4-pin connectors (SM04B-GHS-TB), one for CAN in and one for CAN out**, the same as the two CAN headers on the ODrive S1. Wire them 1:1 on the board with the same pinout, so every cable in the chain is identical. GH also has a locking latch, which suits a vibrating robot.
   - Use the ODrive S1 CAN pinout (from the drawing in the S1 datasheet), so the existing ODrive CAN harness can be reused when the drivers replace the S1s.
   - ODrive's documentation describes the S1's CAN GND pin as not connected inside the drive. Ours ties it to board GND. Check the S1 datasheet, decide which you want, and note why.
-- [ ] **N51: CAN termination on a switch, not a solder jumper.**
+- [x] **N51: CAN termination on a switch, not a solder jumper.** *Done 14 Dec (schematic): JP2 → SW1 "CAN 120R", 1-position low-profile SMD slide DIP (footprint SW_DIP_SPSTx01_Slide_6.7x4.1mm LowProfile); pick the exact MPN at the LCSC step. Place it at the edge next to J3/J10. Access with the housing on is still a mech question (P12).*
   - **Now:** R3 (120 Ω) is switched by JP2, a solder jumper that is open by default, on the back next to J3. The two drivers at the ends of the bus need it bridged with solder.
   - **Wanted:** a small SMD DIP or slide switch in place of JP2, in series with R3, like the "CAN 120R" DIP switch in ODrive's CAN guide.
   - Put it where it can be reached with the driver mounted in the actuator, for example at the edge next to the CAN connectors. Confirm access with mech.
+- [x] **Crystal load caps (18 Dec, from the USB-CAN adapter review, item U2 in [docs/usb-adapter-notes.md](docs/usb-adapter-notes.md)).** Y1 was a 9 pF-load crystal (Abracon ABM8-16.000MHZ-9-D1G-T) with 10 pF load caps. That gives about 8 pF, so the clock runs slightly fast. Now: Y1 = **YXC X322516MLB4SI** (16 MHz, 3225, CL 9 pF, JLC basic C13738, the same part as the adapter). **C1/C3 = 12 pF** (CL10C120JB8NNNC), from C ≈ 2 × (CL − 3 pF stray). Same footprints; schematic and PCB fields updated, nets unchanged. The Abracon part is a drop-in alternative.
 - [ ] **P12: back-side parts, check with mech before routing further.**
   - **142 of the 236 parts are on the back**, up to about 2.5 mm tall. The tallest are the 1210/1812 capacitors (C24–C26, C78, C81, C82, C91–C99), D10 and FL1. The rest include U1 (MCU), C39–C74 under the FETs, U8/U9 with L1/L3, U2, R61 and the test points.
   - **Ask mech:**

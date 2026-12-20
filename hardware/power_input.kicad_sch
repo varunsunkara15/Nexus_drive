@@ -3426,12 +3426,6 @@
 		(uuid "2964a55f-878d-4311-991c-833a21143cd7")
 	)
 	(junction
-		(at 173.99 177.8)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "2a15f67d-0782-4203-9b34-8420b39a2286")
-	)
-	(junction
 		(at 228.6 104.14)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4638,16 +4632,6 @@
 			(type default)
 		)
 		(uuid "decbb4f0-489e-40e3-bd49-82ad2a831a99")
-	)
-	(wire
-		(pts
-			(xy 190.5 177.8) (xy 173.99 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e16aa790-1ea6-4fe9-b5e5-e2131ed62fba")
 	)
 	(wire
 		(pts
@@ -8866,7 +8850,7 @@
 		)
 		(uuid "8999d8a1-7816-47ee-b8b1-5a78c7e20ae7")
 	)
-	(text "BUS DAMPER: R61 in series with C92-C99 (8 x 10 uF 100 V X7S 1210)\nacross V+. Damps the battery-lead / ceramic-bank resonance\n(~15-20 kHz, near the PWM). All parts <= 2.5 mm tall."
+	(text "BUS DAMPER: R61-R64, 4 x 0.39 ohm 1 W 2512 in parallel\n= 0.0975 ohm, 4 W (E1, sim C2), in series with C92-C99\n(8 x 10 uF 100 V X7S 1210)\nacross V+. Damps the battery-lead / ceramic-bank resonance\n(~15-20 kHz, near the PWM). All parts <= 2.5 mm tall."
 		(exclude_from_sim no)
 		(at 330.2 52.07 0)
 		(effects
@@ -8899,7 +8883,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.1 1% 1W"
+		(property "Value" "0.39 1W"
 			(at 322.58 57.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8932,7 +8916,7 @@
 				)
 			)
 		)
-		(property "Description" "Bus RC damper resistor"
+		(property "Description" "Bus RC damper resistor, 1 of 4 in parallel R61-R64 = 0.0975 ohm, 4 W"
 			(at 320.04 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -8943,7 +8927,7 @@
 				)
 			)
 		)
-		(property "MPN" "RL2512FK-070R1L"
+		(property "MPN" "RL2512FK-070R39L"
 			(at 320.04 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -8954,7 +8938,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C326592"
+		(property "LCSC" ""
 			(at 320.04 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -8979,6 +8963,489 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 307.34 55.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fd6344ed-d3df-4199-a5a8-0cde2a157a4a")
+		(property "Reference" "R62"
+			(at 309.88 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0.39 1W"
+			(at 309.88 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
+			(at 307.34 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 307.34 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Bus RC damper resistor, 1 of 4 in parallel R61-R64 = 0.0975 ohm, 4 W"
+			(at 307.34 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RL2512FK-070R39L"
+			(at 307.34 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 307.34 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d3dbed40-ea10-4be9-ae20-cd32ccc609c3")
+		)
+		(pin "2"
+			(uuid "ed7e1255-5b45-431e-b9bc-9d1a314d2b9d")
+		)
+		(instances
+			(project "nexus_drive"
+				(path "/2d97709d-a8ce-4889-9b37-2fa808653238/30984f49-cc24-42f2-9919-661f49854739"
+					(reference "R62")
+					(unit 1)
+				)
+			)
+		)
+	)	(wire
+		(pts
+			(xy 307.34 52.07) (xy 307.34 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ac87ebb9-8bb9-4ef4-8e38-8e3c907f8ec4")
+	)
+	(wire
+		(pts
+			(xy 307.34 59.69) (xy 307.34 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c1c82b0-6402-4664-b522-18db1a341dbe")
+	)
+	(global_label "V+"
+		(shape input)
+		(at 307.34 49.53 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e2c244d0-db39-4357-a744-db9c7cc9ef01")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 307.34 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 294.64 55.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "081f9d01-0f65-4974-9b72-48e0c20915c8")
+		(property "Reference" "R63"
+			(at 297.18 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0.39 1W"
+			(at 297.18 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
+			(at 294.64 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 294.64 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Bus RC damper resistor, 1 of 4 in parallel R61-R64 = 0.0975 ohm, 4 W"
+			(at 294.64 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RL2512FK-070R39L"
+			(at 294.64 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 294.64 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d18eac48-ced8-44c4-9010-d5b9c69b8525")
+		)
+		(pin "2"
+			(uuid "77830e6e-09d5-44fd-9b97-5d86d6a731e1")
+		)
+		(instances
+			(project "nexus_drive"
+				(path "/2d97709d-a8ce-4889-9b37-2fa808653238/30984f49-cc24-42f2-9919-661f49854739"
+					(reference "R63")
+					(unit 1)
+				)
+			)
+		)
+	)	(wire
+		(pts
+			(xy 294.64 52.07) (xy 294.64 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c204dbe4-1029-43a8-88e7-bbdd0c095ae6")
+	)
+	(wire
+		(pts
+			(xy 294.64 59.69) (xy 294.64 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aa1acc5e-b1f7-4359-9d4b-76f1062cac03")
+	)
+	(global_label "V+"
+		(shape input)
+		(at 294.64 49.53 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "cbb25fb3-bb32-4c26-a2fc-cb282f2b5b16")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 294.64 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 281.94 55.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ea1112f0-31d0-40f5-9676-b147a0a7a1c2")
+		(property "Reference" "R64"
+			(at 284.48 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0.39 1W"
+			(at 284.48 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
+			(at 281.94 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 281.94 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Bus RC damper resistor, 1 of 4 in parallel R61-R64 = 0.0975 ohm, 4 W"
+			(at 281.94 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RL2512FK-070R39L"
+			(at 281.94 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 281.94 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "92d7a58f-27a1-4002-9b5f-2c8fe0e0a55a")
+		)
+		(pin "2"
+			(uuid "ed50cea6-82bf-4843-9b6a-8204af48e5eb")
+		)
+		(instances
+			(project "nexus_drive"
+				(path "/2d97709d-a8ce-4889-9b37-2fa808653238/30984f49-cc24-42f2-9919-661f49854739"
+					(reference "R64")
+					(unit 1)
+				)
+			)
+		)
+	)	(wire
+		(pts
+			(xy 281.94 52.07) (xy 281.94 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3209429-5390-4fda-af34-02daf3c34097")
+	)
+	(wire
+		(pts
+			(xy 281.94 59.69) (xy 281.94 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c36b87c0-8393-4787-a35a-bf7440ad8f7f")
+	)
+	(global_label "V+"
+		(shape input)
+		(at 281.94 49.53 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "80532103-a119-467a-ba11-959df286095e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 281.94 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 281.94 63.5) (xy 294.64 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8619d1a7-b2fe-47e5-b801-3b08dba8273e")
+	)
+	(wire
+		(pts
+			(xy 294.64 63.5) (xy 307.34 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b134094-e56d-44b7-bf0e-b1b4190fc3bc")
+	)
+	(wire
+		(pts
+			(xy 307.34 63.5) (xy 320.04 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c39fd58-e4bc-4319-9ae6-6f4f4bfadfa5")
+	)
+	(junction
+		(at 294.64 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "460709de-255a-4de6-91f0-2c234242e596")
+	)
+	(junction
+		(at 307.34 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c1237b15-fc72-46f7-be51-1d62166cccf0")
+	)
+	(junction
+		(at 320.04 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0cfb2c78-68f2-46fc-9e14-0d351f372316")
 	)
 	(wire
 		(pts
@@ -10277,6 +10744,84 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 190.5 177.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d6c237d8-863c-44e5-a9a4-8bf1aac1eb73")
+		(property "Reference" "#PWR0250"
+			(at 190.5 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 190.5 182.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 190.5 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 190.5 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 190.5 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0aeabe4a-80f5-4450-b077-25c7225eb0e0")
+		)
+		(instances
+			(project "nexus_drive"
+				(path "/2d97709d-a8ce-4889-9b37-2fa808653238/30984f49-cc24-42f2-9919-661f49854739"
+					(reference "#PWR0250")
+					(unit 1)
 				)
 			)
 		)
