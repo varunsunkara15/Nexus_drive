@@ -175,6 +175,53 @@ Older reviews and their closed items are in [docs/review-history.md](docs/review
 **Docs**
 - [ ] **N19:** commit the literature review (moteus, ODrive, ODESC, ODRI, Tinymovr, VESC, GIM6010) to `docs/`.
 
+## Lead review (21 Dec 2026)
+
+Reviewed at commit `0963956`: everything since the 9 Dec schematic review. **The schematic is signed off. The board is not ready to order:** the logic side is routed, and the power side is half done (251 unconnected, by the team's own DRC). The list below is the gate for ordering. Nothing on it is a design change; it is finishing work plus a few checks.
+
+### What was done since 9 Dec (accepted)
+
+| Date | Work | Verdict |
+| --- | --- | --- |
+| 10 Dec | N44 (C91 on VM), N45 (R50/C80/C81 to GNDPWR), N47 (VREF on +3VA), N49 (spec table) | Accepted |
+| 10 Dec | N46: no tall capacitors, moteus approach: RC damper plus the PDB precharge rule | Accepted. The power-up rule in this README is now a robot operating rule |
+| 10–11 Dec | Ø22 mm shaft hole, power stage moved 3 mm, MA702 on a bridged encoder board | Accepted. The encoder board is fully routed with DRC 0 |
+| 13 Dec | Simulations A–F | Good work. Results feed the precharge, PWM and firmware items below |
+| 14 Dec | N50 (two GH CAN connectors, ODrive S1 pinout), N51 (SW1 slide switch), E1 (R61–R64, 4 × 0.39 Ω 1 W), E2 (damper kept at 8 caps) | Accepted. Values checked in the schematic |
+| 17 Dec | In1/In2 plane split | Accepted |
+| 18 Dec | Crystal YXC X322516MLB4SI with 12 pF load caps | Accepted: 2 × (9 − 3) pF = 12 pF, and the same part as the USB-CAN adapter |
+| 18–20 Dec | Logic-side routing and the handoff file | Accepted. The handoff file is clear enough for someone else to finish the board |
+
+### Must do before ordering
+
+- [ ] **Finish the routing** (power owner), following [docs/pcb-routing-handoff.md](docs/pcb-routing-handoff.md). Order only at **0 unconnected and 0 violations** with `kicad-cli pcb drc --refill-zones --severity-all`.
+- [ ] **RT3: place the 7 parked parts.** Checked in the PCB file: JP3, R12, R13, FB1, C11, C12 and NT1 still sit 70–80 mm outside the board. Also C18 and U5.25 (GND) are unconnected. DRC doesn't flag parked parts, so check this by eye before ordering.
+- [ ] **P9: still open.** Checked in the PCB file: a via at (11.3, 36.0) overlaps X3's pin-1 hole (−0.03 mm between drill edges), and four vias at X1 are 0.10–0.20 mm from its hole. Delete them.
+- [ ] **RT1:** pick one of the three options in the handoff file. A DRC exclusion is fine, if it carries a comment saying why.
+- [ ] **RT2:** decide the VPH/TEMP/GNDA path before In2 is poured under the power stage.
+- [ ] **N50: confirm the CAN pinout against a real S1** before ordering, as the item itself says.
+- [ ] **P12, M1, M2: mech answers.** Back-side clearance, shaft height and magnet, hole size and heat-sink area. M1 blocks the encoder board order.
+- [ ] **P10:** D6 height under the heat-sink gap pad.
+- [ ] **LCSC numbers on both boards**, and the J10 footprint refresh, R64 position and silkscreen items from the open list.
+
+### Firmware: CAN timing must match the robot
+
+`firmware/STM32G474 Pinout.ioc` still has **1 Mbit/s at 80 % and 5 Mbit/s data at 75 %** (nominal 1 + 63 + 16 tq, data 1 + 11 + 4 tq at 80 MHz). Since 17 Dec the team standard is **87.5 % in both phases, and the robot's buses run 1 / 2.5 Mbit/s** (stm32_zeuss, and the USB-CAN adapter's ROBOT profile). A drive at other settings is silent on the robot's bus. Change it to:
+
+| Phase | Rate | Prescaler | Seg1 | Seg2 | SJW | Sample point |
+| --- | --- | --- | --- | --- | --- | --- |
+| Nominal | 1 Mbit/s | 1 | 69 | 10 | 10 | 87.5 % |
+| Data | 2.5 Mbit/s | 1 | 27 | 4 | 4 | 87.5 % |
+| Data, later (FAST) | 5 Mbit/s | 1 | 13 | 2 | 2 | 87.5 % |
+
+- These are the robot STM32's exact values, at the same 80 MHz CAN clock.
+- Make the data rate a stored setting, not a CubeMX constant, so the drive can follow the bus to 5 Mbit/s later (the 7-drives-per-bus case in the USB-CAN review).
+- Set the transmitter delay compensation at the data sample point: 28 tq at 2.5 Mbit/s, 14 tq at 5 Mbit/s. The robot firmware lost FD once to a wrong offset.
+
+### Firmware: carried over, already on the open list
+
+N43 (TIM1 break), N10 (20 kHz PWM), the VBUS_FAST trip at 53–54 V before the first spin, current slew limits, and N29 (3.3 V current with both encoders) all stay as written.
+
 ## Shaft through-hole rework (9–10 Dec 2026)
 
 The motor shaft (Ø20 mm) now passes through the board, and the rotor encoder sits on a small board that bridges the shaft end.
