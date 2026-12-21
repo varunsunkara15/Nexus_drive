@@ -32,12 +32,15 @@ Nexus_drive/
 │   └── lib/                      Project-local symbol and footprint libraries (moteus)
 ├── firmware/
 │   ├── STM32G474 Pinout.ioc      STM32CubeMX pin and clock configuration for the MCU
-│   └── Core/                     Status LED driver (nexus_status_led.c/.h)
+│   ├── Core/                     Status LED driver, CAN-FD protocol packing (nexus_can_protocol.c/.h)
+│   ├── test/                     Host test for the protocol packing
+│   └── tools/                    CAN bus-load model, Python protocol codec
 ├── sim/                          ngspice hot-plug simulations and results
 ├── docs/
 │   ├── power-stage.md            Power stage design notes
 │   ├── pcb-routing-handoff.md    PCB routing state, fixed items, plan and open problems (20 Dec)
 │   ├── usb-adapter-notes.md      Drive-side items from the USB-CAN adapter work
+│   ├── can-protocol.md           CAN-FD protocol v1 (draft): one SETPOINT per bus, one STATUS per drive
 │   └── review-history.md         Older schematic reviews and layout history (closed items)
 ├── LICENSES/, NOTICE.md          Attribution for files derived from mjbots moteus (Apache-2.0)
 └── README.md

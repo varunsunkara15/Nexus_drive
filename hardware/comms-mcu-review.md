@@ -76,7 +76,7 @@ Message plan per drive (ODrive-style): set_input_pos 1 kHz (controller to drive)
 | CAN-FD 1 / 5 Mbit/s (TCAN1042GV limit) | ~54 µs | ~12 % | ~95 % |
 | CAN-FD 1 / 8 Mbit/s (needs an 8 Mbit/s transceiver) | ~46 µs | ~10 % | ~81 % |
 
-Keep each bus below about 60–70 % load. Arbitration, ACK and inter-frame bits always run at the 1 Mbit/s nominal rate, so a faster data phase helps little with short frames. Options: one packed 64-byte command frame per cycle carrying all setpoints, with one reply per drive carrying position, velocity and torque (~65–70 % on one bus); two buses of four drives (~48 % each); or lower update rates. The firmware protocol is still to be designed. The CubeMX FDCAN1 setting is already 1 Mbit/s nominal and 5 Mbit/s data with bit-rate switching.
+Keep each bus below about 60–70 % load. Arbitration, ACK and inter-frame bits always run at the 1 Mbit/s nominal rate, so a faster data phase helps little with short frames. Options: one packed 64-byte command frame per cycle carrying all setpoints, with one reply per drive carrying position, velocity and torque (~65–70 % on one bus); two buses of four drives (~48 % each); or lower update rates. The protocol is now drafted in [docs/can-protocol.md](../docs/can-protocol.md): one bus per leg (5 drives), one broadcast SETPOINT plus one STATUS per drive, about 57 % worst case at 1 / 2.5 Mbit/s. The CubeMX FDCAN1 setting is already 1 Mbit/s nominal and 5 Mbit/s data with bit-rate switching.
 
 ## Firmware and first-board checks
 
