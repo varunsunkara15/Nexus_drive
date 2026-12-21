@@ -74,6 +74,21 @@ These are the intended targets. Values still marked **TBD** will be filled in as
 | Communication | CAN-FD (TCAN1042GV), daisy chain through J3 (in) and J10 (out), JST GH 4-pin, ODrive S1 pinout, Bluetooth (BM78) |
 | Board dimensions | Ø90 mm round with a flat edge on the gearbox side, 4 × M3 mounting holes (see [PCB plan](#pcb-plan-new-board)) |
 
+### Firmware goals
+
+We write our own firmware instead of running ODrive's, because ODrive's CAN messages leave too little room on the bus. The legs alone would fill it, and the torso we add later needs bus capacity too. **The main target is to cut the CAN bus load per drive.**
+
+- **Robot:** 10 DOF legs, **one CAN-FD bus per leg** (5 drives per bus). A torso bus comes later.
+- **Bus:** 1 Mbit/s nominal / 2.5 Mbit/s data, 1 kHz control loop to the main controller.
+- **The same information as the ODrive messages we use today:**
+  - input position: 1 kHz, controller to drive
+  - encoder estimate (position, velocity): 1 kHz, drive to controller
+  - torque: 1 kHz, drive to controller
+  - heartbeat (state, errors): 100 Hz, drive to controller
+
+  With ODrive's messages, 3 drives already use about 70–80 % of a bus, and a 5-drive leg would need about 122 %.
+- **Our protocol:** one command frame for the whole bus, plus one status frame per drive that replaces encoder estimate, torque and heartbeat. Target: **≤ 60 % per leg bus**; the v1 draft is ≈ 57 % worst case. See [docs/can-protocol.md](docs/can-protocol.md).
+
 ### Power-up rule: always precharge, never hot-plug
 
 ⚠️ The board has **no tall bulk capacitors** (lead's decision, N46). As on moteus x1, the battery bus is only the 36 × 4.7 µF ceramic bank plus a small RC damper. Ceramics have almost no internal resistance, so if the XT60 is plugged into a **live** battery, the battery lead and the ceramics ring like a spring and the bus overshoots to **about 81–86 V**. That is above the 80 V MOSFET rating and can destroy the board.
