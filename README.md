@@ -214,6 +214,7 @@ Reviewed at commit `0963956`: everything since the 9 Dec schematic review. **The
 - [ ] **P12, M1, M2: mech answers.** Back-side clearance, shaft height and magnet, hole size and heat-sink area. M1 blocks the encoder board order.
 - [ ] **P10:** D6 height under the heat-sink gap pad.
 - [ ] **LCSC numbers on both boards**, and the J10 footprint refresh, R64 position and silkscreen items from the open list.
+- [ ] **FL1: swap the CAN choke to the plain TDK ACT1210-510-2P-TL00** *(added 23 Dec; found by the USB-CAN adapter team)*. The ACT1210**D**-510-2P-TL00 in `hardware/can_fd.kicad_sch` is TDK's automotive variant and is not listed at LCSC or JLCPCB. The ACT1210-510-2P-TL00 (LCSC `C95572`, JLC Extended) has the same 51 µH, pinout (windings 1–4, 2–3) and land pattern, with 0.7 Ω per line instead of 3.0 Ω and 200 mA instead of 115 mA. The adapter checked the land pattern against the datasheet (see Nexus_usb_can README, *Footprint checks*). So it's a value/MPN change. Rename the footprint to drop the "D", and update the BOM and `hardware/comms-mcu-review.md`. The placement doesn't change.
 
 ### Firmware: CAN timing must match the robot
 
