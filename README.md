@@ -40,6 +40,7 @@ Nexus_drive/
 │   ├── power-stage.md            Power stage design notes
 │   ├── pcb-routing-handoff.md    PCB routing state, fixed items, plan and open problems (20 Dec)
 │   ├── usb-adapter-notes.md      Drive-side items from the USB-CAN adapter work
+│   ├── lcsc-parts.md             LCSC numbers, stock and replacements for both boards (31 Dec)
 │   ├── firmware-plan.md          Firmware steps 2-9: what each step contains, what blocks it (23 Dec)
 │   └── review-history.md         Older schematic reviews and layout history (closed items)
 ├── LICENSES/, NOTICE.md          Attribution for files derived from mjbots moteus (Apache-2.0)
@@ -105,8 +106,10 @@ Older reviews and their closed items are in [docs/review-history.md](docs/review
 
 **Parts**
 - [ ] **SW1:** use Nidec Copal CHS-01TB (LCSC C2680613) and change the footprint to `SW_DIP_SPSTx01_Slide_Copal_CHS-01B_W7.62mm_P1.27mm`; the present footprint fits no real part (U9 in [docs/usb-adapter-notes.md](docs/usb-adapter-notes.md)). SW1 is also set to **"Exclude from BOM"** in `can_fd.kicad_sch`, so it would not be ordered or fitted. Clear that setting.
-- [ ] **FL1:** change to TDK ACT1210-510-2P-TL00 (LCSC C95572). Same land pattern.
-- [ ] **LCSC numbers:** missing on 192 of the 200 fitted main-board parts (67 different MPNs) and on all 4 encoder-board parts. On the encoder board, C1, C2 and J1 have no MPN either.
+- [x] **FL1:** changed to TDK ACT1210-510-2P-TL00 (LCSC C95572) on 31 Dec. Same land pattern.
+- [ ] **LCSC numbers:** found for every part that has an MPN; list, stock and replacements are in [docs/lcsc-parts.md](docs/lcsc-parts.md) (31 Dec). Still to do: enter them in both schematics. J9/J1 wait for M1.
+- [ ] **Stock problems (31 Dec):** U1 STM32G474MET6 has **0** at JLCPCB and D10 SMBJ51D has **0**; Q1–Q6 are enough for 3 boards, U10 (BM78) for 5, U7 for 28. Suggestions are in the same file.
+- [ ] **TH1/TH2: wrong size.** CMFB103F3950FANT is an 0805 part on an 0603 footprint. Change to SDNT1608X103F3950FTF (C279936), 0603 with the same 10 kΩ / B 3950.
 - [ ] **N50:** check the J3/J10 pinout against a real ODrive S1.
 
 **Final checks**
@@ -138,7 +141,7 @@ Older reviews and their closed items are in [docs/review-history.md](docs/review
 - [ ] No licence is chosen yet, although the introduction calls the project open hardware.
 
 **Branches**
-- [ ] The `firmware` branch (CAN protocol v1 draft, 22 Dec) and the comms owner's firmware steps 1, 2, 7 and 8 still have to be merged into `main`. The protocol draft proposes our own protocol as the answer to U8, while `docs/firmware-plan.md` recommends starting with ODrive CANSimple. Agree on one with the lead, then update the plan.
+- [ ] The `firmware` branch (CAN protocol v1 draft, 22 Dec) still has to be merged into `main`. The comms owner's firmware steps 1, 2, 7 and 8 were merged on 31 Dec. The protocol draft proposes our own protocol as the answer to U8, while `docs/firmware-plan.md` recommends starting with ODrive CANSimple. Agree on one with the lead, then update the plan.
 
 ### Open questions for other teams (13 Dec 2026)
 
@@ -280,7 +283,7 @@ Reviewed at commit `0963956`: everything since the 9 Dec schematic review. **The
 - [ ] **P12, M1, M2: mech answers.** Back-side clearance, shaft height and magnet, hole size and heat-sink area. M1 blocks the encoder board order.
 - [ ] **P10:** D6 height under the heat-sink gap pad.
 - [ ] **LCSC numbers on both boards**, and the J10 footprint refresh, R64 position and silkscreen items from the open list.
-- [ ] **FL1: swap the CAN choke to the plain TDK ACT1210-510-2P-TL00** *(added 23 Dec; found by the USB-CAN adapter team)*. The ACT1210**D**-510-2P-TL00 in `hardware/can_fd.kicad_sch` is TDK's automotive variant and is not listed at LCSC or JLCPCB. The ACT1210-510-2P-TL00 (LCSC `C95572`, JLC Extended) has the same 51 µH, pinout (windings 1–4, 2–3) and land pattern, with 0.7 Ω per line instead of 3.0 Ω and 200 mA instead of 115 mA. The adapter checked the land pattern against the datasheet (see Nexus_usb_can README, *Footprint checks*). So it's a value/MPN change. Rename the footprint to drop the "D", and update the BOM and `hardware/comms-mcu-review.md`. The placement doesn't change.
+- [x] **FL1: swap the CAN choke to the plain TDK ACT1210-510-2P-TL00** *(added 23 Dec; found by the USB-CAN adapter team)*. *Done 31 Dec in the schematic, PCB, footprint and parts notes; the pads and placement are unchanged. The original note follows.* The ACT1210**D**-510-2P-TL00 in `hardware/can_fd.kicad_sch` is TDK's automotive variant and is not listed at LCSC or JLCPCB. The ACT1210-510-2P-TL00 (LCSC `C95572`, JLC Extended) has the same 51 µH, pinout (windings 1–4, 2–3) and land pattern, with 0.7 Ω per line instead of 3.0 Ω and 200 mA instead of 115 mA. The adapter checked the land pattern against the datasheet (see Nexus_usb_can README, *Footprint checks*). So it's a value/MPN change. Rename the footprint to drop the "D", and update the BOM and `hardware/comms-mcu-review.md`. The placement doesn't change.
 
 ### Firmware: CAN timing must match the robot
 

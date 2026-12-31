@@ -6,7 +6,7 @@ Current design of the communications, MCU and sensing parts of Nexus Drive. The 
 
 | Part | Choice and reason |
 | --- | --- |
-| FL1, CAN choke | TDK ACT1210D-510-2P-TL00 (51 µH, CAN-FD rated). Windings 1–4 = CANH, 2–3 = CANL. [TDK ACT1210D](https://product.tdk.com/en/search/emc/emc/cmf_cmc/info?part_no=ACT1210D-510-2P-TL00) |
+| FL1, CAN choke | TDK ACT1210-510-2P-TL00 (51 µH, CAN-FD rated). Windings 1–4 = CANH, 2–3 = CANL. [TDK ACT1210](https://product.tdk.com/en/search/emc/emc/cmf_cmc/info?part_no=ACT1210-510-2P-TL00) |
 | CAN termination | 120 Ω (R3) through JP2. Close JP2 only on the two drives at the physical bus ends; unpowered, CANH–CANL should read about 60 Ω. Revisit split termination only if the harness fails EMC testing. |
 | Y1, crystal | Abracon ABM8-16.000MHZ-9-D1G-T: 16 MHz, 9 pF load, ±10 ppm, −40 to +85 °C. C1/C3 = 10 pF C0G (5 pF in series + about 4 pF stray). Start-up margin gm_crit ≈ 0.41 mA/V against 1.5 mA/V max (DS12288 Table 41). [ABM8](https://abracon.com/Resonators/abm8.pdf) · [ST AN2867](https://www.st.com/resource/en/application_note/cd00221665-oscillator-design-guide-for-stm8afals-stm32-mcus-and-mpus-stmicroelectronics.pdf) |
 | D7, motor NTC ESD | Nexperia PESD5V0S1BA,115 (5 V bidirectional, SOD-323). [Datasheet](https://assets.nexperia.com/documents/data-sheet/PESD5V0S1BA.pdf) |

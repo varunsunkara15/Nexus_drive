@@ -3515,7 +3515,7 @@
 				)
 			)
 		)
-		(property "Value" "ACT1210D-510-2P-TL00"
+		(property "Value" "ACT1210-510-2P-TL00"
 			(at 132.588 105.156 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3525,7 +3525,7 @@
 				)
 			)
 		)
-		(property "MPN" "ACT1210D-510-2P-TL00"
+		(property "MPN" "ACT1210-510-2P-TL00"
 			(at 127 100.33 0)
 			(effects
 				(font
@@ -3534,7 +3534,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "nexus_drive:L_CommonMode_TDK_ACT1210D"
+		(property "Footprint" "nexus_drive:L_CommonMode_TDK_ACT1210"
 			(at 127 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -3546,7 +3546,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://product.tdk.com/en/search/emc/emc/cmf_cmc/info?part_no=ACT1210D-510-2P-TL00"
+		(property "Datasheet" "https://product.tdk.com/en/search/emc/emc/cmf_cmc/info?part_no=ACT1210-510-2P-TL00"
 			(at 127 100.33 0)
 			(hide yes)
 			(show_name no)

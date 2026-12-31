@@ -1,16 +1,16 @@
-(footprint "L_CommonMode_TDK_ACT1210D"
+(footprint "L_CommonMode_TDK_ACT1210"
 	(version 20240108)
 	(generator "pcbnew")
 	(generator_version "8.0")
 	(layer "F.Cu")
-	(descr "TDK ACT1210D common mode choke, 3.2x2.5mm body, land pattern per TDK datasheet cmf_automotive_signal_act1210d_en (pads 1.05x0.6mm, 4.1mm overall width, 2.0mm inner gap, 0.4mm row gap). Pins: 1 top-left, 2 bottom-left, 3 bottom-right, 4 top-right. Windings 1-4 and 2-3.")
-	(tags "common mode choke CAN TDK ACT1210D")
+	(descr "TDK ACT1210 common mode choke, 3.2x2.5mm body, land pattern per TDK datasheet cmf_automotive_signal_act1210d_en (pads 1.05x0.6mm, 4.1mm overall width, 2.0mm inner gap, 0.4mm row gap). Pins: 1 top-left, 2 bottom-left, 3 bottom-right, 4 top-right. Windings 1-4 and 2-3.")
+	(tags "common mode choke CAN TDK ACT1210")
 	(property "Reference" "REF**"
 		(at 0 -2.2 0)
 		(layer "F.SilkS")
 		(effects (font (size 1 1) (thickness 0.15)))
 	)
-	(property "Value" "L_CommonMode_TDK_ACT1210D"
+	(property "Value" "L_CommonMode_TDK_ACT1210"
 		(at 0 2.2 0)
 		(layer "F.Fab")
 		(effects (font (size 1 1) (thickness 0.15)))

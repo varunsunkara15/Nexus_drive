@@ -39399,12 +39399,12 @@
 			)
 		)
 	)
-	(footprint "nexus_drive:L_CommonMode_TDK_ACT1210D"
+	(footprint "nexus_drive:L_CommonMode_TDK_ACT1210"
 		(layer "B.Cu")
 		(uuid "7c2f18e4-b430-4c64-b79f-2b21882d1335")
 		(at 183 104 180)
-		(descr "TDK ACT1210D common mode choke, 3.2x2.5mm body, land pattern per TDK datasheet cmf_automotive_signal_act1210d_en (pads 1.05x0.6mm, 4.1mm overall width, 2.0mm inner gap, 0.4mm row gap). Pins: 1 top-left, 2 bottom-left, 3 bottom-right, 4 top-right. Windings 1-4 and 2-3.")
-		(tags "common mode choke CAN TDK ACT1210D")
+		(descr "TDK ACT1210 common mode choke, 3.2x2.5mm body, land pattern per TDK datasheet cmf_automotive_signal_act1210d_en (pads 1.05x0.6mm, 4.1mm overall width, 2.0mm inner gap, 0.4mm row gap). Pins: 1 top-left, 2 bottom-left, 3 bottom-right, 4 top-right. Windings 1-4 and 2-3.")
+		(tags "common mode choke CAN TDK ACT1210")
 		(property "Reference" "FL1"
 			(at 0 2.4 180)
 			(layer "B.SilkS")
@@ -39417,7 +39417,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "ACT1210D-510-2P-TL00"
+		(property "Value" "ACT1210-510-2P-TL00"
 			(at 0 -2.2 0)
 			(layer "B.Fab")
 			(uuid "ec968563-e2ad-4dc0-ba25-32282ae228c3")
@@ -39429,7 +39429,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://product.tdk.com/en/search/emc/emc/cmf_cmc/info?part_no=ACT1210D-510-2P-TL00"
+		(property "Datasheet" "https://product.tdk.com/en/search/emc/emc/cmf_cmc/info?part_no=ACT1210-510-2P-TL00"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -39455,7 +39455,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "ACT1210D-510-2P-TL00"
+		(property "MPN" "ACT1210-510-2P-TL00"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
