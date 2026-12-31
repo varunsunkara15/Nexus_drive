@@ -31,13 +31,16 @@ Nexus_drive/
 │   ├── fp-lib-table, sym-lib-table   Project library tables
 │   └── lib/                      Project-local symbol and footprint libraries (moteus)
 ├── firmware/
-│   ├── STM32G474 Pinout.ioc      STM32CubeMX pin and clock configuration for the MCU
-│   └── Core/                     Status LED driver (nexus_status_led.c/.h)
+│   ├── nexus_drive.ioc           STM32CubeMX pin and clock configuration (CMake project)
+│   ├── CMakeLists.txt, CMakePresets.json   Build: presets Debug/Release (drive) and Nucleo (NUCLEO-G474RE)
+│   ├── Core/                     main.c (CubeMX) + own code: status LED driver, NUCLEO support
+│   └── Drivers/                  STM32G4 HAL and CMSIS (copied by CubeMX, only the files used)
 ├── sim/                          ngspice hot-plug simulations and results
 ├── docs/
 │   ├── power-stage.md            Power stage design notes
 │   ├── pcb-routing-handoff.md    PCB routing state, fixed items, plan and open problems (20 Dec)
 │   ├── usb-adapter-notes.md      Drive-side items from the USB-CAN adapter work
+│   ├── firmware-plan.md          Firmware steps 2-9: what each step contains, what blocks it (23 Dec)
 │   └── review-history.md         Older schematic reviews and layout history (closed items)
 ├── LICENSES/, NOTICE.md          Attribution for files derived from mjbots moteus (Apache-2.0)
 └── README.md
@@ -83,6 +86,59 @@ These are the intended targets. Values still marked **TBD** will be filled in as
 ## Open items (10 Dec 2026)
 
 Older reviews and their closed items are in [docs/review-history.md](docs/review-history.md).
+
+### Pending before ordering (31 Dec 2026)
+
+**Not ready to order.** The schematic is signed off, but the main board routing is about half done. This is the short list; details are in the items further down. Counted on `main` at `47b9a98` with `kicad-cli pcb drc --refill-zones --severity-all`: **207 unconnected, 1 clearance error (RT1)**. ERC: 0 errors, 12 warnings. Encoder board: fully routed, 0 errors.
+
+**Main board routing**
+- [ ] **Power side (power owner):** battery input and V+/GNDPWR, gate drive, current sensing, U7 12 V supply, brake chopper, damper.
+- [ ] **Logic side (owner to be agreed; with the power owner since 20 Dec):** the 7 PWM/GATE_EN lines from U1 to U5, encoders, Bluetooth, LEDs, SWD, CAN_TX/RX/STB and TEMP_MOTOR.
+- [ ] **RT3 (comms/MCU owner's OK needed):** connect C18 and U5.25 (GND). This needs the nFAULT via moved, to about (23.65, 4.35).
+- [ ] **RT1:** choose the fix for the C77.2 → U7.2 clearance error.
+
+**Mech answers**
+- [ ] **M1:** shaft height and magnet. Blocks the encoder board order.
+- [ ] **M2:** Ø22 mm hole and heat-sink area. A change here can undo finished power routing, so it is needed early.
+- [ ] **M3 (P12):** clearance and access on the back side.
+- [ ] **P10:** height of D6 under the heat-sink gap pad.
+
+**Parts**
+- [ ] **SW1:** use Nidec Copal CHS-01TB (LCSC C2680613) and change the footprint to `SW_DIP_SPSTx01_Slide_Copal_CHS-01B_W7.62mm_P1.27mm`; the present footprint fits no real part (U9 in [docs/usb-adapter-notes.md](docs/usb-adapter-notes.md)). SW1 is also set to **"Exclude from BOM"** in `can_fd.kicad_sch`, so it would not be ordered or fitted. Clear that setting.
+- [ ] **FL1:** change to TDK ACT1210-510-2P-TL00 (LCSC C95572). Same land pattern.
+- [ ] **LCSC numbers:** missing on 192 of the 200 fitted main-board parts (67 different MPNs) and on all 4 encoder-board parts. On the encoder board, C1, C2 and J1 have no MPN either.
+- [ ] **N50:** check the J3/J10 pinout against a real ODrive S1.
+
+**Final checks**
+- [ ] Silkscreen clean-up (about 320 warnings), R64 position, J10 footprint refresh.
+- [ ] 0 unconnected and 0 violations, schematic parity clean, lead review, then Gerbers, BOM and pick-and-place files.
+
+### Repo housekeeping (checked 31 Dec 2026)
+
+**Out-of-date documents**
+- [ ] `hardware/comms-mcu-review.md` is behind the design:
+  - termination is SW1, not JP2;
+  - Y1 is YXC X322516MLB4SI with 12 pF load caps, not Abracon with 10 pF;
+  - J3 is the 6-pin PH connector there; it is now J3 + J10, 4-pin GH;
+  - the MA702 is on the encoder board, not U6 on the main board;
+  - VREF is on +3VA, not +3V;
+  - the overvoltage trip is 53–54 V, not 56–58 V;
+  - CAN data rate is 2.5 Mbit/s, not 5 Mbit/s.
+- [ ] `hardware/CHANGES.txt` and `CHANGES_connectors.txt` describe connectors and jumpers that no longer exist (8-pin J3, 12-pin J5). Move them to `docs/review-history.md` or delete them.
+- [ ] Two text notes in `stm32g474.kicad_sch` still name `STM32G474 Pinout.ioc`; the file is now `firmware/nexus_drive.ioc`.
+
+**Duplicate or misleading files**
+- [ ] The top-level `lib/` folder is an old copy of `hardware/lib/`. Both KiCad projects use only files under `hardware/`. Delete `lib/`.
+- [ ] `sim/run_sims.py` (hot-plug part), `sim/results.md` and `sim/out/` come from the model with the TVS reversed (E4 = S5). Mark them as superseded or remove them.
+
+**This README**
+- [ ] Items to close or merge: "R61 damper overheats" (done as E1), P11 (answered by E2), and the pairs M1/S1, M2/S2, M3/P12, E4/S5.
+- [ ] S1 still says the planned magnet is Ø8 × 3 mm; M1 says that one does not fit and asks for Ø6 × 1.5 mm.
+- [ ] Coordinates use two conventions. The heat-sink area in M2 (y −30.2 to −11.4) has **+y up**, as in the CAD; the PCB positions (FETs at y +16 and +25.5, H5, J9) have **+y down**, as in KiCad. Use one, or say which each time. Mech should read M2 as +y up.
+- [ ] No licence is chosen yet, although the introduction calls the project open hardware.
+
+**Branches**
+- [ ] The `firmware` branch (CAN protocol v1 draft, 22 Dec) and the comms owner's firmware steps 1, 2, 7 and 8 still have to be merged into `main`. The protocol draft proposes our own protocol as the answer to U8, while `docs/firmware-plan.md` recommends starting with ODrive CANSimple. Agree on one with the lead, then update the plan.
 
 ### Open questions for other teams (13 Dec 2026)
 
@@ -138,7 +194,7 @@ Older reviews and their closed items are in [docs/review-history.md](docs/review
 - [ ] **RT1 (DRC):** the C77.2 → U7.2 GNDPWR track is 0.284 mm from U7.3 (rule "HV copper spacing" wants 0.3). A Power-class track cannot enter a 0.5 mm-pitch pin and keep 0.3 mm from both neighbours. Choose one: a rule exception for pin entry, another C77 ground tie, or a DRC exclusion.
 - [ ] **RT2:** decide the VPH/TEMP/GNDA path before pouring In2 under the power stage. In2 near the bus is full; constraints are in the handoff file.
 - [ ] **RT3:** R12, R13, FB1, C11, C12, NT1 and JP3 are still parked outside the board, and C18 and U5.25 (GND) are not connected. Place them before ordering.
-- [ ] **RT4:** if MCU pins are swapped to ease routing, update `firmware/STM32G474 Pinout.ioc` and tell the comms/MCU owner (firmware uses the current pinout).
+- [ ] **RT4:** if MCU pins are swapped to ease routing, update `firmware/nexus_drive.ioc` (then regenerate the code in CubeMX) and tell the comms/MCU owner (firmware uses the current pinout).
 - [ ] **N26:** confirm on the PCB that no switching current crosses NT8. U7 is now fully on GNDPWR (N45), so this should be closed after routing.
 - [ ] **P9–P11** (leftover vias at X1/X3, D6 height, damper sizing): see the [PCB review](#pcb-review-12-dec-2026). P9 must be done before ordering.
 - [ ] **N50, N51, P12** (two CAN connectors like ODrive S1, termination switch, back-side clearance with mech): see [Requests from the lead](#requests-from-the-lead-12-dec-2026).
@@ -151,7 +207,7 @@ Older reviews and their closed items are in [docs/review-history.md](docs/review
     - Each drive's logic turns on at ≈ 30 V and draws current through the precharge resistor. With 8 drives on one precharge, 22 Ω stalls at ≈ 35 V, so keep it at **≤ 5 Ω** for 8 drives.
     - Resistor duty: ≈ 0.13 J per drive (≈ 1 J for 8), and ≈ 500 W for a moment at 5 Ω. It needs a pulse-rated part.
 - [ ] **Mech:** the magnet and shaft height (M1), the hole and heat-sink area (M2), the spring envelope, and the external encoder cable lengths (P5). See [Open questions for other teams](#open-questions-for-other-teams-13-dec-2026).
-- [ ] **Shaft through-hole (S1–S5):** see [Shaft through-hole rework](#shaft-through-hole-rework-9-10-dec-2026).
+- [ ] **Shaft through-hole (S1–S5):** see [Shaft through-hole rework](#shaft-through-hole-rework-910-dec-2026).
 
 **Simulation (comms/MCU owner, KiCad's built-in ngspice, `python sim/run_sims_dec.py` → [sim/results_dec.md](sim/results_dec.md))**
 - [x] (a) Normal power-up through the PDB precharge: ✅ no overshoot when the contact closes late enough. Design rules are under *Precharge* above.
@@ -165,8 +221,18 @@ Older reviews and their closed items are in [docs/review-history.md](docs/review
 - [ ] **Add LCSC numbers on BOTH boards** (main board and `hardware/encoder_board/`): most parts have only an MPN. JLCPCB assembly needs the LCSC C-number for every part. Recheck stock for C24–C26 and L2.
 
 **Firmware and bring-up**
-- [ ] **N43:** TIM1 break = all low sides on needs OISxN = 1, OISx = 0 and OSSI set; bench-test with the motor shorted at low voltage.
-- [ ] **N10:** start PWM at 15–20 kHz (decided 10 Dec). Sims D2 and C2 favour **20 kHz**: more margin against false OV trips at full battery, and less R61 heating than 15 kHz.
+- [x] **Firmware step 1 (20 Dec): project base.** CubeMX CMake project from `firmware/nexus_drive.ioc` (SYSCLK 160 MHz, FDCAN 80 MHz, team CAN timing from U5), status LED in the main loop. Builds with the CubeIDE 2.2 toolchain: 25.8 kB flash, 2.8 kB RAM.
+- [ ] **Firmware plan (23 Dec): steps 2-9 are in [docs/firmware-plan.md](docs/firmware-plan.md)** - 2 CAN-FD transport (U4 TDC, one timing table), 3 protocol layer + host tool (**blocked on U8**), 4 BM78 on USART3 and the DRV8353 on SPI4, 5 encoders (MA702 on SPI1, ports on SPI2/SPI3), 6 sensing, 7 TIM1 PWM and break (N43), 8 faults and state machine, 9 FOC. Order of work: step 2 first (NUCLEO loopback, needs nobody), then step 7, then the rest as parts and boards arrive.
+- [x] **Firmware step 2 (23 Dec): CAN-FD transport.** `firmware/Core/Src/nexus_can.c` - team bit timing in one table (1 Mbit/s nominal, 2.5 Mbit/s data, 87.5 % both phases, and a ready 5 Mbit/s row for U7), transmitter delay compensation (U4), one hardware range filter into RX FIFO 0, receive interrupt into a 16-frame queue, an 8-frame transmit queue, error counters, and bus-off recovery after 200 ms. The transceiver's STB pin is owned by this module, so nothing can reach the bus until the firmware says so. A CMake option picks the mode (`-DNEXUS_CAN_MODE=NORMAL|LOOPBACK_INT|LOOPBACK_EXT`); the NUCLEO preset defaults to internal loopback, which needs no transceiver and cannot disturb a live bus. A loopback build also runs a self-test (classic 8-byte and FD/BRS 64-byte frames echoed back) and then sends a 24-byte FD probe frame every 200 ms, with the result on the status LED (on a NUCLEO: LD2 at 5 Hz = failure). Drive build: 31.0 kB flash, 4.6 kB RAM. **Not yet run on hardware.**
+- [x] **Firmware step 7 (25 Dec): TIM1 PWM and the break path.** `firmware/Core/Src/nexus_pwm.c` - centre-aligned complementary PWM at **20 kHz** (N10), **500 ns dead time** as a safe starting value (DTG = 80; the DRV8353's own dead time adds to it, so both need measuring), and the break set up as N43 requires: a low on `DRV_nFAULT` turns the high sides off and the low sides on, the master output enable is cleared in hardware, and the fault **latches** until the firmware clears it and the fault line is high again. The module owns `GATE_EN` as well, so a break brakes the motor (gate driver still on) while `NexusPwm_Disable()` lets it coast (gate driver off). The fault pin is also polled as a backstop. A CMake option `-DNEXUS_PWM_DEMO=ON` adds a scope sequence (2 s off, 5 s at 25/50/75 % duty, 5 s of a 2 Hz three-phase sine, then a software break that is checked and cleared); it is on by default only for the NUCLEO, **because it enables the gate driver**. Drive build: 34.2 kB flash, 4.7 kB RAM. **Not yet run on hardware.**
+- [x] **Firmware step 8 (25 Dec): state machine, faults and safety limits.** `firmware/Core/Src/nexus_fault.c` - one supervisor that owns the drive state (idle, calibrating, ready, running, fault), a latching fault registry of 10 numbered faults, and the limits from the December sims in one place (OV 54 V as the slow second line behind the 53 V comparator, UV 30 V, 62 A limit derated to 50 % between 40 V and 36 V, the 100 us current ramp, FET 110 C / motor 100 C as starting values, 50 ms CAN command timeout). Each fault says whether the drive **brakes or coasts**, with the reason written next to it - those choices need the lead's agreement before the drive carries weight. The status LED now blinks the fault number (1 = gate driver ... 10 = internal), so a bench test needs no debugger, and `Error_Handler()` makes the power stage safe and blinks 10 instead of sitting dark. Measurements come in through `NexusFault_Update*()` calls that steps 5 and 6 will feed. Drive build: 35.3 kB flash, 4.7 kB RAM. **Not yet run on hardware.**
+- [ ] **Step 8 decisions for the lead and the team:** the **brake-or-coast table** per fault (braking on overvoltage, encoder loss and CAN timeout; coasting on undervoltage, overcurrent and over-temperature); the **temperature limits** (110 C FET, 100 C motor) against the FET and motor datasheets; and whether a CAN timeout should brake or hold the last position once the control loop exists.
+- [ ] **FW2: the VBUS_FAST comparator is not configured yet.** Sims D/E make the ~53 V hardware trip mandatory before the first motor spin (N36/N43), but `VBUS_FAST` (PA1) is only a `GPIO_Analog` pin in `nexus_drive.ioc`: no comparator, no DAC reference, no route to TIM1's second break input. That needs an `.ioc` change and a CubeMX regeneration, so it is its own step. The firmware overvoltage check in step 8 is the slower backstop, not a substitute.
+- [ ] **Step 2, 7 and 8 decisions to revisit:** retransmission is **off** (a retried frame on a 1 kHz control bus is already stale); a full receive queue drops the **newest** frame, which step 3 may reverse once frames have meaning; the FDCAN and TIM1-break interrupt handlers live in `nexus_can.c` and `nexus_pwm.c` because those NVIC boxes are not ticked in `nexus_drive.ioc` - if they ever are, delete those handlers or the link will fail; **TIM1 lock level is off** and should become level 1 (freezing dead time, break and idle levels until reset) once the dead time has been measured; the repetition counter is 0 and step 6 sets it when it picks the ADC trigger edge; **running is still allowed straight from idle**, which step 6 must refuse once the current-sense offsets need calibrating first.
+- [ ] **Firmware decisions waiting on other people:** **U8** - which CAN protocol the drive speaks (recommendation in the plan: start with ODrive CANSimple behind a swappable protocol layer); **the external encoder type** for the two J5 ports (team); **node-ID storage in flash**, to be designed with step 3.
+- [ ] **FW1: the NUCLEO-G474RE is not the drive's chip package.** It has a 24 MHz crystal (drive: 16 MHz), handled by the `Nucleo` preset. Its 64-pin STM32G474RE has no port E and no PD8–PD10, so on the NUCLEO there is **no SPI4 to the DRV8353** (PE12–14, nCS PD10), **no USART3_RX** (PE15), and no ADC inputs on PE8/PE9/PE11/PD8. Steps 3 and 4 need a NUCLEO remap (for example USART3_RX on PB11, the DRV8353 on SPI1/SPI3 pins), or wait for a drive board.
+- [ ] **N43:** TIM1 break = all low sides on needs OISxN = 1, OISx = 0 and OSSI set. *Set in firmware 25 Dec (step 7, `nexus_pwm.c`), with the break latching (no automatic output enable) and a software-break self-test.* **Still to do: the bench test** with the motor shorted at low voltage, and a check that pulling PB12 low really trips the break - the BKINP/BKP polarity pair is easy to get backwards, so the firmware also polls the pin as a backstop.
+- [x] **N10:** start PWM at 15–20 kHz (decided 10 Dec). Sims D2 and C2 favour **20 kHz**: more margin against false OV trips at full battery, and less R61 heating than 15 kHz. *Firmware set to 20 kHz on 25 Dec (step 7): centre-aligned, reload 4000 counts from the 160 MHz timer clock.*
 - [ ] **From sims D/E:** configure the VBUS_FAST hardware trip (≈ 53–54 V) before the first motor spin; limit the current slew rate (≈ 100 µs ramps); reduce the current limit at low battery.
 - [ ] **N29:** measure the +3.3 V current with both external encoders connected (U9 is a 300 mA part).
 - [ ] **N38:** MA702 for the prototype; consider MA730 (same footprint) at bring-up if low-speed smoothness needs it.

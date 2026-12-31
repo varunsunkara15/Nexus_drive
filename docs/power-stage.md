@@ -113,7 +113,7 @@ The phase power section has been copied into the schematic (sheets in [`hardware
 
 The netlist of these sheets was checked pin-for-pin against moteus x1. The only difference is the 6-PWM change below.
 
-**DC-link ceramic bank:** `DC Link Bank` sheet (`hardware/bulk_capacitance.kicad_sch`), copied from moteus x1: C39–C74, 36 × 4.7 µF 100 V 1206 (Murata GRJ31CC72A475KE01K), V+ to GNDPWR. On moteus they sit on the bottom side, directly under the six FETs. **Still not included:** the bulk electrolytic at the power input (see the [README](../README.md#note-bulk-capacitance-on-the-battery-bus)).
+**DC-link ceramic bank:** `DC Link Bank` sheet (`hardware/bulk_capacitance.kicad_sch`), copied from moteus x1: C39–C74, 36 × 4.7 µF 100 V 1206 (Murata GRJ31CC72A475KE01K), V+ to GNDPWR. On moteus they sit on the bottom side, directly under the six FETs. **Left out on purpose (N46):** there is no bulk electrolytic at the power input (see the power-up rule in the [README](../README.md#power-up-rule-always-precharge-never-hot-plug)).
 
 How the gate driver is wired:
 - **VDRAIN** senses V+ (used for the high-side VDS overcurrent monitor and charge pump). **VM** (driver supply) comes from the **`+12V`** rail, not from the battery (as on moteus x1). This keeps driver dissipation low. +12 V comes from the MAX17760 buck on the `Power Input` sheet.
@@ -122,7 +122,7 @@ How the gate driver is wired:
 
 ## MCU connections
 
-The MCU sheet (`hardware/stm32g474.kicad_sch`) holds an **STM32G474METx (LQFP-80)** with the pin assignment from `firmware/STM32G474 Pinout.ioc`.
+The MCU sheet (`hardware/stm32g474.kicad_sch`) holds an **STM32G474METx (LQFP-80)** with the pin assignment from `firmware/nexus_drive.ioc`.
 
 | Net | MCU pin | Function | DRV8353S / circuit |
 |---|---|---|---|

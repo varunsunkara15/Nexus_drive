@@ -35,15 +35,15 @@ Started 16 Dec 2026; **last updated 19 Dec 2026** (deep check of all items; see 
 
 - [ ] **U9 (found 19 Dec in the adapter's schematic review): SW1, the CAN termination switch, has no part number, and its footprint has no real part behind it.** The footprint `SW_DIP_SPSTx01_Slide_6.7x4.1mm_W8.61mm_P2.54mm_LowProfile` is drawn from the CTS 219 series, but CTS makes the 219 only from 2 positions up (CTS 219 datasheet, ordering table). The adapter now uses **Nidec Copal CHS-01TB** (1 position, gull wing, 6 V / 100 mA, LCSC C2680613) with KiCad's `SW_DIP_SPSTx01_Slide_Copal_CHS-01B_W7.62mm_P1.27mm` footprint. Use the same on the drive: change SW1's footprint and add MPN `CHS-01TB`. The PCB then needs the new footprint placed. Also worth checking the drive's other parts for missing MPNs at the same time.
 
-## To do on the drive: firmware (`firmware/STM32G474 Pinout.ioc` and init code)
+## To do on the drive: firmware (`firmware/nexus_drive.ioc` and init code)
 
-- [ ] **U4: Turn on transmitter delay compensation (TDC).**
+- [x] **U4: Turn on transmitter delay compensation (TDC). Done 23 Dec** in `firmware/Core/Src/nexus_can.c` (firmware step 2): the offset sits in the same table as the bit timing, 28 tq for 2.5 Mbit/s and 14 tq for 5 Mbit/s, and is applied with `HAL_FDCAN_ConfigTxDelayCompensation()` + `HAL_FDCAN_EnableTxDelayCompensation()` before the node starts. Not yet checked on hardware. The original note follows.
   - CubeMX doesn't set it. Call `HAL_FDCAN_ConfigTxDelayCompensation(h, offset, 0)`, then `HAL_FDCAN_EnableTxDelayCompensation(h)`, before `HAL_FDCAN_Start()`.
   - Put the offset at the data sample point, not just past the transceiver delay:
     - 2.5 Mbit/s at 87.5 %: **28 tq** (350 ns), the robot's value (stm32_zeuss `act_odrive.c`, `ODRV_TDC_OFFSET`);
     - 5 Mbit/s (16 tq) at 87.5 %: 14 tq.
   - The robot's first 5 Mbit/s attempt failed because the offset (20 tq = 250 ns) was past the end of the 200 ns bit.
-- [ ] **U5: Move the FDCAN timing to the team standard: 87.5 % in both phases.**
+- [x] **U5: Move the FDCAN timing to the team standard: 87.5 % in both phases.** Done 20 Dec: the .ioc has nominal 69/10/10 and data 2.5 Mbit/s 27/4/4. 23 Dec: the firmware now holds the timing in one table in `nexus_can.c` (the .ioc values are overwritten at start-up), with the 5 Mbit/s row ready and a `NexusCan_SetDataRate()` call to switch at runtime.
   - Values at the 80 MHz FDCAN clock, copied from the robot (stm32_zeuss `main.c`); the 5 Mbit/s row is calculated the same way:
 
     | Phase | Prescaler | Seg1 | Seg2 | SJW | tq/bit | Sample point |

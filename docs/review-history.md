@@ -33,7 +33,7 @@ This review covers the schematic at commit `200ccbd`. It was checked against the
 - [x] **N21: logic supplies.** Copied from moteus x1: MAX17760 (U7) V+ → +12 V, TPS629203 (U8) +12 V → +5 V, TPS629203 (U9) +5 V → +3.3 V, with test points TP1–TP3 and a 5 V bench input (J6, D11).
 - [x] **N22: DC-link capacitance.** `DC Link Bank` sheet: C39–C74, 36 × 4.7 µF 100 V (as moteus x1). Plus C83/C84, 2 × 100 µF 80 V bulk at the input (not on moteus). Simulation: hot-plug peak ≈ 60 V instead of 99 V (see `sim/results.md`).
 - [x] **N23: input TVS.** D10 SMBJ51D from V+ to GNDPWR (as moteus x1). Regen must still be limited in firmware (see N27).
-- [x] **N4: stop routing until N20–N23 are drawn.** N20–N23 are drawn. The old placement and routing were for the Ø65 outline, which does not fit the actuator, so the board is re-laid on the new outline (see [PCB plan](#pcb-plan-new-board)).
+- [x] **N4: stop routing until N20–N23 are drawn.** N20–N23 are drawn. The old placement and routing were for the Ø65 outline, which does not fit the actuator, so the board is re-laid on the new outline (see [PCB plan](../README.md#pcb-plan-new-board)).
 - [x] **N3: FL1 (TDK ACT1210D) pinout verified.** The TDK datasheet gives windings 1–4 and 2–3, which matches the symbol and footprint (pads 1/2 on one side, 4/3 on the other).
 
 ### 🟠 Should fix
@@ -91,7 +91,7 @@ This review covers branch `comms/bluetooth-bm78` at commit `34ca7fb`. That commi
 - [x] **N31: rail current (follows N29).** U9 (+3.3 V) stays TPS629203: the electrical lead confirmed on 2 Dec that 0.6 A is not needed there. Still to do: change U8 to **TPS629206** (0.6 A, same family and pinout per TI's device comparison table; TPS629203 is 0.3 A). Then recheck **U7 (MAX17760)**. It feeds the DRV8353 VM (about 35–60 mA) plus the whole +5 V rail. Confirm U7's rated output current against the new 5 V load. If the 12 V rail becomes the limit, choose a larger part. *Closed 2 Dec, see N31 (update).*
 - [x] **N32: bus voltage ceiling.** *Replaced by N36 (hardware trip at 52–54 V) and N40.* The FETs are 80 V, and U7's maximum input voltage is in the same range. D10 only absorbs short spikes, so regen (N27) must be capped by a firmware overvoltage trip at about 56–58 V, with a brake resistor if the motor can pump the bus above that.
 - [x] **N33: BM78 antenna and population.** Place U10 at a board edge with the antenna keep-out free of copper on every layer, as the Microchip layout guide requires. Check RF range inside the actuator housing. Also decide whether every one of the 12 drivers needs Bluetooth, or whether U10 is fitted only on debug boards. It adds cost and per-board pairing. **Decided 1 Dec: U10 is fitted on every board.** The antenna placement remains for the PCB stage. *Placed 3 Dec at the top edge with an all-layer keep-out. Check RF range in the closed housing on the first board.*
-- [ ] **N4 (rest): PCB.** About 90 new parts (36 DC-link capacitors, XT60, three regulators, BM78) need placing. Re-lay the power stage first, then route. Steps in the [PCB plan](#pcb-plan-new-board).
+- [ ] **N4 (rest): PCB.** About 90 new parts (36 DC-link capacitors, XT60, three regulators, BM78) need placing. Re-lay the power stage first, then route. Steps in the [PCB plan](../README.md#pcb-plan-new-board).
 
 ### 🟡 Housekeeping
 - [x] **N34:** D11's value says "US1B", but its MPN is STPS1H100A. Make them match. *Done 2 Dec, see below.*

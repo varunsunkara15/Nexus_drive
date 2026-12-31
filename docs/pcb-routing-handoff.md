@@ -159,4 +159,4 @@ GNDPWR / V+ / +12V / U7 / brake chopper / gates / shunts / pours, as before. Rem
   - Options: a rule exception for pad entry, tie C77 to GNDPWR another way, or a DRC exclusion.
 - **RT2: the In2 sense channel keep-outs were removed** (see section 2). Decide whether VPH/TEMP need a reserved In2 path before you pour In2 under the power stage.
 - **RT3: the 7 parked parts** in 3.1 are not on the board. DRC does not flag them, but the board can't be ordered like this.
-- **RT4: MCU pin swaps.** If you swap MCU pins to ease routing, update `firmware/STM32G474 Pinout.ioc` and tell the comms/MCU owner: firmware is being written against the current pinout.
+- **RT4: MCU pin swaps.** If you swap MCU pins to ease routing, update `firmware/nexus_drive.ioc` (then regenerate the code in CubeMX) and tell the comms/MCU owner: firmware is being written against the current pinout.
