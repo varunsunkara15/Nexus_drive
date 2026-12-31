@@ -185,18 +185,29 @@ Older reviews and their closed items are in [docs/review-history.md](docs/review
   - The U5 fan-out.
   - The 10-line MCU ↔ U5 bus on In2: SPI, CURR_A/B/C, +3VA, BRAKE. R17–R19 sit next to U5.
 
-  Main board DRC (`kicad-cli pcb drc --refill-zones`): 1 violation (RT1), 251 unconnected. Details, fixed items and the plan for the rest are in [docs/pcb-routing-handoff.md](docs/pcb-routing-handoff.md).
+  Main board DRC (`kicad-cli pcb drc --refill-zones`): 1 violation (RT1), 207 unconnected (21 Dec, after P9, RT2 and RT3; was 251). Details, fixed items and the plan for the rest are in [docs/pcb-routing-handoff.md](docs/pcb-routing-handoff.md).
 - [ ] **Rest of the routing: power owner (from 20 Dec).** Follow the plan in the handoff file. The comms/MCU owner moves to firmware.
 - [ ] **Changes made in the power area while routing; please check:**
   - 19 Dec: C91 → (17.7, 3.4), C23 → (13.25, 0.6), R45 → (19.25, −2.05). The C77 GND via was removed (C77.2 → U7.2 on F). U7's EP via moved into the EP. The +12V tail was rerouted outside the H5 standoff keep-out.
   - 20 Dec: a dead GNDPWR F stub at (24.81, 6.62–7.42) was deleted (its via is kept). The U5 pin-39 track is now 0.2 mm wide from the pad tip.
   - Courtyard fixes: R53 → (−2.9, −19.85), C13 → (1.5, −12.0), TP13 → (6.6, −11.65).
 - [ ] **RT1 (DRC):** the C77.2 → U7.2 GNDPWR track is 0.284 mm from U7.3 (rule "HV copper spacing" wants 0.3). A Power-class track cannot enter a 0.5 mm-pitch pin and keep 0.3 mm from both neighbours. Choose one: a rule exception for pin entry, another C77 ground tie, or a DRC exclusion.
-- [ ] **RT2:** decide the VPH/TEMP/GNDA path before pouring In2 under the power stage. In2 near the bus is full; constraints are in the handoff file.
+- [x] **RT2:** decide the VPH/TEMP/GNDA path before pouring In2 under the power stage. In2 near the bus is full; constraints are in the handoff file.
+  *Done 21 Dec (power owner): routed on In2, 0.2 mm tracks, DRC clean.*
+  - **East:** VPH_A, VPH_B and GNDA run as one 0.5 mm-pitch bundle down the east side (x ≈ 29–33). The bundle passes between the GNDPWR vias at y +7.4 and the J7 V+ pin, then turns west along y ≈ +33. VPH_C runs on its own just outside the bundle.
+  - **Divider end:** VPH_A/B pick up R29/R30 and R33/R34 through vias at y +31. VPH_C has one via at R37 and one at R38, joined on In2. GNDA has vias at R38.2, R34.2 and R30.2.
+  - **West:** TEMP_FET_HS, TEMP_FET_LS and GNDA run west of the shaft hole (x −12 to −18) down to TH1/TH2. The thermistor vias sit between the B DC-link cap pads.
+  - **MCU end:** the TEMP filter parts (R27, R31, C32, C34, C35) are hooked up on B, with short In2 hops where B is full.
+  - **GNDA star:** GNDA is one tree. It meets GND only at NT1, which moved to (−7.0, −14.55) on B, by C35 and C11's GND via. The east and west GNDA join on B over the north side of U1. The two lanes are not joined at the dividers, so there is no ground loop.
+  - **Keep In2 clear:** don't pour In2 under the power stage over these lanes.
 - [ ] **RT3:** R12, R13, FB1, C11, C12, NT1 and JP3 are still parked outside the board, and C18 and U5.25 (GND) are not connected. Place them before ordering.
+  *21 Dec (power owner): all 7 parts are placed and connected, DRC clean.*
+  - **Placed:** R12/R13 on F under U1. FB1 and C11 on F by the FB1 +3VA via. C12 on B at (−20.75, −14). NT1 as in RT2. JP3 on F at (−8.0, −26.0), tied to TP6/EAN and GND.
+  - **Still open: C18 and U5.25.** Pin 25 sits between the +3VA and nFAULT F tracks at 0.5 mm pitch. The via column at x 23 and R17–R19 leave no via spot. The fix needs the MCU ↔ U5 bus-end vias moved, e.g. the nFAULT via to about (23.65, 4.35) with an In2 reroute. That is the comms/MCU owner's bus, so it needs their OK.
+  - **TEMP_MOTOR is not routed yet:** R39 ↔ R35 ↔ C35 ↔ U1.34.
 - [ ] **RT4:** if MCU pins are swapped to ease routing, update `firmware/nexus_drive.ioc` (then regenerate the code in CubeMX) and tell the comms/MCU owner (firmware uses the current pinout).
 - [ ] **N26:** confirm on the PCB that no switching current crosses NT8. U7 is now fully on GNDPWR (N45), so this should be closed after routing.
-- [ ] **P9–P11** (leftover vias at X1/X3, D6 height, damper sizing): see the [PCB review](#pcb-review-12-dec-2026). P9 must be done before ordering.
+- [ ] **P10–P11** (D6 height, damper sizing): see the [PCB review](#pcb-review-12-dec-2026). P9 done 21 Dec.
 - [ ] **N50, N51, P12** (two CAN connectors like ODrive S1, termination switch, back-side clearance with mech): see [Requests from the lead](#requests-from-the-lead-12-dec-2026).
 - [ ] **R61 damper overheats:** see E1 and E2 in [Open questions for other teams](#open-questions-for-other-teams-13-dec-2026).
 
@@ -240,6 +251,56 @@ Older reviews and their closed items are in [docs/review-history.md](docs/review
 
 **Docs**
 - [ ] **N19:** commit the literature review (moteus, ODrive, ODESC, ODRI, Tinymovr, VESC, GIM6010) to `docs/`.
+
+## Lead review (21 Dec 2026)
+
+Reviewed at commit `0963956`: everything since the 9 Dec schematic review. **The schematic is signed off. The board is not ready to order:** the logic side is routed, and the power side is half done (251 unconnected, by the team's own DRC). The list below is the gate for ordering. Nothing on it is a design change; it is finishing work plus a few checks.
+
+### What was done since 9 Dec (accepted)
+
+| Date | Work | Verdict |
+| --- | --- | --- |
+| 10 Dec | N44 (C91 on VM), N45 (R50/C80/C81 to GNDPWR), N47 (VREF on +3VA), N49 (spec table) | Accepted |
+| 10 Dec | N46: no tall capacitors, moteus approach: RC damper plus the PDB precharge rule | Accepted. The power-up rule in this README is now a robot operating rule |
+| 10–11 Dec | Ø22 mm shaft hole, power stage moved 3 mm, MA702 on a bridged encoder board | Accepted. The encoder board is fully routed with DRC 0 |
+| 13 Dec | Simulations A–F | Good work. Results feed the precharge, PWM and firmware items below |
+| 14 Dec | N50 (two GH CAN connectors, ODrive S1 pinout), N51 (SW1 slide switch), E1 (R61–R64, 4 × 0.39 Ω 1 W), E2 (damper kept at 8 caps) | Accepted. Values checked in the schematic |
+| 17 Dec | In1/In2 plane split | Accepted |
+| 18 Dec | Crystal YXC X322516MLB4SI with 12 pF load caps | Accepted: 2 × (9 − 3) pF = 12 pF, and the same part as the USB-CAN adapter |
+| 18–20 Dec | Logic-side routing and the handoff file | Accepted. The handoff file is clear enough for someone else to finish the board |
+
+### Must do before ordering
+
+- [ ] **Finish the routing** (power owner), following [docs/pcb-routing-handoff.md](docs/pcb-routing-handoff.md). Order only at **0 unconnected and 0 violations** with `kicad-cli pcb drc --refill-zones --severity-all`.
+- [ ] **RT3: place the 7 parked parts.** Checked in the PCB file: JP3, R12, R13, FB1, C11, C12 and NT1 still sit 70–80 mm outside the board. Also C18 and U5.25 (GND) are unconnected. DRC doesn't flag parked parts, so check this by eye before ordering. *21 Dec (power owner): the 7 parts are placed and connected. C18 / U5.25 are still open (see RT3 above).*
+- [x] **P9:** *Done 21 Dec (power owner): the 7 vias at y +36 mm by X1/X3 and the dangling GNDPWR via at (−6.7, +11.1) deleted. `--severity-all` DRC: 0 hole-to-hole warnings.* Checked in the PCB file: a via at (11.3, 36.0) overlaps X3's pin-1 hole (−0.03 mm between drill edges), and four vias at X1 are 0.10–0.20 mm from its hole. Delete them.
+- [ ] **RT1:** pick one of the three options in the handoff file. A DRC exclusion is fine, if it carries a comment saying why.
+- [x] **RT2:** decide the VPH/TEMP/GNDA path before In2 is poured under the power stage. *Done 21 Dec (power owner): routed on In2; see RT2 above.*
+- [ ] **N50: confirm the CAN pinout against a real S1** before ordering, as the item itself says.
+- [ ] **P12, M1, M2: mech answers.** Back-side clearance, shaft height and magnet, hole size and heat-sink area. M1 blocks the encoder board order.
+- [ ] **P10:** D6 height under the heat-sink gap pad.
+- [ ] **LCSC numbers on both boards**, and the J10 footprint refresh, R64 position and silkscreen items from the open list.
+- [ ] **FL1: swap the CAN choke to the plain TDK ACT1210-510-2P-TL00** *(added 23 Dec; found by the USB-CAN adapter team)*. The ACT1210**D**-510-2P-TL00 in `hardware/can_fd.kicad_sch` is TDK's automotive variant and is not listed at LCSC or JLCPCB. The ACT1210-510-2P-TL00 (LCSC `C95572`, JLC Extended) has the same 51 µH, pinout (windings 1–4, 2–3) and land pattern, with 0.7 Ω per line instead of 3.0 Ω and 200 mA instead of 115 mA. The adapter checked the land pattern against the datasheet (see Nexus_usb_can README, *Footprint checks*). So it's a value/MPN change. Rename the footprint to drop the "D", and update the BOM and `hardware/comms-mcu-review.md`. The placement doesn't change.
+
+### Firmware: CAN timing must match the robot
+
+*Done 20–23 Dec (comms/MCU owner): `firmware/nexus_drive.ioc` and `nexus_can.c` use this table, with the TDC offsets below. Not yet run on hardware. The original note follows.*
+
+`firmware/STM32G474 Pinout.ioc` still has **1 Mbit/s at 80 % and 5 Mbit/s data at 75 %** (nominal 1 + 63 + 16 tq, data 1 + 11 + 4 tq at 80 MHz). Since 17 Dec the team standard is **87.5 % in both phases, and the robot's buses run 1 / 2.5 Mbit/s** (stm32_zeuss, and the USB-CAN adapter's ROBOT profile). A drive at other settings is silent on the robot's bus. Change it to:
+
+| Phase | Rate | Prescaler | Seg1 | Seg2 | SJW | Sample point |
+| --- | --- | --- | --- | --- | --- | --- |
+| Nominal | 1 Mbit/s | 1 | 69 | 10 | 10 | 87.5 % |
+| Data | 2.5 Mbit/s | 1 | 27 | 4 | 4 | 87.5 % |
+| Data, later (FAST) | 5 Mbit/s | 1 | 13 | 2 | 2 | 87.5 % |
+
+- These are the robot STM32's exact values, at the same 80 MHz CAN clock.
+- Make the data rate a stored setting, not a CubeMX constant, so the drive can follow the bus to 5 Mbit/s later (the 7-drives-per-bus case in the USB-CAN review).
+- Set the transmitter delay compensation at the data sample point: 28 tq at 2.5 Mbit/s, 14 tq at 5 Mbit/s. The robot firmware lost FD once to a wrong offset.
+
+### Firmware: carried over, already on the open list
+
+N43 (TIM1 break), N10 (20 kHz PWM), the VBUS_FAST trip at 53–54 V before the first spin, current slew limits, and N29 (3.3 V current with both encoders) all stay as written.
 
 ## Shaft through-hole rework (9–10 Dec 2026)
 
@@ -306,7 +367,7 @@ This review covers `main` at `35f48bb`: the 6–11 Dec work (P2 decoupling, TVS 
 - **Shaft and encoder:** the bridged encoder board puts the MA702 on the axis, with the standoff setting the air gap. The team has already flagged S1–S5.
 
 ### 🟠 Fix before ordering
-- [ ] **P9: leftover vias at the phase pads.** When X1 and X3 moved for the shaft hole, 7 stitching vias at y ≈ +36 stayed behind. They now overlap the phase pads' own PTH holes: **0.0 mm hole-to-hole at X3**, and 0.10–0.20 mm at X1. A fab will reject or mis-drill these. KiCad lists them as warnings (local override), so "DRC 0 errors" did not show them. Delete them. They are also unconnected on one layer, so the phase pads' own vias already do the job.
+- [x] **P9: leftover vias at the phase pads.** *Done 21 Dec.* When X1 and X3 moved for the shaft hole, 7 stitching vias at y ≈ +36 stayed behind. They now overlap the phase pads' own PTH holes: **0.0 mm hole-to-hole at X3**, and 0.10–0.20 mm at X1. A fab will reject or mis-drill these. KiCad lists them as warnings (local override), so "DRC 0 errors" did not show them. Delete them. They are also unconnected on one layer, so the phase pads' own vias already do the job.
 
   At the same time, delete the other dangling copper: 5 one-layer vias, (−10.9, −6.5), (−18.0, −5.2), (−17.1, −5.3), (+4.1, −12.2) on GND and (−6.7, +11.1) on GNDPWR, plus a 0.8 mm GNDPWR track stub at (+24.8, +7.4). Run DRC with `--severity-all` before ordering.
 
